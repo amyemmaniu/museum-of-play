@@ -1,6 +1,6 @@
 ---
 import '../styles/global.scss';
-import favicon from '../assets/favicon.svg';
+import Head from '../components/Head.astro';
 import '../styles/on-view.scss';
 import Navbar from '../components/navigation/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -44,10 +44,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>On View | Museum of Play</title>
-		<link rel="icon" type="image/svg+xml" href={favicon.src} />
+		<Head title="On View" description="Browse current and upcoming exhibitions and events at the Museum of Play. Filter by age group, type, and date, or search by keyword or artist." />
 		<Navbar />
 	</head>
 	<h1>On View</h1>

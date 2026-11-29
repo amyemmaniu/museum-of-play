@@ -5,6 +5,7 @@ endDate: 2024-12-12
 category: "Exhibit"
 ageGroups: ["12 – 17", "18 – 24", "25+"]
 keywords: ["code", "digital", "programming"]
+description: "Rhiannon Alarie's code generates a new composition of projection, sound, and sculpture every day in a blank gallery. No programming experience needed."
 images:
   - src: ../../assets/images/on_view_rhiannon-alarie.jpg
     alt: "A wide-open blank room"
@@ -18,7 +19,7 @@ For *CODE{X}*, artist Rhiannon Alarie wrote a set of scripts that generate proje
 
 Alarie's source code is printed on the walls and updated daily, so visitors can trace how a line of logic becomes a shape or a note. Part artwork and part instruction manual, *CODE{X}* treats programming as a form of play: a way of making rules and then watching what they do.
 
-## How to visit
+## Visitor notes
 
 - No programming experience is needed
 - Free coding workshops are held on select Saturdays; see the events calendar

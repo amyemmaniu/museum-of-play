@@ -3,8 +3,9 @@ title: "2025 Sandbox Scholars Showcase"
 date: 2025-12-17
 endDate: 2025-12-18
 category: "Event"
-ageGroups: ["18 – 24", "25+"]
+ageGroups: ["12 – 17", "18 – 24", "25+"]
 keywords: ["scholars", "research", "presentation"]
+description: "See the research process on view: sketchbooks, annotated photographs, and prototypes from the 2025 Sandbox Scholars, arranged by question, not by student."
 images:
   - src: ../../assets/images/sandbox-scholars.jpg
     alt: "A presentation in a dimly lit room"
@@ -18,9 +19,8 @@ Rather than polished answers, you'll find the research process on view: sketchbo
 
 The work is arranged by question, not by student, so you may notice ideas echoing across projects. A fold in a paper toy, the wear on a game board, and the curve of a slide can all point to the same truth: people have always shaped play, and play has always shaped them.
 
-## How to visit
+## Visitor notes
 
-- Start anywhere. There is no required path.
 - Look for the "?" cards throughout the space and leave a question of your own.
 - Seating, large-print labels, and a descriptive audio guide are available at the entrance.
 

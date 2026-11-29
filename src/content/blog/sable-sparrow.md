@@ -4,6 +4,7 @@ date: 2024-03-21
 author: "Roselyn Scott, Contributor"
 category: "Dining"
 keywords: ["café", "food", "coffee", "dining", "eat"]
+description: "Sable Sparrow, the Museum of Play's new first-floor café, is now open with breakfast, lunch, coffee, and vegetarian, vegan, and gluten-free options."
 images:
   - src: ../../assets/images/blog_cover_sable-sparrow.jpg
     alt: "Steaming plates of food placed on a circular wooden table"

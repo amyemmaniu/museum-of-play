@@ -1,6 +1,6 @@
 ---
 import '../styles/global.scss';
-import favicon from '../assets/favicon.svg';
+import Head from '../components/Head.astro';
 import '../styles/fellowships.scss';
 import Navbar from '../components/navigation/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -15,10 +15,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Fellowships | Museum of Play</title>
-		<link rel="icon" type="image/svg+xml" href={favicon.src} />
+		<Head title="Fellowships" description="Fellowships for academic researchers in ludology, art history, design, and digital media: Homo Ludens, Magic Circle, and Sandbox Scholars." />
 		<Navbar />
 	</head>
 	<h1>Fellowships</h1>

@@ -5,6 +5,7 @@ permanent: true
 category: "Exhibit"
 ageGroups: ["12 – 17", "18 – 24", "25+"]
 keywords: ["console", "retro", "technology", "interactive", "analog", "digital"]
+description: "Mallory Blackwell's interactive installation turns analog buttons, dials, and switches into controls for projections and sound. Touch everything."
 images:
   - src: ../../assets/images/on_view_mallory-blackwell.jpg
     alt: "A photograph of a vintage console in a blue-painted room"
@@ -20,7 +21,7 @@ Blackwell's work interrogates the divide between analog and digital devices. A k
 
 The installation is permanent and has recently been refurbished, with updated hardware, projectors, and sound design. Blackwell updates the room's contents each season.
 
-## How to visit
+## Visitor notes
 
 - Visitors are invited to touch every control; there is no wrong way to play
 - The installation can be explored alone or with others, and some effects respond to several controls at once

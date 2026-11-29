@@ -4,6 +4,7 @@ date: 2024-05-03
 author: "Oliver Peretti, Contributor"
 category: "Exhibit"
 keywords: ["interview", "opening night", "exhibition"]
+description: "Artist Anneliese Blackwell discusses her debut as a filmmaker and choreographer with the unveiling of her new solo exhibition, The Heart Swims in Sorrow."
 images:
   - src: ../../assets/images/blog_cover_anneliese-blackwell.png
     alt: "Four contemporary dancers posing over a green background with a dithered texture"

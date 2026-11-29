@@ -4,6 +4,7 @@ date: 2025-06-13
 author: "Oliver Peretti, Contributor"
 category: "Exhibit"
 keywords: ["sandbox", "scholars", "fellowship", "research"]
+description: "Four undergraduate fellows present research from a ten-week summer in the Museum of Play's collection, from digital archives to hand-built prototypes."
 images:
   - src: ../../assets/images/sandbox-scholars.jpg
     alt: "A presentation in a dimly lit room"

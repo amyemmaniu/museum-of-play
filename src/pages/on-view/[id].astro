@@ -1,7 +1,6 @@
 ---
 import '../../styles/global.scss';
-import favicon from '../../assets/favicon.svg';
-import '../../styles/blog-post.scss';
+import Head from '../../components/Head.astro';import '../../styles/blog-post.scss';
 import Navbar from '../../components/navigation/Navbar.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
@@ -26,10 +25,11 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href={favicon.src} />
-		<title>{item.data.title} | Museum of Play</title>
+		<Head
+			title={item.data.title}
+			description={item.data.description}
+			image={(item.data.banner ?? item.data.images[0]).src}
+		/>
 		<Navbar />
 	</head>
 	<h1>{item.data.title}</h1>
