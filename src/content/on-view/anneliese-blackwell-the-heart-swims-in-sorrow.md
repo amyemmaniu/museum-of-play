@@ -5,6 +5,7 @@ endDate: 2024-11-18
 category: "Exhibit"
 ageGroups: ["18 – 24", "25+"]
 keywords: ["painting", "film", "sculpture", "nightmares"]
+description: "Anneliese Blackwell's exhibition of painting, film, sculpture, and hypertext poetry explores how being playful, even as an adult, can be a means of healing from adverse life events."
 images:
   - src: ../../assets/images/on_view_anneliese-blackwell-the-heart-swims-in-sorrow.png
     alt: "A forest background with blurry light emanating from lamp posts"
@@ -36,3 +37,7 @@ Her works demand to be seen. There is a strong presence of rhythm from her hyper
 _The Heart Swims in Sorrow_ includes Blackwell’s 2021 directorial debut, _Shatter My Mirror_, as well as two more recent short films, _Urban Angels Under Street Lamp Halos_ (2023) and _Judith and the Siren_ (2024). In all three films, Blackwell deconstructs the psychosocial aspects of imaginative, social, and ritual play while exploring themes of family, abuse, revenge, and resilience. The artist views collective, generational, and identity-based traumas through the perspective of young female protagonists, inviting audiences to question how women continue to be socialized into strict roles with limited autonomy and painful consequences.
 
 Students from the Pacific Northwest Ballet School will perform Blackwell’s original choreography, _Echo Scream Anguish_, each Wednesday, Friday, and Saturday every half an hour from 11 am to 3 pm. The piece runs roughly six minutes and 35 seconds in length.
+
+## Visitor notes
+
+- _Shatter My Mirror_ features non-graphic depictions of corporal punishment in the home. Viewer discretion is advised

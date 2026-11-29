@@ -5,6 +5,7 @@ endDate: 2023-08-05
 category: "Exhibit"
 ageGroups: ["18 – 24", "25+"]
 keywords: ["multimedia", "belief", "installation"]
+description: "Gisella Breihan's video, audio, sculpture, and projection turn optical illusions and stage magic into installations that play with what we see and believe."
 images:
   - src: ../../assets/images/on_view_gisella-breihan.jpg
     alt: "Placeholder alt text for the Gisella Breihan exhibition image"
@@ -18,7 +19,7 @@ The exhibition brings together video, sound, sculpture, and projection in a seri
 
 Breihan draws on the history of American parlor games and stage magic to ask how play can loosen our certainty and make room for wonder.
 
-## How to visit
+## Visitor notes
 
 - Some works use flashing light and low light levels; a content notice is posted at the entrance
 - A seated, step-free route is available through the exhibition

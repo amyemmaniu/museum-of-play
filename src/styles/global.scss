@@ -1,4 +1,4 @@
-// Fonts: register Rubik and Kode Mono with the browser. Vite copies the font files into the build.
+// Register Rubik and Kode Mono fonts with the browser
 @import "@fontsource/rubik/400.css";
 @import "@fontsource/rubik/400-italic.css";
 @import "@fontsource/rubik/700.css";
@@ -60,11 +60,13 @@
 
 	a:hover {
 		color: $color_secondary;
+		cursor: pointer;
 	}
 
 	button:hover {
 		background-color: $color_accent;
 		color: $color_black;
+		cursor: pointer;
 	}
 
 	@media (min-width: $breakpoint_desktop) {
@@ -81,7 +83,7 @@
 	margin-right: $spacing_page-margin;
 }
 
-// Cards filtered out by a page's filters/search are hidden, even where a component sets its own display
+// Cards filtered out by a page's filters and search are hidden, even where a component sets its own display
 [hidden] {
 	display: none !important;
 }

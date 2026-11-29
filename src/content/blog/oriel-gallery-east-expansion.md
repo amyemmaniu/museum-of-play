@@ -4,6 +4,7 @@ date: 2025-11-14
 author: "Roselyn Scott, Contributor"
 category: "Expansion"
 keywords: ["gallery", "building", "donors", "support", "new space"]
+description: "The Oriel Gallery East will add 8,000+ square feet of exhibition space and an education studio to the Museum of Play. Learn how you can help."
 images:
   - src: ../../assets/images/news_cover_expansion.jpg
     alt: "A gallery space with overhead lights and brightly colored paintings on the wall"

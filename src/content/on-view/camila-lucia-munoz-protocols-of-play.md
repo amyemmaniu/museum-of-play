@@ -5,6 +5,7 @@ endDate: 2025-12-23
 category: "Exhibit"
 ageGroups: ["12 – 17", "18 – 24", "25+"]
 keywords: ["games", "rules", "political", "interactive"]
+description: "Camila Lucía Muñoz's paintings, sculptures, and installations question who decides what counts as the right way to play, and whose comfort that protects."
 images:
   - src: ../../assets/images/on_view_camila-lucia-munoz.jpg
     alt: "A gallery with orange walls"
@@ -28,7 +29,7 @@ Her work asks who decides what counts as "appropriate" play, and whose comfort t
 - **Token Economy.** A wall of hand-painted tokens and reward charts, rendered in bright enamel. The tokens have been rearranged so that no chart can be completed.
 - **Rewrite the Rules.** A participatory wall where visitors can propose new rules for play and pin them up next to the old ones. Muñoz will add selected contributions to the exhibition throughout its run.
 
-## How to visit
+## Visitor notes
 
 - Plan to spend about 30 minutes in the exhibition.
 - Visitors are encouraged to touch, stack, spin, and rearrange the works in *The Correct Table* and *Rewrite the Rules*. There is no wrong way to participate.

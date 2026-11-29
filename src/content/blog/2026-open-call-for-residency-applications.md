@@ -4,6 +4,7 @@ date: 2026-09-05
 author: "Roselyn Scott, Contributor"
 category: "Residency"
 keywords: ["residency", "apply", "artists", "artist-in-residence", "application"]
+description: "The Museum of Play is accepting 2027 residency applications. Residents receive a private studio, collections access, a stipend, and mentorship."
 images:
   - src: ../../assets/images/learn_page_residencies.jpg
     alt: "A painter's studio with stained wood accents"

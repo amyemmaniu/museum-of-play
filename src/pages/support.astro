@@ -1,6 +1,6 @@
 ---
 import '../styles/global.scss';
-import favicon from '../assets/favicon.svg';
+import Head from '../components/Head.astro';
 import '../styles/support.scss';
 import Navbar from '../components/navigation/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -104,10 +104,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Support | Museum of Play</title>
-		<link rel="icon" type="image/svg+xml" href={favicon.src} />
+		<Head title="Support" description="Your gift helps the Museum of Play fund new exhibits, research initiatives, and educational events. See the impact of past donations and how to give." />
 		<Navbar />
 	</head>
 	<h1>Support</h1>

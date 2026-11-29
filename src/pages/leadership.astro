@@ -1,6 +1,6 @@
 ---
 import '../styles/global.scss';
-import favicon from '../assets/favicon.svg';
+import Head from '../components/Head.astro';
 import '../styles/leadership.scss';
 import Navbar from '../components/navigation/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -22,10 +22,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Leadership | Museum of Play</title>
-		<link rel="icon" type="image/svg+xml" href={favicon.src} />
+		<Head title="Leadership" description="Meet the director, curators, and staff leading the Museum of Play." />
 		<Navbar />
 	</head>
 	<h1>Leadership</h1>
