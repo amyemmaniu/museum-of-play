@@ -23,6 +23,10 @@ import logo from "../../assets/logo.svg";
 		<DropdownMenu Label="Learn" Link="/learn" Items={[{ Text: "Residencies", Link : "/residencies" }, { Text: "Fellowships", Link: "/fellowships" }, { Text: "Blog", Link: "/blog" }]} />
 		<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values" }, { Text: "Leadership", Link: "/leadership" }]} />
 		<a class="navbar-link" href="/support">Support</a>
+
+		<div class="navbar-cta-group">
+			<a class="navbar-cta" href="/membership"><h3>Become a Member</h3></a>
+		</div>
 	</nav>
 </header>
 
@@ -153,6 +157,38 @@ import logo from "../../assets/logo.svg";
 		text-decoration: underline;
 	}
 
+	// Become a Member button. Phone: centered at the bottom of the menu.
+	.navbar-cta-group {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: $spacing_extra-large;
+		padding: $spacing_extra-small;
+	}
+
+	.navbar-cta {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: $height_control;
+		padding: 0 $spacing_extra-small;
+		box-sizing: border-box;
+		background-color: $color_tertiary;
+		color: $color_white;
+		text-decoration: none;
+		white-space: nowrap;
+
+		h3 {
+			margin: 0;
+		}
+	}
+
+	// Same hover as the global button:hover (accent background, black text); also overrides the global a:hover (red text)
+	.navbar-cta:hover {
+		background-color: $color_accent;
+		color: $color_black;
+	}
+
 	@media (min-width: $breakpoint_desktop) {
 		.header {
 			flex-direction: row;
@@ -182,15 +218,23 @@ import logo from "../../assets/logo.svg";
 			flex-direction: row;
 			align-items: flex-start;
 			justify-content: flex-end;
-			gap: 2.5rem; // 40px
+			gap: clamp(1rem, 2.5vw, 2.5rem); // 40px on wide screens, tighter on narrower desktops so the CTA button stays inside the header
 			width: auto;
 			height: $height_control;
-			padding: 0 1.5625rem; // 25px
+			padding: 0 0 0 1.5625rem; // 25px on the left only, so the CTA button reaches the header's right edge
 			box-sizing: border-box;
 		}
 
 		.navbar-link {
 			justify-content: center;
+		}
+
+		.navbar-cta-group {
+			padding: 0;
+		}
+
+		.navbar-cta {
+			padding: 0 $spacing_small;
 		}
 	}
 </style>

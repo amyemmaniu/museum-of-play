@@ -17,11 +17,13 @@ const crumbs = [
 // Comparison table content: one row per benefit. true = included (shows a checkmark).
 const planNames = ["Individual", "Duo", "Family"];
 const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
-	{ Benefit: "People covered", Values: ["1", "2", "Up to 4"] },
-	{ Benefit: "Free entry to all exhibits and events", Values: [true, true, true] },
-	{ Benefit: "3 free parking validations per month", Values: [true, true, true] },
-	{ Benefit: "Discounts on all gift shop items", Values: [true, true, true] },
-	{ Benefit: "Members-only exhibit previews", Values: [true, true, true] },
+	{ Benefit: "Number of people covered", Values: ["1", "2", "4"] },
+	{ Benefit: "Free entry", Values: [true, true, true] },
+	{ Benefit: "Parking validations", Values: ["3 per month", "3 per month", "5 per month"] },
+	{ Benefit: "Gift shop discount", Values: ["10%", "10%", "15%"] },
+	{ Benefit: "Members-only previews", Values: [true, true, true] },
+	{ Benefit: "Members-only receptions", Values: ["-", true, true] },
+	{ Benefit: "Event booking discount", Values: ["-", "-", "5%"] },
 ];
 ---
 
@@ -65,7 +67,7 @@ const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
 			<table>
 				<thead>
 					<tr>
-						<th scope="col">Benefits</th>
+						<th scope="col">Perk</th>
 						{planNames.map((planName) => <th scope="col">{planName}</th>)}
 					</tr>
 				</thead>
