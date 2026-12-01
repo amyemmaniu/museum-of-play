@@ -13,7 +13,7 @@
 
 .rainbow-reveal h1 {
 	margin: 0;
-	color: $color_white; // override the global H1 color, black
+	color: $color_white;
 	text-align: center;
 	justify-content: center;
 }
@@ -21,8 +21,8 @@
 .call-to-action {
 	display: flex;
 	flex-direction: column;
-	align-items: center; // mobile: both centered
-	gap: $spacing_small; // space between the H3 and the link
+	align-items: center;
+	gap: $spacing_small;
 	padding-top: $spacing_small;
 	text-align: center;
 }
@@ -41,8 +41,8 @@
 }
 
 .view-more-link {
-	display: block; // so the top margin applies
-	margin-top: $spacing_small; // space below the view cards
+	display: block;
+	margin-top: $spacing_small;
 }
 
 .view-cards {
@@ -52,7 +52,7 @@
 }
 
 .explore-collections {
-	margin-top: $spacing_grid; // space between the content above and the "Explore Our Collections" heading
+	margin-top: $spacing_grid;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -89,8 +89,8 @@
 	background-color: $color_black;
 }
 
-// Mobile: one column. The text block's children join the promo's own column (display: contents),
-// so the order can be: heading, description, benefits, slideshow, then the button.
+/* Mobile: one column. The text block's children join the promo's own column (display: contents),
+so the order can be: heading, description, benefits, slideshow, then the button. */
 .membership-promo .promo-content {
 	display: contents;
 }

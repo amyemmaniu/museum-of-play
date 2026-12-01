@@ -2,7 +2,7 @@
 .frontmatter {
 	display: flex;
 	flex-direction: column;
-	gap: $spacing_large; // vertical on mobile
+	gap: $spacing_large;
 }
 
 .frontmatter p {
@@ -20,8 +20,8 @@
 .gifts-in-action {
 	display: flex;
 	flex-direction: column;
-	gap: $spacing_medium; // between the heading and the cards
-	margin-top: $spacing_grid; // between the frontmatter, this section, and the next
+	gap: $spacing_medium;
+	margin-top: $spacing_grid;
 }
 
 .areas-that-benefit h2,
@@ -35,7 +35,7 @@
 	.frontmatter {
 		flex-direction: row;
 		align-items: flex-start;
-		gap: $spacing_large; // horizontal on desktop
+		gap: $spacing_large;
 	}
 
 	.frontmatter > * {
@@ -53,7 +53,7 @@
 .statistics {
 	display: flex;
 	flex-direction: column;
-	gap: $spacing_small; // between the stat blocks, and before the last note
+	gap: $spacing_small;
 	box-sizing: border-box;
 	padding: 1.625rem;
 	background-color: $color_neutral;

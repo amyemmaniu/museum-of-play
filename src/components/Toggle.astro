@@ -1,0 +1,107 @@
+---
+import checkmark from "../assets/checkmark.svg";
+
+interface Props {
+	Label: string; // accessible name read by screen readers, e.g. "Show only free events"
+	Name?: string; // form field name
+	Id?: string;
+	Checked?: boolean; // starts in the on state
+}
+
+const { Label, Name, Id, Checked = false } = Astro.props;
+---
+
+<!--
+	An on/off switch. Off: a green circle on the far left. On: the checkmark, on the far right.
+	It is a real checkbox underneath (invisible, stretched over the switch), so it works with a keyboard,
+	a screen reader, and forms. Listen for its "change" event to react: input.toggle-input
+-->
+<label class="toggle">
+	<input class="toggle-input" type="checkbox" role="switch" name={Name} id={Id} checked={Checked} aria-label={Label} />
+	<span class="toggle-knob" aria-hidden="true">
+		<span class="toggle-off"></span>
+		<img class="toggle-on" src={checkmark.src} alt="" />
+	</span>
+</label>
+
+<style lang="scss">
+	$knob: 1.5rem; // 24px: diameter of the circle (and of the circle inside the checkmark)
+	$inset: 0.125rem; // 2px: space between the border and the knob
+
+	.toggle {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		flex-shrink: 0;
+		// The knob can travel one knob-width, so the inside is two knob-widths wide
+		width: calc(#{$knob * 2} + #{$inset * 2} + #{$border_width_button * 2});
+		height: calc(#{$knob} + #{$inset * 2} + #{$border_width_button * 2});
+		box-sizing: border-box;
+		padding: $inset;
+		border: $border_width_button solid $color_black;
+		border-radius: 999px;
+		background-color: $color_white;
+		cursor: pointer;
+	}
+
+	// The real checkbox: invisible, but covers the whole switch so any click or tap on it toggles it
+	.toggle-input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.toggle:has(.toggle-input:focus-visible) {
+		outline: 3px solid $color_primary;
+		outline-offset: 2px;
+	}
+
+	.toggle-knob {
+		position: relative;
+		width: $knob;
+		height: $knob;
+		transition: transform 0.2s ease;
+	}
+
+	.toggle-input:checked ~ .toggle-knob {
+		transform: translateX(#{$knob});
+	}
+
+	// Off: a plain circle
+	.toggle-off {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		background-color: $color_tertiary;
+	}
+
+	/* On: the checkmark. Its width matches the circle, and its height follows proportionally, so the green
+	circle inside it is exactly the size of the off-state circle (the image has a little empty space below it). */
+	.toggle-on {
+		display: none;
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: auto;
+	}
+
+	.toggle-input:checked ~ .toggle-knob .toggle-off {
+		display: none;
+	}
+
+	.toggle-input:checked ~ .toggle-knob .toggle-on {
+		display: block;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.toggle-knob {
+			transition: none;
+		}
+	}
+</style>

@@ -1,5 +1,5 @@
-// Phone: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the phone's content width,
-// so the whole placeholder fits. width = 100vw minus the page side margins.
+/* Phone: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the phone's content width,
+so the whole placeholder fits. width = 100vw minus the page side margins. */
 $search-desktop-width: 640;
 $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 @function search-scaled($px) {
@@ -10,7 +10,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 .blog-controls {
 	display: flex;
 	flex-direction: column;
-	align-items: center; // mobile: the filter is centered
+	align-items: center;
 	gap: $spacing_small;
 	margin-bottom: $spacing_grid;
 }
@@ -20,7 +20,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 	width: 100%;
 	height: search-scaled(50);
 	padding: 0 search-scaled(8);
-	border: $border_width_button solid $color_gray; // default outline
+	border: $border_width_button solid $color_gray;
 	border-radius: search-scaled(8);
 	background-color: $color_white;
 	color: $color_black;
@@ -31,7 +31,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 }
 
 .blog-search:focus {
-	border-color: $color_black; // outline turns black when clicked
+	border-color: $color_black;
 }
 
 .blog-search::placeholder {
@@ -47,7 +47,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 .blog-post-cards {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr); // one column; minmax(0, …) stops wide content from stretching it
-	gap: $spacing_grid; // vertical spacing between cards
+	gap: $spacing_grid;
 }
 
 @media (min-width: $breakpoint_desktop) {
@@ -55,8 +55,8 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		justify-content: space-between; // filter on the far left, search bar on the far right
-		gap: $spacing_grid; // vertical and horizontal
+		justify-content: space-between;
+		gap: $spacing_grid;
 	}
 
 	.blog-filter {
@@ -72,7 +72,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 		flex: 1 1 0;
 		min-width: 0;
 		max-width: 40rem;
-		margin-left: auto; // keeps the search bar against the right edge
+		margin-left: auto;
 	}
 
 	.blog-search::placeholder {

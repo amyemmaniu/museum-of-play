@@ -1,5 +1,5 @@
-// Phone: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the phone's content width,
-// so the whole placeholder fits. width = 100vw minus the page side margins.
+/* Phone: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the phone's content width,
+so the whole placeholder fits. width = 100vw minus the page side margins. */
 $search-desktop-width: 640;
 $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 @function search-scaled($px) {
@@ -10,16 +10,16 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 .on-view-controls {
 	display: flex;
 	flex-direction: column;
-	align-items: center; // mobile: the filters are centered
-	gap: $spacing_small; // between the filters and the search bar
+	align-items: center;
+	gap: $spacing_small;
 	margin-bottom: $spacing_grid;
 }
 
 .on-view-filters {
 	display: flex;
 	flex-direction: column;
-	align-items: center; // mobile: each filter is centered
-	gap: $spacing_small; // between the filters
+	align-items: center;
+	gap: $spacing_small;
 }
 
 .on-view-search {
@@ -27,7 +27,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 	width: 100%;
 	height: search-scaled(50);
 	padding: 0 search-scaled(8);
-	border: $border_width_button solid $color_gray; // default outline
+	border: $border_width_button solid $color_gray;
 	border-radius: search-scaled(8);
 	background-color: $color_white;
 	color: $color_black;
@@ -38,12 +38,12 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 }
 
 .on-view-search:focus {
-	border-color: $color_black; // outline turns black when clicked
+	border-color: $color_black;
 }
 
 .on-view-search::placeholder {
 	color: $color_black;
-	opacity: 1; // some browsers dim placeholder text by default
+	opacity: 1;
 	font-family: $font_family_body;
 	font-size: search-scaled(36);
 	line-height: normal;
@@ -55,14 +55,14 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 		flex-wrap: wrap; // the search bar drops to its own row when the filters fill the width
 		align-items: flex-start;
 		justify-content: space-between;
-		gap: $spacing_grid; // vertical and horizontal
+		gap: $spacing_grid;
 	}
 
 	.on-view-filters {
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: $spacing_grid; // vertical and horizontal
+		gap: $spacing_grid;
 	}
 
 	.on-view-filter {
@@ -78,7 +78,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 		flex: 1 1 20rem;
 		min-width: 0;
 		max-width: 40rem;
-		margin-left: auto; // against the right edge
+		margin-left: auto;
 	}
 
 	.on-view-search::placeholder {
@@ -90,7 +90,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 .on-view-cards {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr); // one column; minmax(0, …) stops wide content from stretching it
-	gap: $spacing_grid; // vertical spacing between cards
+	gap: $spacing_grid;
 }
 
 @media (min-width: $breakpoint_desktop) {

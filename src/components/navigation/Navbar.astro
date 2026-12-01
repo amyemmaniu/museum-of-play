@@ -19,7 +19,7 @@ import logo from "../../assets/logo.svg";
 
 	<nav class="navbar" id="main-navigation">
 		<DropdownMenu Label="Visit" Items={[{ Text: "Plan Your Visit" , Link: "/plan-your-visit"}, { Text: "Membership", Link: "/membership" }]} />
-		<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view" }]} />
+		<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view" }, { Text: "Collections", Link: "/collections" }]} />
 		<DropdownMenu Label="Learn" Link="/learn" Items={[{ Text: "Residencies", Link : "/residencies" }, { Text: "Fellowships", Link: "/fellowships" }, { Text: "Blog", Link: "/blog" }]} />
 		<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values" }, { Text: "Leadership", Link: "/leadership" }]} />
 		<a class="navbar-link" href="/support">Support</a>
@@ -120,8 +120,8 @@ import logo from "../../assets/logo.svg";
 		transform: translateY(-0.6875rem) rotate(-45deg);
 	}
 
-	// Phone: the menu is hidden until the hamburger button opens it. It opens over the page (absolute, just below
-	// the bar) instead of pushing the page down, and scrolls if it is taller than the screen.
+	/* Phone: the menu is hidden until the hamburger button opens it. It opens over the page (absolute, just below
+	the bar) instead of pushing the page down, and scrolls if it is taller than the screen. */
 	.navbar {
 		display: none;
 		position: absolute;

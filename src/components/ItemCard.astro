@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+
+// Img must be an imported image (not a string path) so Astro can optimize it
+// Link (optional): where the whole card goes when clicked
+const { Title, Creator, Status, Img, ImgAltText, Link, ...attrs } = Astro.props; // attrs: extra attributes (e.g. data-*) for the card element
+const Tag = Link ? 'a' : 'div';
+---
+
+<Tag class="item-card" href={Link} {...attrs}>
+	<Image src={Img} alt={ImgAltText} width={700} />
+	<h2>{Title}</h2>
+	<h3>{Creator}</h3>
+	<p>{Status}</p>
+	<div class="rule"></div>
+</Tag>
+
+<style lang="scss">
+	.item-card {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 275px; // the card is as wide as its image (capped at 275px), so the line below is too
+		color: inherit;
+		text-decoration: none;
+	}
+
+	// Overrides the global a:hover (accent): the text stays black, only the title underlines
+	.item-card:hover {
+		color: $color_black;
+		text-decoration: none;
+	}
+
+	.item-card:hover h2 {
+		text-decoration: underline;
+	}
+
+	.item-card :global(img) {
+		display: block;
+		width: 100%;
+		max-width: 275px;
+		height: auto; // overrides the height attribute so the image keeps its proportions
+	}
+
+	.item-card h2,
+	.item-card h3,
+	.item-card p {
+		margin: 0;
+	}
+
+	// Space between the image and the title
+	.item-card h2 {
+		margin-top: $spacing_small;
+	}
+
+	// Space between the title, creator, status, and line
+	.item-card h3,
+	.item-card p,
+	.item-card .rule {
+		margin-top: $spacing_extra-small;
+	}
+
+	// Solid black horizontal line, the full width of the image
+	.item-card .rule {
+		width: 100%;
+		border-top: $border_width_icon solid $color_black;
+	}
+</style>
