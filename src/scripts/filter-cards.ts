@@ -99,19 +99,22 @@ export function setupCollectionFilter() {
 	if (!container || !search) return;
 
 	const cards = Array.from(container.children) as HTMLElement[];
-	const heading = document.querySelector<HTMLElement>('.collections-filtration h2');
+	const heading = document.querySelector<HTMLElement>('.sidebar h2');
 	const noResults = document.querySelector<HTMLElement>('.no-results');
 	const toggle = (id: string) => document.querySelector<HTMLInputElement>(`#${id}`);
 	const onDisplay = toggle('toggle-on-display');
 	const byAppointment = toggle('toggle-by-appointment');
 	const hasImage = toggle('toggle-has-image');
-	const yearForm = document.querySelector<HTMLFormElement>('.collections-filtration .year-range');
+	const yearForm = document.querySelector<HTMLFormElement>('.sidebar .year-range');
 	const fromYear = yearForm?.querySelector<HTMLInputElement>('[name="from-year"]');
 	const toYear = yearForm?.querySelector<HTMLInputElement>('[name="to-year"]');
+	// The years the Dates filter is using. They only change when the user presses the search icon, not as they type.
+	let appliedFrom = fromYear?.value ?? '';
+	let appliedTo = toYear?.value ?? '';
 
 	// Each facet: its options (checkbox + the "(n)" element) and the card data it looks at
 	const facets = collectionFacets.flatMap(({ label, value }) => {
-		const filter = Array.from(document.querySelectorAll<HTMLElement>('.collections-filtration .filter'))
+		const filter = Array.from(document.querySelectorAll<HTMLElement>('.sidebar .filter'))
 			.find((f) => f.querySelector('.filter-button')?.textContent?.trim() === label);
 		if (!filter) return [];
 		const options = Array.from(filter.querySelectorAll<HTMLElement>('.checkbox-label')).map((row) => ({
@@ -151,8 +154,8 @@ export function setupCollectionFilter() {
 	};
 
 	const matchesYears = (card: HTMLElement) => {
-		const from = fromYear?.value === '' ? NaN : Number(fromYear?.value);
-		const to = toYear?.value === '' ? NaN : Number(toYear?.value);
+		const from = appliedFrom === '' ? NaN : Number(appliedFrom);
+		const to = appliedTo === '' ? NaN : Number(appliedTo);
 		const min = Number(fromYear?.min), max = Number(toYear?.max);
 		const narrowed = (!isNaN(from) && from > min) || (!isNaN(to) && to < max);
 		if (!narrowed) return true; // the full range of the collection: don't filter
@@ -189,9 +192,14 @@ export function setupCollectionFilter() {
 	}
 
 	search.addEventListener('input', apply);
-	document.querySelector('.collections-layout')?.addEventListener('change', apply); // toggles, checkboxes, year boxes
+	// toggles and checkboxes apply right away; the year boxes don't (they wait for the search icon)
+	document.querySelector('.collections-layout')?.addEventListener('change', (event) => {
+		if (!(event.target as HTMLElement).closest('.year-range')) apply();
+	});
 	yearForm?.addEventListener('submit', (event) => {
-		event.preventDefault(); // the search button applies the range here instead of reloading the page
+		event.preventDefault(); // the search icon applies the range here instead of reloading the page
+		appliedFrom = fromYear?.value ?? '';
+		appliedTo = toYear?.value ?? '';
 		apply();
 	});
 	apply();

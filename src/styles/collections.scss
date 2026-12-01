@@ -1,16 +1,15 @@
 // Everything above the collection cards: the count, the Hide Filters button, the toggles, and the filters
-.collections-filtration {
+.sidebar {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 
 	h2 {
-		margin: 0;
+		margin: $spacing_small 0 0; // the space above the count; it sticks with the sidebar, so it is also the space above it while scrolling
 		text-align: center;
 	}
 }
 
-// Green button with the filter icon after the label
 .hide-filters {
 	display: flex;
 	align-items: center;
@@ -73,7 +72,7 @@
 	border-top: $border_width_icon solid $color_black;
 }
 
-.collections-filter-list {
+.collections-filters-group {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -89,12 +88,12 @@
 }
 
 // Filters open in the flow of the page (not over it): the filters below one that opens move down with the same gap as before
-.collections-filtration .filter .dropdown-items {
+.sidebar .filter .dropdown-items {
 	position: static;
 }
 
 // Dates filter: no underline on hover (the other items underline on desktop)
-.collections-filtration .dropdown-item:has(.year-range):hover {
+.sidebar .dropdown-item:has(.year-range):hover {
 	text-decoration: none;
 }
 
@@ -118,7 +117,7 @@
 	flex-direction: column;
 	width: $width_dropdown; // stacked: the input is as wide as the dropdown above it
 	max-width: 100%;
-	margin-block: $spacing_grid;
+	margin-block: $spacing_grid (2 * $spacing_grid); // above; below, between the search bar and the cards
 }
 
 .collections-search-criteria {
@@ -139,6 +138,7 @@
 	font-family: $font_family_body;
 	font-size: $font_size_body;
 	outline: none;
+	text-overflow: ellipsis; // last resort: a placeholder that still doesn't fit ends in "…" instead of being cut off
 }
 
 .collections-search:focus {
@@ -166,11 +166,14 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 
 .collections-cards > * {
 	break-inside: avoid;
-	margin: 0 auto $spacing_grid;
+	margin: 0 auto;
+	// Padding, not margin, for the space below a card: a margin at the bottom of a column is dropped by the column layout,
+	// which made the -$spacing_grid above pull the cards over the page's bottom padding
+	padding-bottom: $spacing_grid;
 }
 
 // Room for the dropdown (250px) plus a usable search input: they sit side by side
-@container (min-width: 28rem) {
+@container (min-width: 30rem) {
 	.collections-search-bar {
 		flex-direction: row;
 		align-items: stretch; // the search box is as tall as the dropdown's black button, which grows when its label wraps
@@ -188,7 +191,9 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 		width: auto;
 		height: auto; // stretches to the black button's height (never shorter than $height_control)
 		min-height: $height_control;
-		font-size: $font_size_h3;
+		// Grows with the room the box has, from body size up to h3, so "Search the collections" (about 11.5em wide) always fits:
+		// room = the bar's width (at most 40rem) minus the dropdown, the box's padding and its border
+		font-size: clamp(#{$font_size_body}, calc((min(100cqw, 40rem) - #{$width_dropdown} - 1.5rem) / 11.5), #{$font_size_h3});
 	}
 }
 
@@ -203,7 +208,18 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 		margin-inline: auto;
 	}
 
-	.collections-filtration {
+	// When the filters are taller than the screen, only they scroll: the count and the Hide Filters button stay put above them
+	.sidebar .collections-filters {
+		flex: 0 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+	}
+
+	// Beside the results (desktop only; on a phone it is stacked above them and would cover the cards)
+	.sidebar {
+		position: sticky;
+		top: $header_height_desktop; // sticks just below the page header (which is sticky too); the h2's own margin-top is the space under it
+		max-height: calc(100vh - #{$header_height_desktop}); // never taller than the screen below the header
 		flex: 0 0 $width_dropdown;
 		width: $width_dropdown;
 	}
@@ -217,12 +233,12 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 	}
 
 	/* Filters hidden: the count and the Show Filters button leave the flow and sit in the top-left corner, so the results
-	are centered across the whole layout and nothing moves down. The page script sets --filtration-height (the height
-	of that count + button). */
+	are centered across the whole layout and nothing moves. The space between the search bar and
+	the cards (2 * $spacing_grid) is taller than the count + button, so the cards never sit under them. */
 	.collections-layout.filters-hidden {
 		position: relative;
 
-		.collections-filtration {
+		.sidebar {
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -231,8 +247,6 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 		// the search bar stays centered but never reaches under the count and button on its left (or the matching space on its right)
 		.collections-search-bar {
 			max-width: min(40rem, max(#{$width_dropdown}, calc(100% - #{2 * ($width_dropdown + $spacing_grid)})));
-			// the cards start below the count and button instead of beneath them
-			margin-bottom: max(#{$spacing_grid}, calc(var(--filtration-height, 0px) + #{$spacing_grid} - #{$height_control}));
 		}
 	}
 
