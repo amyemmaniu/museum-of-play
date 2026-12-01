@@ -36,7 +36,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 
 .blog-search::placeholder {
 	color: $color_black;
-	opacity: 1; // some browsers dim placeholder text by default
+	opacity: 1;
 	font-family: $font_family_body;
 	font-size: search-scaled(36);
 	line-height: normal;

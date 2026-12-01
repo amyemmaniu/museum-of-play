@@ -1,7 +1,7 @@
 ---
 import '../styles/global.scss';
-import Head from '../components/Head.astro';
 import '../styles/collections.scss';
+import Head from '../components/Head.astro';
 import Navbar from '../components/navigation/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import filter_white from '../assets/filter_white.svg';
@@ -27,9 +27,9 @@ const toggles = [
 ];
 
 /* Filter choices. ItemCount shows the "(x)" at the end of the label at the far right of the row.
-The choices are the distinct values found in the Markdown files in src/content/collections, most common first
-(then alphabetical). The counts start as the number of objects with that value; the page script updates them as
-the user filters. */
+The choices are the distinct values found in the Markdown files in `src/content/collections`, most common first,
+then alphabetical. The counts start as the number of objects with that value.
+The `collection-url.ts` script updates them as the user selects filters. */
 const facetChoices = (key: 'category' | 'place-of-origin' | 'creator') => {
 	const counts = new Map<string, number>();
 	for (const item of items) {
@@ -62,7 +62,7 @@ const crumbs = [
 		<Breadcrumbs Crumbs={crumbs} />
 		<p>The Museum of Play is home to tons of toys, games, video game cartridges, and other artifacts of play.</p>
 		<div class="collections-layout">
-			<div class="collections-filtration">
+			<div class="sidebar">
 				<h2>{items.length} objects</h2>
 
 				<button class="hide-filters" type="button" aria-expanded="true" aria-controls="collections-filters">
@@ -83,7 +83,7 @@ const crumbs = [
 
 					<div class="horizontal-line"></div>
 
-					<div class="collections-filter-list">
+					<div class="collections-filters-group">
 						<Filter Label="Category" Items={category} />
 						<Filter Label="Place of Origin" Items={placeOfOrigin} />
 						<Filter Label="Creator" Items={creator} />
@@ -99,7 +99,7 @@ const crumbs = [
 					<div class="collections-search-criteria">
 						<Filter Label={searchCriteria.find((criterion) => criterion.Checked)?.Text} Items={searchCriteria} />
 					</div>
-					<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collection" />
+					<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collections" />
 				</div>
 
 				<div class="collections-cards">
@@ -144,11 +144,6 @@ const crumbs = [
 		// lets the stylesheet re-center the results without the filters' column
 		const layout = document.querySelector<HTMLElement>(".collections-layout");
 		layout?.classList.toggle("filters-hidden", hide);
-		// the count + button's height, so the stylesheet can keep the cards from sliding under them
-		const filtration = document.querySelector<HTMLElement>(".collections-filtration");
-		if (hide && layout && filtration) {
-			layout.style.setProperty("--filtration-height", `${filtration.offsetHeight}px`);
-		}
 		label.textContent = hide ? "Show Filters" : "Hide Filters";
 		button.setAttribute("aria-expanded", String(!hide));
 	});

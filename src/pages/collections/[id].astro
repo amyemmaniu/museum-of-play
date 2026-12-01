@@ -17,8 +17,8 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const data = item.data;
 
-// The object's address, built from the site address (astro.config.mjs) and its title:
-// "museum-of-play.amyemmaniu.workers.dev/collections/pink-bonnet-doll". A record-url in the Markdown file overrides it.
+/* The object's address, built from the site address (astro.config.mjs) and its title:
+"museum-of-play.amyemmaniu.workers.dev/collections/pink-bonnet-doll". A record-url in the Markdown file overrides it. */
 const ownUrl = new URL(collectionPath(data.title), Astro.site);
 const recordHref = data['record-url'] || ownUrl.href;
 const recordText = recordHref.replace(/^https?:\/\//, '');

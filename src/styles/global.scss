@@ -9,7 +9,7 @@
 	body {
 		box-sizing: border-box;
 		min-height: 100vh; // short pages still fill the screen, with the padding included
-		padding-bottom: 3.125rem;
+		padding-bottom: $spacing_grid;
 		margin: 0; // removes the default gap around the page so the header is flush with the edges
 		background-color: $color_white;
 		color: $color_black;

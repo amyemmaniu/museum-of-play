@@ -69,10 +69,6 @@ $detail-label-width: 17rem; // 272px: wide enough for "Accession Number" in bold
 	dd:has(span + span) {
 		text-align: right;
 	}
-
-	dd a {
-		color: inherit;
-	}
 }
 
 @media (min-width: $breakpoint_desktop) {
