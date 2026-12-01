@@ -39,4 +39,23 @@ const onView = defineCollection({
 		}),
 });
 
-export const collections = { blog, 'on-view': onView };
+// Each object in the museum's collection is a Markdown file in src/content/collections/
+const collectionItems = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/collections' }),
+	schema: ({ image }) =>
+		zod.object({
+			title: zod.string(),
+			image: image(), // shown on the ItemCard
+			'image-alt': zod.string(), // describes the image for screen readers
+			status: zod.enum(['On display', 'View by appointment']), // shown on the ItemCard; drives the On display / View by appointment toggles
+			category: zod.string(), // drives the Category filter: "Toys", "Board Games", "Card Games", "Video Games"
+			'place-of-origin': zod.string(), // drives the Place of Origin filter
+			creator: zod.string(), // shown on the ItemCard; drives the Creator filter
+			date: zod.string(), // year (or other date text) the object was made; drives the Dates filter
+			dimensions: zod.array(zod.string()).default([]), // e.g. "Width: 8.5 in."
+			'accession-number': zod.string(), // the museum's catalog number, e.g. "2026.0001"
+			'record-url': zod.string().nullish(), // optional link to the full catalog record
+		}),
+});
+
+export const collections = { blog, 'on-view': onView, collections: collectionItems };

@@ -1,0 +1,251 @@
+// Everything above the collection cards: the count, the Hide Filters button, the toggles, and the filters
+.collections-filtration {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	h2 {
+		margin: 0;
+		text-align: center;
+	}
+}
+
+// Green button with the filter icon after the label
+.hide-filters {
+	display: flex;
+	align-items: center;
+	gap: $spacing_extra-small;
+	margin: $spacing_medium 0;
+	padding: $spacing_extra-small $spacing_small;
+	border: none;
+	background-color: $color_tertiary;
+	color: $color_white;
+	font-family: $font_family_body;
+	font-size: $font_size_h3;
+	font-weight: bold;
+}
+
+// The global button:hover turns the background $color_accent and the text black, so the icon switches to black too
+.hide-filters .icon-black,
+.hide-filters:hover .icon-white {
+	display: none;
+}
+
+.hide-filters:hover .icon-black {
+	display: block;
+}
+
+.collections-filters {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	position: sticky;
+	gap: $spacing_small;
+	width: 100%;
+}
+
+// display: flex above would otherwise win over the hidden attribute
+.collections-filters[hidden] {
+	display: none;
+}
+
+.collections-toggles {
+	display: flex;
+	flex-direction: column;
+	gap: $spacing_extra-small;
+	width: 100%;
+}
+
+.toggle-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	label {
+		font-family: $font_family_body;
+		font-size: $font_size_body;
+		cursor: pointer;
+	}
+}
+
+.horizontal-line {
+	width: 100%;
+	border-top: $border_width_icon solid $color_black;
+}
+
+.collections-filter-list {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: $spacing_small;
+}
+
+// The filters and the results (search bar + cards). Phone: stacked, centered. Desktop: filters on the left, results on the right.
+.collections-layout {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: $spacing_grid;
+}
+
+// Filters open in the flow of the page (not over it): the filters below one that opens move down with the same gap as before
+.collections-filtration .filter .dropdown-items {
+	position: static;
+}
+
+// Dates filter: no underline on hover (the other items underline on desktop)
+.collections-filtration .dropdown-item:has(.year-range):hover {
+	text-decoration: none;
+}
+
+// The selected Search Criteria item
+.collections-search-criteria .dropdown-item.is-selected p {
+	font-weight: bold;
+}
+
+.collections-results {
+	container-type: inline-size; // the search bar and the cards adapt to the room this column has, not to the screen
+	display: flex;
+	flex-direction: column;
+	align-items: center; // centers the search bar over the cards
+	width: 100%;
+	min-width: 0; // lets the card grid shrink instead of overflowing
+}
+
+// Search criteria dropdown with the search bar beside it (no gap). Stacked when the column is narrow, side by side when it has room.
+.collections-search-bar {
+	display: flex;
+	flex-direction: column;
+	width: $width_dropdown; // stacked: the input is as wide as the dropdown above it
+	max-width: 100%;
+	margin-block: $spacing_grid;
+}
+
+.collections-search-criteria {
+	flex-shrink: 0;
+	width: $width_dropdown;
+	max-width: 100%;
+}
+
+.collections-search {
+	box-sizing: border-box;
+	width: 100%;
+	height: $height_control;
+	padding: 0 $spacing_extra-small;
+	border: $border_width_button solid $color_gray;
+	border-radius: 0;
+	background-color: $color_white;
+	color: $color_black;
+	font-family: $font_family_body;
+	font-size: $font_size_body;
+	outline: none;
+}
+
+.collections-search:focus {
+	border-color: $color_black;
+}
+
+.collections-search::placeholder {
+	color: $color_black;
+	opacity: 1;
+}
+
+/* ItemCards: one column by default. The images have different heights, so the cards flow down each column (instead of
+sitting in fixed rows) and every card is exactly $spacing_grid below the one above it. */
+.collections-cards {
+	column-count: 1;
+	column-gap: $spacing_grid;
+	width: 100%;
+	margin-bottom: -$spacing_grid;
+}
+
+// The card's own display: flex would otherwise win over the hidden attribute the filter sets
+.collections-cards > [hidden] {
+	display: none;
+}
+
+.collections-cards > * {
+	break-inside: avoid;
+	margin: 0 auto $spacing_grid;
+}
+
+// Room for the dropdown (250px) plus a usable search input: they sit side by side
+@container (min-width: 28rem) {
+	.collections-search-bar {
+		flex-direction: row;
+		align-items: stretch; // the search box is as tall as the dropdown's black button, which grows when its label wraps
+		width: 100%;
+		max-width: 40rem;
+	}
+
+	.collections-search-criteria {
+		width: auto;
+	}
+
+	.collections-search {
+		flex: 1 1 0;
+		min-width: 0;
+		width: auto;
+		height: auto; // stretches to the black button's height (never shorter than $height_control)
+		min-height: $height_control;
+		font-size: $font_size_h3;
+	}
+}
+
+@media (min-width: $breakpoint_desktop) {
+	.collections-layout {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: $spacing_grid;
+		// never wider than 1320px, centered on wide screens, and inside the page's side margins on narrower ones
+		width: calc(100% - #{2 * $spacing_page-margin});
+		max-width: 1320px;
+		margin-inline: auto;
+	}
+
+	.collections-filtration {
+		flex: 0 0 $width_dropdown;
+		width: $width_dropdown;
+	}
+
+	.collections-results {
+		flex: 1 1 0;
+	}
+
+	.collections-search-bar {
+		margin-top: 0; // level with the top of the filters; the space above is the gap beside the filters
+	}
+
+	/* Filters hidden: the count and the Show Filters button leave the flow and sit in the top-left corner, so the results
+	are centered across the whole layout and nothing moves down. The page script sets --filtration-height (the height
+	of that count + button). */
+	.collections-layout.filters-hidden {
+		position: relative;
+
+		.collections-filtration {
+			position: absolute;
+			top: 0;
+			left: 0;
+		}
+
+		// the search bar stays centered but never reaches under the count and button on its left (or the matching space on its right)
+		.collections-search-bar {
+			max-width: min(40rem, max(#{$width_dropdown}, calc(100% - #{2 * ($width_dropdown + $spacing_grid)})));
+			// the cards start below the count and button instead of beneath them
+			margin-bottom: max(#{$spacing_grid}, calc(var(--filtration-height, 0px) + #{$spacing_grid} - #{$height_control}));
+		}
+	}
+
+	// Cards never get narrower than about 14rem: 3 across when the results column is wide enough, then 2, then 1
+	@container (min-width: 32rem) {
+		.collections-cards {
+			column-count: 2;
+		}
+	}
+
+	@container (min-width: 52rem) {
+		.collections-cards {
+			column-count: 3;
+		}
+	}
+}

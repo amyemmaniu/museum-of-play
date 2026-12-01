@@ -1,15 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 
-const { Title, Img, ImgAltText } = Astro.props;
+// Link (optional): where the whole card goes when clicked
+const { Title, Img, ImgAltText, Link } = Astro.props;
+const Tag = Link ? 'a' : 'div';
 ---
 
-<div class="collection-card">
+<Tag class="collection-card" href={Link}>
 	<h2>{Title}</h2>
 	<div class="collection-card-image">
 		<Image src={Img} alt={ImgAltText} width={700} />
 	</div>
-</div>
+</Tag>
 
 <style lang="scss">
 	.collection-card {
@@ -21,6 +23,8 @@ const { Title, Img, ImgAltText } = Astro.props;
 		box-sizing: border-box;
 		background-color: $color_black;
 		padding: 0.68rem 0.91rem;
+		color: inherit;
+		text-decoration: none; // when the card is a link, only the title underlines (on hover)
 	}
 
 	.collection-card h2 {

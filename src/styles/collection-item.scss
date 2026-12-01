@@ -1,0 +1,90 @@
+// The page for one object in the collection: image, title, then a table of details
+$detail-width: 45rem; // 720px: the title and the details line up, with the image centered above them
+$detail-label-width: 17rem; // 272px: wide enough for "Accession Number" in bold
+
+// Breadcrumb trail above the image: a little room below the header (the trail has its own padding below it)
+.collection-item-crumbs {
+	padding-top: $spacing_medium;
+}
+
+.collection-item {
+	// width stays inside the page's side margins, and the block is centered when the screen is wider
+	width: min(#{$detail-width}, calc(100% - #{2 * $spacing_page-margin}));
+	margin: 0 auto; // the space above comes from the breadcrumb trail's bottom padding
+}
+
+// Centered, scaled down proportionally (never distorted): at most 300px tall, and never wider than the page
+.collection-item-image {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 18.75rem; // 300px
+	margin: 0 auto $spacing_extra-large; // space below the image
+}
+
+.collection-item h1 {
+	margin: 0 0 $spacing_large; // space below the title
+	font-family: $font_family_body;
+	font-size: $font_size_h2;
+	font-weight: normal;
+}
+
+.collection-item-details {
+	margin: 0;
+}
+
+// One detail: bold label, value(s), and a thin line below
+.detail {
+	// Phone: label on the left, value on the right of the same row. They stay at least $spacing_large apart; when the
+	// value doesn't fit that way, it wraps onto its own line below the label, $spacing_extra-small under it.
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between; // label at the left edge, value at the right edge (a wrapped value starts at the left)
+	align-items: center;
+	column-gap: $spacing_large;
+	row-gap: $spacing_extra-small;
+	padding: $spacing_small 0;
+	border-bottom: 1px solid $color_black;
+
+	dt {
+		font-family: $font_family_body;
+		font-size: $font_size_h3;
+		font-weight: bold;
+	}
+
+	dd {
+		margin: 0;
+		font-family: $font_family_body;
+		font-size: $font_size_body;
+		overflow-wrap: anywhere; // a long record URL wraps instead of widening the page
+	}
+
+	// each value (e.g. "Width: 8.5 in." and "Height: 14 in.") on its own line
+	dd span {
+		display: block;
+	}
+
+	// a value with several lines (Dimensions) lines up along the right edge, next to its label
+	dd:has(span + span) {
+		text-align: right;
+	}
+
+	dd a {
+		color: inherit;
+	}
+}
+
+@media (min-width: $breakpoint_desktop) {
+	// Desktop: a fixed label column, with the values lined up in a column beside it
+	.detail {
+		display: grid;
+		grid-template-columns: $detail-label-width minmax(0, 1fr);
+		align-items: center;
+		gap: 0;
+	}
+
+	.detail dd:has(span + span) {
+		text-align: left;
+	}
+}

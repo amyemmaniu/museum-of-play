@@ -53,9 +53,9 @@
 	.leadership-card {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-		column-gap: $spacing_grid; // horizontal space between image and other content
+		column-gap: $spacing_grid;
 		row-gap: 0;
-		align-items: center; // text block is vertically centered with the headshot
+		align-items: center;
 		text-align: left;
 		justify-content: center;
 	}

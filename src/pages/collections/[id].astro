@@ -1,0 +1,74 @@
+---
+import '../../styles/global.scss';
+import '../../styles/collection-item.scss';
+import Head from '../../components/Head.astro';
+import Navbar from '../../components/navigation/Navbar.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { collectionSlug, collectionPath } from '../../scripts/collection-url';
+
+// One page per object in the collection, at /collections/<title as a slug>/ (e.g. /collections/pink-bonnet-doll/)
+export async function getStaticPaths() {
+	const items = await getCollection('collections');
+	return items.map((item) => ({ params: { id: collectionSlug(item.data.title) }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const data = item.data;
+
+// The object's address, built from the site address (astro.config.mjs) and its title:
+// "museum-of-play.amyemmaniu.workers.dev/collections/pink-bonnet-doll". A record-url in the Markdown file overrides it.
+const ownUrl = new URL(collectionPath(data.title), Astro.site);
+const recordHref = data['record-url'] || ownUrl.href;
+const recordText = recordHref.replace(/^https?:\/\//, '');
+
+// The details table: one row per detail, in this order
+const details: { Label: string; Values: string[]; Link?: string }[] = [
+	{ Label: "Category", Values: [data.category] },
+	{ Label: "Place of Origin", Values: [data['place-of-origin']] },
+	{ Label: "Creator", Values: [data.creator] },
+	{ Label: "Date", Values: [data.date] },
+	{ Label: "Dimensions", Values: data.dimensions },
+	{ Label: "Accession Number", Values: [data['accession-number']] },
+	{ Label: "Record URL", Values: [recordText], Link: recordHref },
+];
+
+const crumbs = [
+	{ Title: "Home", Link: "/" },
+	{ Title: "Explore", Link: "/explore" },
+	{ Title: "Collections", Link: "/collections" },
+	{ Title: data.title, Link: "" },
+];
+
+const description = `${data.title} by ${data.creator} (${data.date}), ${data['place-of-origin']}. Part of the Museum of Play's ${data.category} collection. Accession number ${data['accession-number']}.`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<Head title={data.title} description={description} image={data.image} />
+		<Navbar />
+	</head>
+	<body>
+		<div class="collection-item-crumbs">
+			<Breadcrumbs Crumbs={crumbs} />
+		</div>
+		<main class="collection-item">
+			<Image class="collection-item-image" src={data.image} alt={data['image-alt']} width={900} loading="eager" />
+			<h1>{data.title}</h1>
+			<dl class="collection-item-details">
+				{details.map((detail) => (
+					<div class="detail">
+						<dt>{detail.Label}</dt>
+						<dd>
+							{detail.Values.map((value) => (
+								<span>{detail.Link ? <a href={detail.Link}>{value}</a> : value}</span>
+							))}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</main>
+	</body>
+</html>

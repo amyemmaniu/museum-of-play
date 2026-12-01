@@ -1,0 +1,180 @@
+---
+import '../styles/global.scss';
+import Head from '../components/Head.astro';
+import '../styles/collections.scss';
+import Navbar from '../components/navigation/Navbar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import filter_white from '../assets/filter_white.svg';
+import filter_black from '../assets/filter_black.svg';
+import Toggle from '../components/Toggle.astro';
+import ItemCard from '../components/ItemCard.astro';
+import Filter from '../components/Filter.astro';
+import { getCollection } from 'astro:content';
+import { collectionPath } from '../scripts/collection-url';
+
+// Every object in the collection, ordered by accession number
+const items = (await getCollection('collections'))
+	.sort((a, b) => a.data['accession-number'].localeCompare(b.data['accession-number']));
+
+// "All fields" is selected to begin with and must stay first (the page script selects the first item on load)
+const searchCriteria = ["All fields", "Title", "Place of origin", "Creator", "Accession number"]
+	.map((Text) => ({ Text, Checkbox: false, Checked: Text === "All fields" }));
+
+const toggles = [
+	{ Id: "toggle-on-display", Label: "On display" },
+	{ Id: "toggle-by-appointment", Label: "View by appointment" },
+	{ Id: "toggle-has-image", Label: "Has image" },
+];
+
+/* Filter choices. ItemCount shows the "(x)" at the end of the label at the far right of the row.
+The choices are the distinct values found in the Markdown files in src/content/collections, most common first
+(then alphabetical). The counts start as the number of objects with that value; the page script updates them as
+the user filters. */
+const facetChoices = (key: 'category' | 'place-of-origin' | 'creator') => {
+	const counts = new Map<string, number>();
+	for (const item of items) {
+		counts.set(item.data[key], (counts.get(item.data[key]) ?? 0) + 1);
+	}
+	return [...counts]
+		.sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
+		.map(([label, count]) => ({ Text: `${label} (${count})`, Checkbox: true, ItemCount: true }));
+};
+const category = facetChoices('category');
+const placeOfOrigin = facetChoices('place-of-origin');
+const creator = facetChoices('creator');
+const dates = [{ YearRange: true }];
+
+const crumbs = [
+	{ Title: "Home", Link: "/" },
+	{ Title: "Explore", Link: "/explore" },
+	{ Title: "Collections", Link: "" },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+		<head>
+		<Head title="Collections" description="Explore toys, games, and other collection items at the Museum of Play" />
+		<Navbar />
+	</head>
+	<h1>Collections</h1>
+	<body>
+		<Breadcrumbs Crumbs={crumbs} />
+		<p>The Museum of Play is home to tons of toys, games, video game cartridges, and other artifacts of play.</p>
+		<div class="collections-layout">
+			<div class="collections-filtration">
+				<h2>{items.length} objects</h2>
+
+				<button class="hide-filters" type="button" aria-expanded="true" aria-controls="collections-filters">
+					<span class="hide-filters-label">Hide Filters</span>
+					<img class="icon-white" src={filter_white.src} alt="" />
+					<img class="icon-black" src={filter_black.src} alt="" />
+				</button>
+
+				<div class="collections-filters" id="collections-filters">
+					<div class="collections-toggles">
+						{toggles.map((toggle) => (
+							<div class="toggle-row">
+								<label for={toggle.Id}>{toggle.Label}</label>
+								<Toggle Id={toggle.Id} Label={toggle.Label} />
+							</div>
+						))}
+					</div>
+
+					<div class="horizontal-line"></div>
+
+					<div class="collections-filter-list">
+						<Filter Label="Category" Items={category} />
+						<Filter Label="Place of Origin" Items={placeOfOrigin} />
+						<Filter Label="Creator" Items={creator} />
+						<Filter Label="Dates" Items={dates} />
+					</div>
+
+					<div class="horizontal-line"></div>
+				</div>
+			</div>
+
+			<div class="collections-results">
+				<div class="collections-search-bar">
+					<div class="collections-search-criteria">
+						<Filter Label={searchCriteria.find((criterion) => criterion.Checked)?.Text} Items={searchCriteria} />
+					</div>
+					<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collection" />
+				</div>
+
+				<div class="collections-cards">
+					{items.map((item) => (
+						<ItemCard
+							Title={item.data.title}
+							Creator={item.data.creator}
+							Status={item.data.status}
+							Img={item.data.image}
+							ImgAltText={item.data['image-alt']}
+							Link={`${collectionPath(item.data.title)}/`}
+							data-title={item.data.title}
+							data-category={item.data.category}
+							data-place-of-origin={item.data['place-of-origin']}
+							data-creator={item.data.creator}
+							data-date={item.data.date}
+							data-accession-number={item.data['accession-number']}
+							data-status={item.data.status}
+						/>
+					))}
+				</div>
+				<p class="no-results" hidden>No objects match your search query.</p>
+			</div>
+		</div>
+	</body>
+</html>
+
+<script>
+	import { setupCollectionFilter } from '../scripts/filter-cards';
+	setupCollectionFilter();
+
+	// "Hide Filters" / "Show Filters": collapses the toggles and filters
+	const button = document.querySelector<HTMLButtonElement>(".hide-filters");
+	const panel = document.querySelector<HTMLElement>(".collections-filters");
+	const label = button?.querySelector<HTMLElement>(".hide-filters-label");
+	button?.addEventListener("click", () => {
+		if (!panel || !label) {
+			return;
+		}
+		const hide = !panel.hidden;
+		panel.hidden = hide;
+		// lets the stylesheet re-center the results without the filters' column
+		const layout = document.querySelector<HTMLElement>(".collections-layout");
+		layout?.classList.toggle("filters-hidden", hide);
+		// the count + button's height, so the stylesheet can keep the cards from sliding under them
+		const filtration = document.querySelector<HTMLElement>(".collections-filtration");
+		if (hide && layout && filtration) {
+			layout.style.setProperty("--filtration-height", `${filtration.offsetHeight}px`);
+		}
+		label.textContent = hide ? "Show Filters" : "Hide Filters";
+		button.setAttribute("aria-expanded", String(!hide));
+	});
+
+	// Search criteria: picking an item selects it, shows it on the dropdown's button, and re-runs the search
+	const criteria = document.querySelector<HTMLElement>(".collections-search-criteria .filter");
+	const search = document.querySelector<HTMLInputElement>(".collections-search");
+	const items = Array.from(criteria?.querySelectorAll<HTMLElement>(".dropdown-item") ?? []);
+
+	function select(item: HTMLElement) {
+		const text = item.textContent?.trim() ?? "";
+		items.forEach((other) => other.classList.toggle("is-selected", other === item));
+		const criteriaButton = criteria?.querySelector(".filter-button");
+		if (criteriaButton) criteriaButton.textContent = text; // the dropdown's label shows the selected criterion
+		if (search) {
+			search.dispatchEvent(new Event("input")); // re-run the card filter with the new criterion
+		}
+	}
+
+	items.forEach((item) => item.addEventListener("click", () => {
+		select(item);
+		criteria?.classList.remove("open"); // close the menu once a choice is made
+		criteria?.querySelector(".filter-button")?.setAttribute("aria-expanded", "false");
+	}));
+	// "All fields" is selected to begin with (matches the page's searchCriteria)
+	if (items[0]) {
+		select(items[0]);
+	}
+</script>

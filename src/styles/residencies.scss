@@ -20,8 +20,8 @@ p + ul {
 .application-process {
 	display: flex;
 	flex-direction: column;
-	gap: $spacing_large; // between steps
-	margin-top: $spacing_extra-large; // between this section and the content above it
+	gap: $spacing_large;
+	margin-top: $spacing_extra-large;
 	counter-reset: step;
 }
 
@@ -33,12 +33,11 @@ p + ul {
 .application-step h3 {
 	display: flex;
 	align-items: center;
-	gap: $spacing_small; // horizontal space between the number and the H3 text
+	gap: $spacing_small;
 	min-height: $size_icon_large;
 	margin: 0;
 }
 
-// Step number: centered in a black circle
 .application-step h3::before {
 	content: counter(step);
 	display: flex;
@@ -67,8 +66,8 @@ p + ul {
 	margin-top: $spacing_small;
 }
 
-// Mobile: the step number and the H3 sit on one row, vertically centered with each other,
-// with $spacing_extra-small between them; the step text lines up under the H3
+/* Mobile: the step number and the H3 sit on one row, vertically centered with each other,
+with $spacing_extra-small between them; the step text lines up under the H3 */
 @media (max-width: #{$breakpoint_desktop - 1}) {
 	.application-step h3 {
 		align-items: center;
