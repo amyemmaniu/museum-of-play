@@ -7,11 +7,11 @@ ageGroups: ["18 – 24", "25+"]
 keywords: ["painting", "film", "sculpture", "nightmares"]
 description: "Anneliese Blackwell's exhibition of painting, film, sculpture, and hypertext poetry explores how being playful, even as an adult, can be a means of healing from adverse life events."
 images:
-  - src: ../../assets/images/on_view_anneliese-blackwell-the-heart-swims-in-sorrow.png
-    alt: "A forest background with blurry light emanating from lamp posts"
+  src: ../../assets/images/on_view_anneliese-blackwell-the-heart-swims-in-sorrow.png
+  alt: "A two-channel video projected onto adjoining walls"
 banner:
   src: ../../assets/images/banner_anneliese-blackwell.png
-  alt: "Placeholder alt text for the Anneliese Blackwell exhibition banner"
+  alt: "A forest background with blurry light emanating from lamp posts"
 ---
 
 “There’s this recurring nightmare I have in which everyone in my life is disappointed with me. When my mind pulls me into that dream, it’s like I’m staring into a mirror in the dark, watching my reflection become more and more contorted until I can no longer recognize the person staring back at me.
@@ -26,7 +26,7 @@ On the ten thousandth night, the moon wept. And as her ashen light shone down th
 
 It was then that I realized I had been sleeping under the light of ten thousand different moons.”
 
-— _Shatter My Mirror_ dir. Annelise Blackwell (2021)
+— _Shatter My Mirror_ (2021) dir. Annelise Blackwell
 
 ## Description
 
@@ -40,4 +40,4 @@ Students from the Pacific Northwest Ballet School will perform Blackwell’s ori
 
 ## Visitor notes
 
-- _Shatter My Mirror_ features non-graphic depictions of corporal punishment in the home. Viewer discretion is advised
+- _Shatter My Mirror_ (2021) features non-graphic depictions of corporal punishment in the home. Viewer discretion is advised
