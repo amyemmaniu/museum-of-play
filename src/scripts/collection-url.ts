@@ -4,7 +4,7 @@ export function collectionSlug(title: string): string {
 		.normalize('NFKD')
 		.replace(/[̀-ͯ]/g, '') // "é" -> "e"
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-') // spaces and punctuation -> "-"
+		.replace(/[^a-z0-9]+/g, '-') // Replaces spaces and punctuation with "-"
 		.replace(/^-+|-+$/g, '');
 }
 

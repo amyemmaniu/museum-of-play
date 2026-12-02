@@ -179,7 +179,7 @@ export function setupCollectionFilter() {
 			if (!card.hidden) visible++;
 		}
 
-		// The "(n)" of each option: the cards matching everything else that have this option's value
+		// The count of each option: the cards matching everything else that have this option's value
 		for (const facet of facets) {
 			const others = cards.filter((card) => matchesSearch(card) && matchesToggles(card) && matchesYears(card) && matchesFacets(card, facet));
 			for (const option of facet.options) {

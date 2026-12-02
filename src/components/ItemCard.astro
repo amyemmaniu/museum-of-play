@@ -12,7 +12,7 @@ const Tag = Link ? 'a' : 'div';
 	<h2>{Title}</h2>
 	<h3>{Creator}</h3>
 	<p>{Status}</p>
-	<div class="rule"></div>
+	<div class="horizontal-line"></div>
 </Tag>
 
 <style lang="scss">
@@ -21,12 +21,11 @@ const Tag = Link ? 'a' : 'div';
 		flex-direction: column;
 		box-sizing: border-box;
 		width: 100%;
-		max-width: 275px; // the card is as wide as its image (capped at 275px), so the line below is too
+		max-width: 275px; // the card is as wide as its image (capped at 275px), as is the horizontal line below it
 		color: inherit;
 		text-decoration: none;
 	}
 
-	// Overrides the global a:hover (accent): the text stays black, only the title underlines
 	.item-card:hover {
 		color: $color_black;
 		text-decoration: none;
@@ -40,7 +39,7 @@ const Tag = Link ? 'a' : 'div';
 		display: block;
 		width: 100%;
 		max-width: 275px;
-		height: auto; // overrides the height attribute so the image keeps its proportions
+		height: auto;
 	}
 
 	.item-card h2,
@@ -57,12 +56,11 @@ const Tag = Link ? 'a' : 'div';
 	// Space between the title, creator, status, and line
 	.item-card h3,
 	.item-card p,
-	.item-card .rule {
+	.item-card .horizontal-line {
 		margin-top: $spacing_extra-small;
 	}
 
-	// Solid black horizontal line, the full width of the image
-	.item-card .rule {
+	.item-card .horizontal-line {
 		width: 100%;
 		border-top: $border_width_icon solid $color_black;
 	}

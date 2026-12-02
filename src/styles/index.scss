@@ -1,21 +1,23 @@
-// Full-screen black opening panel: fills exactly what is left of the screen below the navbar
+.hero {
+  position: relative;
+  margin-inline: 0; // the hero runs edge to edge; the side margins from global.scss would inset the canvas
+}
+
 .rainbow-reveal {
-	--header-height: #{$header_height_mobile}; // phone navbar: 10px padding above and below the 48px logo
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	--header-height: #{$header_height_mobile};
+	display: block;
 	width: 100%;
-	margin: 0; // cancels the 35px page side margins, which would push a full-width panel off the right edge
-	height: calc(100vh - var(--header-height)); // fallback for browsers without the dynamic viewport units
-	height: calc(100dvh - var(--header-height)); // on phones, follows the visible screen as the address bar shows and hides
+	height: calc(100vh - var(--header-height));
 	background-color: $color_black;
 }
 
-.rainbow-reveal h1 {
-	margin: 0;
-	color: $color_white;
-	text-align: center;
-	justify-content: center;
+.hero h1 {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	pointer-events: none; // mouse movement passes through the heading to the canvas beneath it
+	color: white;
 }
 
 .call-to-action {
@@ -158,10 +160,9 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 
 @media (min-width: $breakpoint_desktop) {
 	.rainbow-reveal {
-		--header-height: #{$header_height_desktop}; // navbar height for desktop
+		--header-height: #{$header_height_desktop};
 	}
 
-	// Desktop: the call to action sits on the far right, with the link just below it
 	.call-to-action {
 		align-items: flex-end;
 		text-align: right;
@@ -176,7 +177,7 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		flex-direction: row;
 		flex-wrap: nowrap;
 		justify-content: center;
-		align-items: stretch; // equal card heights
+		align-items: stretch;
 		gap: 3vw;
 	}
 

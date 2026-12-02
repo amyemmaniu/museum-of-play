@@ -1,6 +1,6 @@
 ---
 import DropdownMenu from "./DropdownMenu.astro";
-import logo from "../../assets/logo.svg";
+import logo from "../assets/logo.svg";
 ---
 
 <header class="header">
@@ -75,7 +75,7 @@ import logo from "../../assets/logo.svg";
 		display: block;
 		width: 100%;
 		height: 3rem; // 48px
-		object-fit: contain; // shrinks without distorting
+		object-fit: contain;
 		object-position: left center;
 	}
 
@@ -95,7 +95,7 @@ import logo from "../../assets/logo.svg";
 	}
 
 	.menu-toggle:hover {
-		background-color: transparent; // overrides global button:hover (accent)
+		background-color: transparent;
 	}
 
 	.bar {
@@ -120,7 +120,7 @@ import logo from "../../assets/logo.svg";
 		transform: translateY(-0.6875rem) rotate(-45deg);
 	}
 
-	/* Phone: the menu is hidden until the hamburger button opens it. It opens over the page (absolute, just below
+	/* Mobile: the menu is hidden until the hamburger button opens it. It opens over the page (absolute, just below
 	the bar) instead of pushing the page down, and scrolls if it is taller than the screen. */
 	.navbar {
 		display: none;
@@ -129,7 +129,7 @@ import logo from "../../assets/logo.svg";
 		left: 0;
 		flex-direction: column;
 		width: 100%;
-		max-height: calc(100dvh - #{$header_height_mobile}); // minus the header bar
+		max-height: calc(100dvh - #{$header_height_mobile});
 		overflow-y: auto;
 		background-color: $color_black;
 	}
@@ -157,7 +157,7 @@ import logo from "../../assets/logo.svg";
 		text-decoration: underline;
 	}
 
-	// Become a Member button. Phone: centered at the bottom of the menu.
+	// Become a Member button. Mobile: centered at the bottom of the menu.
 	.navbar-cta-group {
 		display: flex;
 		align-items: center;
@@ -183,7 +183,7 @@ import logo from "../../assets/logo.svg";
 		}
 	}
 
-	// Same hover as the global button:hover (accent background, black text); also overrides the global a:hover (red text)
+	// Same hover as the global button:hover (accent background, black text); overrides the global a:hover
 	.navbar-cta:hover {
 		background-color: $color_accent;
 		color: $color_black;
@@ -197,7 +197,7 @@ import logo from "../../assets/logo.svg";
 			height: $header_height_desktop;
 		}
 
-		// Desktop: no hamburger; the logo and menu sit directly in the header row, as before
+		// Desktop: no hamburger; the logo and menu sit directly in the header row
 		.header-bar {
 			display: contents;
 		}

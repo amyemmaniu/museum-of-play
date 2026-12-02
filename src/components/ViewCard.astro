@@ -29,7 +29,6 @@ const Tag = Link ? 'a' : 'div';
 		text-decoration: none;
 	}
 
-	// Overrides the global a:hover (accent): the text stays black, only the title underlines
 	.view-card:hover {
 		color: $color_black;
 		text-decoration: none;
@@ -42,7 +41,7 @@ const Tag = Link ? 'a' : 'div';
 	.view-card h3 {
 		font-weight: normal;
 		line-height: 1.2;
-		min-height: 2.4em; // always reserves two lines, so every card's title takes the same height
+		min-height: 2.4em;
 	}
 
 	.badge {
@@ -61,9 +60,9 @@ const Tag = Link ? 'a' : 'div';
 	.view-card :global(img) {
 		display: block;
 		width: 100%;
-		height: auto; // overrides the height attribute so aspect-ratio decides the height
-		aspect-ratio: 4 / 3; // every image is the same size on every card
-		object-fit: cover; // scaled proportionally and cropped to fit, never stretched
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
 	}
 
 	.view-card h3,
@@ -71,17 +70,14 @@ const Tag = Link ? 'a' : 'div';
 		margin: 0;
 	}
 
-	// Space between the badge and the title
 	.view-card .badge {
 		margin-bottom: $spacing_extra-small;
 	}
 
-	// Space between the title and the image
 	.view-card h3 {
 		margin-bottom: $spacing_extra-small;
 	}
 
-	// Space between the image and the date
 	.view-card :global(img) + p {
 		margin-top: $spacing_extra-small;
 	}
