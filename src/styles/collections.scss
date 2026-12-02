@@ -87,12 +87,12 @@
 	margin-top: $spacing_grid;
 }
 
-// Filters open in the flow of the page (not over it): the filters below one that opens move down with the same gap as before
+// Filters open in the flow of the page. The filters below one that opens move down with the same gap as before
 .sidebar .filter .dropdown-items {
 	position: static;
 }
 
-// Dates filter: no underline on hover (the other items underline on desktop)
+// Dates filter: override underline on hover
 .sidebar .dropdown-item:has(.year-range):hover {
 	text-decoration: none;
 }
@@ -106,7 +106,7 @@
 	container-type: inline-size; // the search bar and the cards adapt to the room this column has, not to the screen
 	display: flex;
 	flex-direction: column;
-	align-items: center; // centers the search bar over the cards
+	align-items: center;
 	width: 100%;
 	min-width: 0; // lets the card grid shrink instead of overflowing
 }
@@ -117,7 +117,7 @@
 	flex-direction: column;
 	width: $width_dropdown; // stacked: the input is as wide as the dropdown above it
 	max-width: 100%;
-	margin-block: $spacing_grid (2 * $spacing_grid); // above; below, between the search bar and the cards
+	margin-block: $spacing_grid (2 * $spacing_grid);
 }
 
 .collections-search-criteria {
@@ -154,9 +154,13 @@ $card-width: 275px;
 
 /* The cards flow down each column, and the column area is no wider than its cards plus $spacing_grid between them, so
 the space between cards is $spacing_grid however much room the results have (for example when the sidebar is hidden) */
+@function columns-width($count) {
+	@return calc(#{$count} * #{$card-width} + #{$count - 1} * #{$spacing_grid});
+}
+
 @mixin card-columns($count) {
 	column-count: $count;
-	width: min(100%, calc(#{$count} * #{$card-width} + #{$count - 1} * #{$spacing_grid}));
+	width: min(100%, #{columns-width($count)});
 }
 
 .collections-cards {
@@ -256,20 +260,21 @@ the space between cards is $spacing_grid however much room the results have (for
 		}
 	}
 
-	/* Cards never get narrower than about 14rem: 4 across when the results column is wide enough, then 3, 2, and 1 */
-	@container (min-width: 32rem) {
+	/* A column count is used only when the results column fits that many full-width cards with $spacing_grid between them,
+	so the gap between columns stays $spacing_grid when the sidebar is shown or hidden and the cards never shrink */
+	@container (min-width: #{columns-width(2)}) {
 		.collections-cards {
 			@include card-columns(2);
 		}
 	}
 
-	@container (min-width: 52rem) {
+	@container (min-width: #{columns-width(3)}) {
 		.collections-cards {
 			@include card-columns(3);
 		}
 	}
 
-	@container (min-width: 68rem) {
+	@container (min-width: #{columns-width(4)}) {
 		.collections-cards {
 			@include card-columns(4);
 		}

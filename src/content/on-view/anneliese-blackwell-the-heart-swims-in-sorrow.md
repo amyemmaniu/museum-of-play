@@ -7,8 +7,8 @@ ageGroups: ["18 – 24", "25+"]
 keywords: ["painting", "film", "sculpture", "nightmares"]
 description: "Anneliese Blackwell's exhibition of painting, film, sculpture, and hypertext poetry explores how being playful, even as an adult, can be a means of healing from adverse life events."
 images:
-  src: ../../assets/images/on_view_anneliese-blackwell-the-heart-swims-in-sorrow.png
-  alt: "A two-channel video projected onto adjoining walls"
+  - src: ../../assets/images/on_view_anneliese-blackwell-the-heart-swims-in-sorrow.png
+    alt: "A two-channel video projected onto adjoining walls"
 banner:
   src: ../../assets/images/banner_anneliese-blackwell.png
   alt: "A forest background with blurry light emanating from lamp posts"

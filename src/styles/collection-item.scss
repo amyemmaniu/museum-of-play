@@ -34,13 +34,13 @@ $detail-label-width: 17rem; // 272px: wide enough for "Accession Number" in bold
 	margin: 0;
 }
 
-// One detail: bold label, value(s), and a thin line below
+// One detail comprises a bolded label, value(s) styled as body text, and a thin horizontal line below
 .detail {
-	// Phone: label on the left, value on the right of the same row. They stay at least $spacing_large apart; when the
-	// value doesn't fit that way, it wraps onto its own line below the label, $spacing_extra-small under it.
+	/* Phone: label on the left, value on the right of the same row. They stay at least $spacing_large apart; when the
+	value doesn't fit that way, it wraps onto its own line below the label, $spacing_extra-small under it. */
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between; // label at the left edge, value at the right edge (a wrapped value starts at the left)
+	justify-content: space-between;
 	align-items: center;
 	column-gap: $spacing_large;
 	row-gap: $spacing_extra-small;
@@ -57,15 +57,14 @@ $detail-label-width: 17rem; // 272px: wide enough for "Accession Number" in bold
 		margin: 0;
 		font-family: $font_family_body;
 		font-size: $font_size_body;
-		overflow-wrap: anywhere; // a long record URL wraps instead of widening the page
+		overflow-wrap: anywhere;
 	}
 
-	// each value (e.g. "Width: 8.5 in." and "Height: 14 in.") on its own line
 	dd span {
 		display: block;
 	}
 
-	// a value with several lines (Dimensions) lines up along the right edge, next to its label
+	// A value with several lines (e.g., Dimensions) lines up along the right edge, next to its label
 	dd:has(span + span) {
 		text-align: right;
 	}

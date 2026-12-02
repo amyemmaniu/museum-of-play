@@ -6,7 +6,7 @@ import Navbar from '../../components/navigation/Navbar.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { collectionSlug, collectionPath } from '../../scripts/collection-url';
+import { collectionSlug } from '../../scripts/collection-url';
 
 // One page per object in the collection, at /collections/<title as a slug>/ (e.g. /collections/pink-bonnet-doll/)
 export async function getStaticPaths() {
@@ -17,10 +17,9 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const data = item.data;
 
-/* The object's address, built from the site address (astro.config.mjs) and its title:
-"museum-of-play.amyemmaniu.workers.dev/collections/pink-bonnet-doll". A record-url in the Markdown file overrides it. */
-const ownUrl = new URL(collectionPath(data.title), Astro.site);
-const recordHref = data['record-url'] || ownUrl.href;
+/* The collection schema (content.config.ts) always provides the record-url: the object's own address, built from the site
+address and its title, unless the Markdown file sets one. Shown without the protocol. */
+const recordHref = data['record-url'];
 const recordText = recordHref.replace(/^https?:\/\//, '');
 
 // The details table: one row per detail, in this order
