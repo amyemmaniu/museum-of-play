@@ -10,7 +10,7 @@ $color_secondary: #EA1404;
 $color_tertiary: #4E8252;
 $color_accent: #D1D658;
 $color_neutral: #FDF3CF;
-// $color_neutral, 15% darker: the background of a dropdown item when hovered over
+// The background of a dropdown item when hovered over ($color_neutral, 15% darker)
 $dropdown_item_hover_bg: color.adjust($color_neutral, $lightness: -15%);
 
 // Font Families
