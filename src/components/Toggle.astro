@@ -2,10 +2,10 @@
 import checkmark from "../assets/checkmark.svg";
 
 interface Props {
-	Label: string; // accessible name read by screen readers, e.g. "Show only free events"
-	Name?: string; // form field name
+	Label: string;
+	Name?: string;
 	Id?: string;
-	Checked?: boolean; // starts in the on state
+	Checked?: boolean;
 }
 
 const { Label, Name, Id, Checked = false } = Astro.props;
@@ -71,7 +71,6 @@ const { Label, Name, Id, Checked = false } = Astro.props;
 		transform: translateX(#{$knob});
 	}
 
-	// Off: a plain circle
 	.toggle-off {
 		display: block;
 		width: 100%;

@@ -1,7 +1,7 @@
 ---
 import DropdownItem from "./DropdownItem.astro";
 
-// Link: when given, the label itself is a link (e.g. "Learn" -> /learn) rather than a toggle button
+// Link: when given, the label itself is a link rather than a dropdown menu toggle
 const { Label, Link, Items = [] } = Astro.props;
 ---
 
@@ -22,7 +22,7 @@ const { Label, Link, Items = [] } = Astro.props;
 </div>
 
 <script>
-	// Phone layout has no hover: tapping a toggle button (or the caret beside a linked label) expands/collapses its menu
+	// Mobile layout has no hover: tapping a toggle button (or the caret beside a linked label) expands/collapses its menu
 	document.querySelectorAll<HTMLButtonElement>("button.navbar-button, button.navbar-caret").forEach((button) => {
 		button.addEventListener("click", () => {
 			const menu = button.closest(".dropdown-menu");
@@ -57,12 +57,12 @@ const { Label, Link, Items = [] } = Astro.props;
 	}
 
 	.navbar-button:hover {
-		color: $color_white; // overrides global a:hover (accent) so only the underline changes
-		background-color: $color_black; // overrides global button:hover so the background stays put
+		color: $color_white;
+		background-color: $color_black;
 		text-decoration: underline;
 	}
 
-	// A label that is also a link (e.g. "Learn"): the link fills the row, with a separate caret button beside it
+	// A label that is also a link: the link fills the row, with a separate caret button beside it
 	.menu-row {
 		display: flex;
 	}
@@ -78,14 +78,14 @@ const { Label, Link, Items = [] } = Astro.props;
 		flex-shrink: 0;
 		width: $height_control;
 		height: $height_control;
-		padding: 0 $spacing_extra-small; // the same right padding the other rows' buttons have
+		padding: 0 $spacing_extra-small;
 		border: none;
 		background-color: $color_black;
 		cursor: pointer;
 	}
 
 	.navbar-caret:hover {
-		background-color: $color_black; // overrides global button:hover (accent)
+		background-color: $color_black;
 	}
 
 	// Caret: downward triangle when closed, upward triangle when open
@@ -156,9 +156,9 @@ const { Label, Link, Items = [] } = Astro.props;
 			left: 0;
 			width: $width_dropdown;
 			z-index: 10;
-			// The header has 10px of bottom padding below the 50px menu row. This transparent padding pushes
-			// the visible items past it, so they start right below the black bar. Being part of the
-			// dropdown, it also keeps the hover alive while the pointer crosses that gap.
+			/* The header has 10px of bottom padding below the 50px menu row. This transparent padding pushes
+			the visible items past it, so they start right below the black bar. Being part of the
+			dropdown, it also keeps the hover alive while the pointer crosses that gap. */
 			padding-top: 0.625rem; // 10px
 		}
 	}

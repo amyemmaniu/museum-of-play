@@ -2,7 +2,7 @@
 import '../styles/global.scss';
 import '../styles/collections.scss';
 import Head from '../components/Head.astro';
-import Navbar from '../components/navigation/Navbar.astro';
+import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import filter_white from '../assets/filter_white.svg';
 import filter_black from '../assets/filter_black.svg';
@@ -10,7 +10,7 @@ import Toggle from '../components/Toggle.astro';
 import ItemCard from '../components/ItemCard.astro';
 import Filter from '../components/Filter.astro';
 import { getCollection } from 'astro:content';
-import { collectionPath } from '../scripts/collection-url';
+import { collectionPath } from '../scripts/collection-url.ts';
 
 // Every object in the collection, ordered by accession number
 const items = (await getCollection('collections'))
@@ -141,7 +141,7 @@ const crumbs = [
 		}
 		const hide = !panel.hidden;
 		panel.hidden = hide;
-		// lets the stylesheet re-center the results without the filters' column
+		// Lets the stylesheet re-center the results without the filters' column
 		const layout = document.querySelector<HTMLElement>(".collections-layout");
 		layout?.classList.toggle("filters-hidden", hide);
 		label.textContent = hide ? "Show Filters" : "Hide Filters";
@@ -165,7 +165,7 @@ const crumbs = [
 
 	items.forEach((item) => item.addEventListener("click", () => {
 		select(item);
-		criteria?.classList.remove("open"); // close the menu once a choice is made
+		criteria?.classList.remove("open");
 		criteria?.querySelector(".filter-button")?.setAttribute("aria-expanded", "false");
 	}));
 	// "All fields" is selected to begin with (matches the page's searchCriteria)

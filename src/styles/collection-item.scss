@@ -10,21 +10,21 @@ $detail-label-width: 17rem; // 272px: wide enough for "Accession Number" in bold
 .collection-item {
 	// width stays inside the page's side margins, and the block is centered when the screen is wider
 	width: min(#{$detail-width}, calc(100% - #{2 * $spacing_page-margin}));
-	margin: 0 auto; // the space above comes from the breadcrumb trail's bottom padding
+	margin: 0 auto;
 }
 
-// Centered, scaled down proportionally (never distorted): at most 300px tall, and never wider than the page
+// Centered, scaled down proportionally: at most 300px tall, and never wider than the page
 .collection-item-image {
 	display: block;
 	width: auto;
 	height: auto;
 	max-width: 100%;
 	max-height: 18.75rem; // 300px
-	margin: 0 auto $spacing_extra-large; // space below the image
+	margin: 0 auto $spacing_extra-large;
 }
 
 .collection-item h1 {
-	margin: 0 0 $spacing_large; // space below the title
+	margin: 0 0 $spacing_large;
 	font-family: $font_family_body;
 	font-size: $font_size_h2;
 	font-weight: normal;

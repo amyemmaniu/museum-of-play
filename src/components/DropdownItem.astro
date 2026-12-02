@@ -1,9 +1,9 @@
 ---
-// Checkbox: when true, a checkbox is shown before the label (default: no checkbox)
-// Checked: whether that checkbox starts out checked
-// ItemCount: when true, the number of items at the end of Text (e.g. "Toys (3)") is shown at the far right of the row
-// YearRange: when true, the item is a "From year" / "To year" search instead of a label (Text is not used)
-import search from "../../assets/search.svg";
+/* Checkbox: when true, a checkbox is shown before the label (default: no checkbox)
+Checked: whether that checkbox starts out checked
+ItemCount: when true, the number of items at the end of Text (e.g. "Toys (3)") is shown at the far right of the row
+YearRange: when true, the item is a "From year" / "To year" search instead of a label (Text is not used) */
+import search from "../assets/search.svg";
 
 const { Text, Link, Checkbox = false, Checked = false, ItemCount = false, YearRange = false } = Astro.props;
 
@@ -37,7 +37,6 @@ const lastYear = 2026;
 		text-decoration: none;
 	}
 
-	// Every item is clickable (links, checkboxes, the Search Criteria choices) except the Dates box, whose year fields keep their own cursors
 	.dropdown-item:not(:has(.year-range)) {
 		cursor: pointer;
 	}
@@ -57,15 +56,14 @@ const lastYear = 2026;
 		cursor: pointer;
 	}
 
-	// Checkbox row: box and label side by side
 	p:has(.checkbox) {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: $spacing_extra-small; // between the checkbox and the label
+		gap: $spacing_extra-small;
 	}
 
-	// label text may shrink and break anywhere, so an unbroken long word can't push past the item's width
+	// Label text may shrink and break anywhere, so an unbroken long word can't push past the item's width
 	.checkbox-label span {
 		min-width: 0;
 		overflow-wrap: anywhere;

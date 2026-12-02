@@ -1,4 +1,3 @@
-// Paragraph spacing
 .forward p,
 .amenities p,
 .application-process p {
@@ -20,8 +19,8 @@ p + ul {
 .application-process {
 	display: flex;
 	flex-direction: column;
-	gap: $spacing_large; // between steps
-	margin-top: $spacing_extra-large; // between this section and the content above it
+	gap: $spacing_large;
+	margin-top: $spacing_extra-large;
 	counter-reset: step;
 }
 

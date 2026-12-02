@@ -32,15 +32,15 @@ const { Cards = [] } = Astro.props;
 		const prev = carousel.querySelector<HTMLButtonElement>('.arrow-prev')!;
 		const next = carousel.querySelector<HTMLButtonElement>('.arrow-next')!;
 		const dots = Array.from(carousel.querySelectorAll<HTMLElement>('.dot'));
-		const cards = Array.from(track.children) as HTMLElement[]; // the real cards (captured before any clones are added)
+		const cards = Array.from(track.children) as HTMLElement[];
 		const count = cards.length;
 
 		// Distance from one card to the next (card width + the gap between cards)
 		const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
 
-		// The carousel never hits an end. Copies of the last cards sit before the first card and copies of the
-		// first cards sit after the last, as many as are on screen at once (one on phones, two on desktop).
-		// Once scrolling settles on a copy, the track jumps to the identical real card.
+		/* The carousel never hits an end. Copies of the last cards sit before the first card and copies of the
+		first cards sit after the last, as many as are on screen at once (one on phones, two on desktop).
+		Once scrolling settles on a copy, the track jumps to the identical real card. */
 		const isDesktop = window.matchMedia('(min-width: 768px)');
 		let clones: HTMLElement[] = [];
 		let pad = 0; // number of copies on each side
