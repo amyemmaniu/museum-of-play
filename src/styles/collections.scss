@@ -150,12 +150,19 @@
 	opacity: 1;
 }
 
-/* ItemCards: one column by default. The images have different heights, so the cards flow down each column (instead of
-sitting in fixed rows) and every card is exactly $spacing_grid below the one above it. */
+$card-width: 275px;
+
+/* The cards flow down each column, and the column area is no wider than its cards plus $spacing_grid between them, so
+the space between cards is $spacing_grid however much room the results have (for example when the sidebar is hidden) */
+@mixin card-columns($count) {
+	column-count: $count;
+	width: min(100%, calc(#{$count} * #{$card-width} + #{$count - 1} * #{$spacing_grid}));
+}
+
 .collections-cards {
-	column-count: 1;
+	@include card-columns(1);
 	column-gap: $spacing_grid;
-	width: 100%;
+	margin-inline: auto;
 	margin-bottom: -$spacing_grid;
 }
 
@@ -167,8 +174,7 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 .collections-cards > * {
 	break-inside: avoid;
 	margin: 0 auto;
-	// Padding, not margin, for the space below a card: a margin at the bottom of a column is dropped by the column layout,
-	// which made the -$spacing_grid above pull the cards over the page's bottom padding
+	/* padding, not margin: a margin at the bottom of a column is dropped by the column layout */
 	padding-bottom: $spacing_grid;
 }
 
@@ -250,16 +256,22 @@ sitting in fixed rows) and every card is exactly $spacing_grid below the one abo
 		}
 	}
 
-	// Cards never get narrower than about 14rem: 3 across when the results column is wide enough, then 2, then 1
+	/* Cards never get narrower than about 14rem: 4 across when the results column is wide enough, then 3, 2, and 1 */
 	@container (min-width: 32rem) {
 		.collections-cards {
-			column-count: 2;
+			@include card-columns(2);
 		}
 	}
 
 	@container (min-width: 52rem) {
 		.collections-cards {
-			column-count: 3;
+			@include card-columns(3);
+		}
+	}
+
+	@container (min-width: 68rem) {
+		.collections-cards {
+			@include card-columns(4);
 		}
 	}
 }
