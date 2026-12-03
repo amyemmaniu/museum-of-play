@@ -20,17 +20,10 @@
 	width: 100%;
 }
 
-.statements h2 {
-	margin: 0 0 $spacing_large;
-}
-
-.statements h3,
-.statements p {
-	margin: 0;
-}
-
+// The space below each heading is the global standard ($spacing_large below an h2, $spacing_medium below an h3)
+.statements h2,
 .statements h3 {
-	margin-bottom: $spacing_extra-small;
+	margin-top: 0;
 }
 
 .value + .value {

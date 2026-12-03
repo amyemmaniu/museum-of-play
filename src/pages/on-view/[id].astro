@@ -38,6 +38,8 @@ const crumbs = [
 		{(item.data.banner ? [item.data.banner] : item.data.images).map((image) => (
 			<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
 		))}
-		<Content />
+		<div class="post-content">
+			<Content />
+		</div>
 	</body>
 </html>

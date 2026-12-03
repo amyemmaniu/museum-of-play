@@ -36,33 +36,62 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 	const cards = Array.from(container.children) as HTMLElement[];
 	const noResults = document.querySelector<HTMLElement>('.no-results');
 
-	// Each dropdown on the page, paired with the card data it filters on
+	/* Each dropdown on the page, paired with the card data it filters on, and its options: the checkbox, the label
+	(without the "(n)" count) and the element showing the count, if the option has one */
 	const filters = Array.from(document.querySelectorAll<HTMLElement>('.filter')).flatMap((filter) => {
 		const label = filter.querySelector('.filter-button')?.textContent?.trim();
 		const group = groups.find((g) => g.label === label);
-		return group ? [{ filter, group }] : [];
+		if (!group) {
+			return [];
+		}
+		const options = Array.from(filter.querySelectorAll<HTMLElement>('.checkbox-label')).map((row) => ({
+			box: row.querySelector<HTMLInputElement>('input')!,
+			name: row.querySelector('span')?.textContent?.trim() ?? '',
+			count: row.querySelector<HTMLElement>('.item-count'),
+		}));
+		return [{ filter, group, options }];
 	});
 
 	function apply() {
 		const query = search!.value.trim().toLowerCase();
 
 		// For each dropdown: the labels of the checked boxes
-		const checkedByFilter = filters.map(({ filter, group }) => ({
+		const checkedByFilter = filters.map(({ group, options }) => ({
 			group,
-			checked: Array.from(filter.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked'))
-				.map((box) => box.closest('label')?.textContent?.trim() ?? ''),
+			options,
+			checked: options.filter((option) => option.box.checked).map((option) => option.name),
 		}));
+
+		const haystackOf = (card: HTMLElement) => `${card.dataset.title ?? ''} ${card.dataset.keywords ?? ''}`.toLowerCase();
+		// All the dropdowns at once, except (optionally) one, which that dropdown's own counts leave out
+		const matchesFilters = (card: HTMLElement, skip?: (typeof checkedByFilter)[number]) =>
+			checkedByFilter.every((entry) =>
+				entry === skip || entry.checked.length === 0 || entry.group.values(card).some((value) => entry.checked.includes(value)),
+			);
 
 		let visible = 0;
 		for (const card of cards) {
-			const haystack = `${card.dataset.title ?? ''} ${card.dataset.keywords ?? ''}`.toLowerCase();
-			const matchesSearch = haystack.includes(query);
-			const matchesFilters = checkedByFilter.every(({ group, checked }) =>
-				checked.length === 0 || group.values(card).some((value) => checked.includes(value)),
-			);
-			card.hidden = !(matchesSearch && matchesFilters);
+			card.hidden = !(haystackOf(card).includes(query) && matchesFilters(card));
 			if (!card.hidden) visible++;
 		}
+
+		/* The count beside each option: the cards that match the search and every other dropdown and have this option's
+		value, so it is how many cards would show if the option were checked */
+		for (const entry of checkedByFilter) {
+			const others = cards.filter((card) => haystackOf(card).includes(query) && matchesFilters(card, entry));
+			for (const option of entry.options) {
+				const count = others.filter((card) => entry.group.values(card).includes(option.name)).length;
+				if (option.count) {
+					option.count.textContent = `(${count})`;
+				}
+				// An option no card matches is left out of the list, unless it is checked (the user must still be able to uncheck it)
+				const row = option.box.closest<HTMLElement>('.dropdown-item');
+				if (row) {
+					row.hidden = count === 0 && !option.box.checked;
+				}
+			}
+		}
+
 		if (noResults) noResults.hidden = visible > 0;
 	}
 
@@ -183,7 +212,15 @@ export function setupCollectionFilter() {
 		for (const facet of facets) {
 			const others = cards.filter((card) => matchesSearch(card) && matchesToggles(card) && matchesYears(card) && matchesFacets(card, facet));
 			for (const option of facet.options) {
-				if (option.count) option.count.textContent = `(${others.filter((card) => facet.value(card) === option.name).length})`;
+				const count = others.filter((card) => facet.value(card) === option.name).length;
+				if (option.count) {
+					option.count.textContent = `(${count})`;
+				}
+				// An option no card matches is left out of the list, unless it is checked (the user must still be able to uncheck it)
+				const row = option.box.closest<HTMLElement>('.dropdown-item');
+				if (row) {
+					row.hidden = count === 0 && !option.box.checked;
+				}
 			}
 		}
 

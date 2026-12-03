@@ -1,19 +1,13 @@
-// Paragraph spacing
-.forward p,
-.amenities p,
-.application-process p {
-	margin: 0;
+/* Headings, paragraphs and lists get their spacing from global.scss. Here: one section and the next is
+$spacing_extra-large, and one step and the next is $spacing_large (the gap below) */
+.amenities h2,
+.application-step h2 {
+	margin-top: 0;
 }
 
-.forward p + p,
-.amenities p + p,
-.application-process p + p {
-	margin-top: $spacing_small;
-}
-
-// Space between a paragraph and the list that follows it
-p + ul {
-	margin-top: $spacing_small;
+.amenities,
+.application-process {
+	margin-top: $spacing_extra-large;
 }
 
 // Application process: numbered steps
@@ -21,7 +15,6 @@ p + ul {
 	display: flex;
 	flex-direction: column;
 	gap: $spacing_large;
-	margin-top: $spacing_extra-large;
 	counter-reset: step;
 }
 
@@ -35,7 +28,7 @@ p + ul {
 	align-items: center;
 	gap: $spacing_small;
 	min-height: $size_icon_large;
-	margin: 0;
+	margin-top: 0; // the space below comes from the global h3 standard
 }
 
 .application-step h3::before {
@@ -59,11 +52,6 @@ p + ul {
 .application-step > p,
 .application-step > ul {
 	margin-left: calc(#{$size_icon_large} + #{$spacing_small});
-}
-
-.application-step h3 + p,
-.application-step h3 + ul {
-	margin-top: $spacing_small;
 }
 
 /* Mobile: the step number and the H3 sit on one row, vertically centered with each other,
