@@ -26,7 +26,6 @@
 // The space below the heading is the global h2 standard ($spacing_large)
 .areas-that-benefit h2,
 .gifts-in-action h2 {
-	margin-top: 0;
 	font-size: $font_size_h1-mobile;
 	font-weight: normal;
 }
@@ -35,7 +34,6 @@
 	.frontmatter {
 		flex-direction: row;
 		align-items: flex-start;
-		gap: $spacing_large;
 	}
 
 	.frontmatter > * {

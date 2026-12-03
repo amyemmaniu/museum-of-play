@@ -117,7 +117,6 @@ const { Label, Link, Items = [] } = Astro.props;
 		display: flex;
 	}
 
-	// Desktop: the menu shrinks to its label (no caret) and its items drop down over the page on hover/focus
 	@media (min-width: $breakpoint_desktop) {
 		.dropdown-menu {
 			position: relative;
@@ -126,9 +125,6 @@ const { Label, Link, Items = [] } = Astro.props;
 
 		.navbar-button {
 			justify-content: center;
-		}
-
-		.navbar-button {
 			width: auto;
 		}
 
@@ -136,7 +132,6 @@ const { Label, Link, Items = [] } = Astro.props;
 			display: none;
 		}
 
-		// Desktop: items open on hover, so no caret button; the row shrinks to the link
 		.navbar-caret {
 			display: none;
 		}

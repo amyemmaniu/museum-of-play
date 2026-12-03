@@ -101,6 +101,12 @@ $spacing_small apart, set above.) A page or component can still set its own spac
 	margin-bottom: $spacing_medium;
 }
 
+/* H2 and H3 have no space above them of their own (not the browser's default), so a heading's top spacing is set
+by whatever sits above it, or by the page when it needs a gap between sections */
+:where(h2, h3) {
+	margin-top: 0;
+}
+
 :where(h2 + *, h3 + *, nav[aria-label="Breadcrumb"] + *) {
 	margin-top: 0;
 }

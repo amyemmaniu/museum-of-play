@@ -1,12 +1,5 @@
 /* Headings, paragraphs and lists get their spacing from global.scss. Here: one section and the next is
 $spacing_extra-large, and one step and the next is $spacing_large (the gap below) */
-.application-step h2 {
-	margin-top: 0;
-}
-
-.application-process {
-	margin-top: $spacing_extra-large;
-}
 
 // Application process: numbered steps
 .application-process {
@@ -14,6 +7,7 @@ $spacing_extra-large, and one step and the next is $spacing_large (the gap below
 	flex-direction: column;
 	gap: $spacing_large;
 	counter-reset: step;
+	margin-top: $spacing_extra-large;
 }
 
 .application-step {
@@ -58,10 +52,5 @@ with $spacing_extra-small between them; the step text lines up under the H3 */
 	.application-step h3 {
 		align-items: center;
 		gap: $spacing_extra-small;
-	}
-
-	.application-step > p,
-	.application-step > ul {
-		margin-left: calc(#{$size_icon_large} + #{$spacing_extra-small});
 	}
 }

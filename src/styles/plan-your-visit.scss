@@ -9,9 +9,3 @@
 .accessibility-group + .accessibility-group {
 	margin-top: $spacing_extra-large;
 }
-
-// The space below each heading is the global standard ($spacing_large below an h2, $spacing_medium below an h3)
-.visit-sections h2,
-.visit-sections h3 {
-	margin-top: 0;
-}

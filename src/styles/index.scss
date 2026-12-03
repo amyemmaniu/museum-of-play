@@ -100,21 +100,6 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 
 .membership-promo h1 {
 	order: 1;
-}
-.membership-promo p {
-	order: 2;
-}
-.membership-promo ul {
-	order: 3;
-}
-.membership-promo .promo-slideshow {
-	order: 4;
-}
-.membership-promo .purchase-membership-button {
-	order: 5;
-}
-
-.membership-promo h1 {
 	margin: 0;
 	color: $color_white;
 	font-family: $font_family_body;
@@ -123,12 +108,14 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 }
 
 .membership-promo p {
+	order: 2;
 	margin: 0;
 	color: $color_white;
 	font-size: 0.625rem;
 }
 
 .membership-promo ul {
+	order: 3;
 	display: flex;
 	flex-direction: column;
 	gap: $spacing_extra-small;
@@ -154,11 +141,13 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 }
 
 .membership-promo .promo-slideshow {
+	order: 4;
 	width: 100%;
 	height: 12.9375rem;
 }
 
 .purchase-membership-button {
+	order: 5;
 	width: 100%;
 	padding: $spacing_extra-small;
 	border: none;
@@ -172,6 +161,7 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 @media (min-width: $breakpoint_desktop) {
 	.rainbow-reveal {
 		--header-height: #{$header_height_desktop};
+		cursor: crosshair;
 	}
 
 	.call-to-action {

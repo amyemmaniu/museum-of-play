@@ -27,29 +27,11 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 }
 
 .on-view-search {
-	box-sizing: border-box;
+	@include text-input;
 	width: 100%;
 	height: $height_control; // the same height as the Filter buttons
 	padding: 0 search-scaled(8);
-	border: $border_width_button solid $color_gray;
 	border-radius: search-scaled(8);
-	background-color: $color_white;
-	color: $color_black;
-	font-family: $font_family_body;
-	font-size: $font_size_body; // same size as the placeholder, so the text is centered in the box
-	line-height: normal;
-	outline: none;
-}
-
-.on-view-search:focus {
-	border-color: $color_black;
-}
-
-.on-view-search::placeholder {
-	color: $color_black;
-	opacity: 1;
-	font-family: $font_family_body;
-	font-size: $font_size_body;
 	line-height: normal;
 }
 
@@ -75,18 +57,12 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 	}
 
 	.on-view-search {
-		height: $height_control;
 		padding: 0 $spacing_extra-small;
 		border-radius: $border_radius_body;
-		font-size: $font_size_body;
 		flex: 1 1 20rem;
 		min-width: 0;
 		max-width: 40rem;
 		margin-left: auto;
-	}
-
-	.on-view-search::placeholder {
-		font-size: $font_size_body;
 	}
 }
 
