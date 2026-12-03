@@ -1,9 +1,10 @@
 ---
 import DropdownItem from "../components/DropdownItem.astro";
-const { Label, Link, Items = [] } = Astro.props;
+// CloseOnOutsideClick: when true, clicking or tapping anywhere outside this filter closes it while it is open
+const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 ---
 
-<div class="filter">
+<div class="filter" data-close-on-outside={CloseOnOutsideClick ? "" : undefined}>
 	{Link
 		? <a class="filter-button" href={Link}>{Label}</a>
 		: <button class="filter-button" type="button" aria-expanded="false">{Label}</button>}
@@ -23,6 +24,16 @@ const { Label, Link, Items = [] } = Astro.props;
 			const menu = button.closest(".filter");
 			const isOpen = menu?.classList.toggle("open") ?? false;
 			button.setAttribute("aria-expanded", String(isOpen));
+		});
+	});
+
+	// Filters that opt in close when the user clicks or taps outside them (a click on the filter itself is not outside)
+	document.addEventListener("click", (event) => {
+		document.querySelectorAll<HTMLElement>(".filter.open[data-close-on-outside]").forEach((menu) => {
+			if (!menu.contains(event.target as Node)) {
+				menu.classList.remove("open");
+				menu.querySelector(".filter-button")?.setAttribute("aria-expanded", "false");
+			}
 		});
 	});
 </script>
@@ -76,16 +87,22 @@ const { Label, Link, Items = [] } = Astro.props;
 		border-bottom: $caret_height solid $color_white;
 	}
 
-	// The open list overlays the page (absolute, just below the button) instead of pushing the content down
+	// On mobile the open list is in the flow of the page: it pushes the content below it down instead of covering it
 	.dropdown-items {
 		display: none;
-		position: absolute;
-		top: 100%;
-		left: 0;
-		z-index: 20;
 		flex-direction: column;
 		width: $width_dropdown;
 		max-width: 100%;
+	}
+
+	// On desktop the open list overlays the page (absolute, just below the button)
+	@media (min-width: $breakpoint_desktop) {
+		.dropdown-items {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			z-index: 20;
+		}
 	}
 
 	// Every item is 250px wide (on any screen size) and grows taller for longer labels
