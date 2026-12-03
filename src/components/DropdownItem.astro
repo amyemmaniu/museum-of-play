@@ -12,7 +12,7 @@ const countMatch = ItemCount ? Text?.match(/^(.*?)\s*(\(\d+\))$/) : null;
 const label = countMatch ? countMatch[1] : Text;
 const count = countMatch?.[2];
 
-// Starting values of the year range: the earliest and latest years in the collection
+// Placeholders of the year range (the boxes start empty, which means no limit): the earliest and latest years in the collection
 const firstYear = 1836;
 const lastYear = 2026;
 ---
@@ -21,8 +21,8 @@ const lastYear = 2026;
 	{YearRange
 		? (
 			<form class="year-range">
-				<label class="year-field">From year<input type="number" name="from-year" value={firstYear} min={firstYear} max={lastYear} /></label>
-				<label class="year-field">To year<input type="number" name="to-year" value={lastYear} min={firstYear} max={lastYear} /></label>
+				<label class="year-field">From year<input type="number" name="from-year" placeholder={String(firstYear)} min={firstYear} max={lastYear} /></label>
+				<label class="year-field">To year<input type="number" name="to-year" placeholder={String(lastYear)} min={firstYear} max={lastYear} /></label>
 				<button class="year-search" type="submit" aria-label="Search by year range"><img src={search.src} alt="" /></button>
 			</form>
 		)
