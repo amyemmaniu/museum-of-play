@@ -21,7 +21,7 @@ const Tag = Link ? 'a' : 'div';
 		flex-direction: column;
 		box-sizing: border-box;
 		width: 100%;
-		max-width: 275px; // the card is as wide as its image (capped at 275px), as is the horizontal line below it
+		max-width: var(--item-card-max-width, 275px); // the card is as wide as its image (capped at 275px unless the page sets the variable), as is the horizontal line below it
 		color: inherit;
 		text-decoration: none;
 	}
@@ -38,8 +38,8 @@ const Tag = Link ? 'a' : 'div';
 	.item-card :global(img) {
 		display: block;
 		width: 100%;
-		max-width: 275px;
-		height: auto;
+		max-width: var(--item-card-max-width, 275px);
+		height: auto; // keeps the photo's own proportions (no cropping)
 	}
 
 	.item-card h2,
@@ -51,6 +51,12 @@ const Tag = Link ? 'a' : 'div';
 	// Space between the image and the title
 	.item-card h2 {
 		margin-top: $spacing_small;
+		// A title longer than two lines ends in an ellipsis
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 
 	// Space between the title, creator, status, and line

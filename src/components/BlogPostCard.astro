@@ -46,6 +46,12 @@ const { Title, Img, ImgAltText, Date, Link, ...attrs } = Astro.props; // attrs: 
 		line-height: 1.2;
 		min-height: 2.4em;
 		text-align: left;
+		// A title longer than two lines ends in an ellipsis
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 
 	.blog-post-card .date {

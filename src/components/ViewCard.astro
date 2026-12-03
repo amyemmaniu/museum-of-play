@@ -42,6 +42,12 @@ const Tag = Link ? 'a' : 'div';
 		font-weight: normal;
 		line-height: 1.2;
 		min-height: 2.4em;
+		// A title longer than two lines ends in an ellipsis
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 
 	.badge {

@@ -1,5 +1,5 @@
 ---
-title: "Sable Sparrow Café Now Open!"
+title: "Sable Sparrow Takes the Stage!"
 date: 2024-03-21
 author: "Roselyn Scott, Contributor"
 category: "Dining"

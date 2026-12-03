@@ -152,21 +152,33 @@
 
 $card-width: 275px;
 
-/* The cards flow down each column, and the column area is no wider than its cards plus $spacing_grid between them, so
-the space between cards is $spacing_grid however much room the results have (for example when the sidebar is hidden) */
+/* The cards fill each row from left to right (a grid, not CSS columns, which fill top to bottom and so reshuffle the cards
+whenever the column count changes). The grid is no wider than its cards plus $spacing_grid between them, so the space
+between cards is $spacing_grid however much room the results have (for example when the sidebar is hidden) */
 @function columns-width($count) {
 	@return calc(#{$count} * #{$card-width} + #{$count - 1} * #{$spacing_grid});
 }
 
 @mixin card-columns($count) {
-	column-count: $count;
+	--card-columns: #{$count};
+	grid-template-columns: repeat(var(--card-columns), minmax(0, $card-width));
 	width: min(100%, #{columns-width($count)});
 }
 
 .collections-cards {
 	@include card-columns(1);
-	column-gap: $spacing_grid;
+	display: grid;
+	align-items: start; // each card keeps its own height instead of stretching to the tallest card in its row
+	gap: $spacing_grid;
 	margin-inline: auto;
+}
+
+/* Added by masonry-grid.ts once it runs. The rows are 1px tall and each card spans as many as its height plus
+$spacing_grid (set by the script), so the space under a card is $spacing_grid whatever its neighbors' heights are.
+The row gap is 0 because the spans already include it; the last card's span adds one extra $spacing_grid, taken back here. */
+.collections-cards.is-masonry {
+	grid-auto-rows: 1px;
+	row-gap: 0;
 	margin-bottom: -$spacing_grid;
 }
 
@@ -176,10 +188,7 @@ the space between cards is $spacing_grid however much room the results have (for
 }
 
 .collections-cards > * {
-	break-inside: avoid;
 	margin: 0 auto;
-	/* padding, not margin: a margin at the bottom of a column is dropped by the column layout */
-	padding-bottom: $spacing_grid;
 }
 
 // Room for the dropdown (250px) plus a usable search input: they sit side by side
@@ -258,6 +267,14 @@ the space between cards is $spacing_grid however much room the results have (for
 		.collections-search-bar {
 			max-width: min(40rem, max(#{$width_dropdown}, calc(100% - #{2 * ($width_dropdown + $spacing_grid)})));
 		}
+
+		/* The column count stays the same as with the filters shown; the cards stretch (image height follows the width)
+		so the grid fills the layout, and the gaps between cards stay $spacing_grid in both directions */
+		.collections-cards {
+			--item-card-max-width: none;
+			grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
+			width: 100%;
+		}
 	}
 
 	/* A column count is used only when the results column fits that many full-width cards with $spacing_grid between them,
@@ -271,12 +288,6 @@ the space between cards is $spacing_grid however much room the results have (for
 	@container (min-width: #{columns-width(3)}) {
 		.collections-cards {
 			@include card-columns(3);
-		}
-	}
-
-	@container (min-width: #{columns-width(4)}) {
-		.collections-cards {
-			@include card-columns(4);
 		}
 	}
 }

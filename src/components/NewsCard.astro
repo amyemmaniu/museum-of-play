@@ -14,7 +14,7 @@ const withItalics = (text: string) =>
 <div class="news-card">
 	<div class="news-card-inner">
 		<div class="news-card-content">
-			<h2>{withItalics(Title).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</h2>
+			<h2><span class="news-card-title">{withItalics(Title).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</span></h2>
 			<div class="snippet">
 				{(Array.isArray(Snippet) ? Snippet : [Snippet]).filter(Boolean).map((paragraph: string) => <p>{withItalics(paragraph).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</p>)}
 			</div>
@@ -78,6 +78,17 @@ const withItalics = (text: string) =>
 		font-weight: normal;
 		line-height: 1.2;
 		text-align: center;
+	}
+
+	/* The h2 centers its title with flex, and a line clamp needs its own box, so the clamp is on this span.
+	A title longer than two lines ends in an ellipsis */
+	.news-card-title {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
+		min-width: 0;
 	}
 
 	.snippet {
