@@ -9,6 +9,7 @@ import filter_black from '../assets/filter_black.svg';
 import Toggle from '../components/Toggle.astro';
 import ItemCard from '../components/ItemCard.astro';
 import Filter from '../components/Filter.astro';
+import SelectFilters from '../components/SelectFilters.astro';
 import { getCollection } from 'astro:content';
 import { collectionPath } from '../scripts/collection-url.ts';
 
@@ -95,11 +96,14 @@ const crumbs = [
 			</div>
 
 			<div class="collections-results">
-				<div class="collections-search-bar">
-					<div class="collections-search-criteria">
-						<Filter Label={searchCriteria.find((criterion) => criterion.Checked)?.Text} Items={searchCriteria} />
+				<div class="collections-search-area">
+					<div class="collections-search-bar">
+						<div class="collections-search-criteria">
+							<Filter Label={searchCriteria.find((criterion) => criterion.Checked)?.Text} Items={searchCriteria} CloseOnOutsideClick />
+						</div>
+						<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collections" />
 					</div>
-					<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collections" />
+					<SelectFilters />
 				</div>
 
 				<div class="collections-cards">

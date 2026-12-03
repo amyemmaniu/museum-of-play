@@ -156,7 +156,7 @@ export function setupCollectionFilter() {
 	const matchesYears = (card: HTMLElement) => {
 		const from = appliedFrom === '' ? NaN : Number(appliedFrom);
 		const to = appliedTo === '' ? NaN : Number(appliedTo);
-		const min = Number(fromYear?.min), max = Number(toYear?.max);
+		const min = Number(fromYear?.dataset.min), max = Number(toYear?.dataset.max);
 		const narrowed = (!isNaN(from) && from > min) || (!isNaN(to) && to < max);
 		if (!narrowed) return true; // the full range of the collection: don't filter
 		const year = yearOf(card);
@@ -196,8 +196,42 @@ export function setupCollectionFilter() {
 	document.querySelector('.collections-layout')?.addEventListener('change', (event) => {
 		if (!(event.target as HTMLElement).closest('.year-range')) apply();
 	});
+	/* A year box is fine when it is empty (no limit) or holds a whole number of 1 to 4 digits. Anything else, such as
+	letters, "1e3", "19.5" or "12345", is not a year. The boxes are text inputs (not type="number") so the user can
+	type anything and see the error, instead of the browser silently dropping letters. */
+	const isValidYear = (box?: HTMLInputElement | null) =>
+		!box || box.value.trim() === '' || /^[1-9]\d{0,3}$/.test(box.value.trim());
+	const yearError = yearForm?.closest('.dropdown-item')?.querySelector<HTMLElement>('.year-error');
+
+	// Shows the error under the boxes, with a red border on each box that is the problem
+	const showYearErrors = () => {
+		const notYears = [fromYear, toYear].map((box) => !isValidYear(box));
+		/* Two good years can still be a mistake: a From year after the To year matches nothing. Both boxes are
+		marked, since either one could be the one to change. */
+		const reversed = !notYears[0] && !notYears[1] && fromYear?.value.trim() !== '' && toYear?.value.trim() !== ''
+			&& Number(fromYear?.value) > Number(toYear?.value);
+		[fromYear, toYear].forEach((box, index) => {
+			const invalid = notYears[index] || reversed;
+			box?.classList.toggle('is-invalid', invalid);
+			box?.setAttribute('aria-invalid', String(invalid));
+		});
+		const anyInvalid = reversed || notYears.some(Boolean);
+		if (yearError) {
+			yearError.hidden = !anyInvalid;
+			yearError.textContent = reversed ?'The From year must not be after the To year.' : 'Please enter a valid year.';
+		}
+		return anyInvalid;
+	};
+
+	/* The boxes are checked as the user types, so a mistake shows right away (and goes away once it is fixed);
+	the filter itself still only changes when the user searches */
+	[fromYear, toYear].forEach((box) => box?.addEventListener('input', showYearErrors));
+
 	yearForm?.addEventListener('submit', (event) => {
 		event.preventDefault(); // the search icon applies the range here instead of reloading the page
+		if (showYearErrors()) {
+			return; // the range that is already applied stays until both boxes are fine
+		}
 		appliedFrom = fromYear?.value ?? '';
 		appliedTo = toYear?.value ?? '';
 		apply();

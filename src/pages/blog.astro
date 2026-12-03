@@ -5,6 +5,7 @@ import Head from '../components/Head.astro';
 import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Filter from "../components/Filter.astro";
+import SelectFilters from "../components/SelectFilters.astro";
 import BlogPostCard from '../components/BlogPostCard.astro';
 import { getCollection } from 'astro:content';
 
@@ -39,11 +40,14 @@ const crumbs = [
 	<h1>Blog</h1>
 	<body>
 		<Breadcrumbs Crumbs={crumbs} />
-		<div class="blog-controls">
-			<div class="blog-filter">
-				<Filter Label="Category" Items={categories.map((Text) => ({ Text, Checkbox: true }))} />
+		<div class="blog-toolbar">
+			<div class="blog-controls">
+				<div class="blog-filter">
+					<Filter Label="Category" Items={categories.map((Text) => ({ Text, Checkbox: true }))} CloseOnOutsideClick />
+				</div>
+				<input class="blog-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
 			</div>
-			<input class="blog-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
+			<SelectFilters />
 		</div>
 
 		<div class="blog-post-cards">

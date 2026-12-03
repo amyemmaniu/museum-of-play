@@ -5,6 +5,7 @@ import Head from '../components/Head.astro';
 import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Filter from "../components/Filter.astro";
+import SelectFilters from "../components/SelectFilters.astro";
 import ViewCard from "../components/ViewCard.astro";
 import { getCollection } from 'astro:content';
 
@@ -50,19 +51,22 @@ const crumbs = [
 	<h1>On View</h1>
 	<body>
 		<Breadcrumbs Crumbs={crumbs} />
-		<div class="on-view-controls">
-			<div class="on-view-filters">
-				<div class="on-view-filter">
-					<Filter Label="Age Group" Items={ageGroups} />
+		<div class="on-view-toolbar">
+			<div class="on-view-controls">
+				<div class="on-view-filters">
+					<div class="on-view-filter">
+						<Filter Label="Age Group" Items={ageGroups} CloseOnOutsideClick />
+					</div>
+					<div class="on-view-filter">
+						<Filter Label="Type" Items={types} CloseOnOutsideClick />
+					</div>
+					<div class="on-view-filter">
+						<Filter Label="Time" Items={times} CloseOnOutsideClick />
+					</div>
 				</div>
-				<div class="on-view-filter">
-					<Filter Label="Type" Items={types} />
-				</div>
-				<div class="on-view-filter">
-					<Filter Label="Time" Items={times} />
-				</div>
+				<input class="on-view-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
 			</div>
-			<input class="on-view-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
+			<SelectFilters />
 		</div>
 
 		<div class="on-view-cards">

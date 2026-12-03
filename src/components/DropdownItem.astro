@@ -20,11 +20,14 @@ const lastYear = 2026;
 <div class="dropdown-item">
 	{YearRange
 		? (
-			<form class="year-range">
-				<label class="year-field">From year<input type="number" name="from-year" placeholder={String(firstYear)} min={firstYear} max={lastYear} /></label>
-				<label class="year-field">To year<input type="number" name="to-year" placeholder={String(lastYear)} min={firstYear} max={lastYear} /></label>
-				<button class="year-search" type="submit" aria-label="Search by year range"><img src={search.src} alt="" /></button>
-			</form>
+			<>
+				<form class="year-range" novalidate>
+					<label class="year-field">From year<input type="text" inputmode="numeric" autocomplete="off" name="from-year" placeholder={String(firstYear)} data-min={firstYear} data-max={lastYear} /></label>
+					<label class="year-field">To year<input type="text" inputmode="numeric" autocomplete="off" name="to-year" placeholder={String(lastYear)} data-min={firstYear} data-max={lastYear} /></label>
+					<button class="year-search" type="submit" aria-label="Search by year range"><img src={search.src} alt="" /></button>
+				</form>
+				<div class="year-error" role="alert" hidden>Please enter a valid year.</div>
+			</>
 		)
 		: Checkbox
 			? <label class="checkbox-label"><p><input class="checkbox" type="checkbox" checked={Checked} /><span>{label}</span>{count && <span class="item-count">{count}</span>}</p></label>
@@ -83,7 +86,7 @@ const lastYear = 2026;
 	.year-range {
 		display: flex;
 		align-items: flex-end;
-		gap: $spacing_extra-small;
+		gap: $spacing_small;
 		box-sizing: border-box;
 		padding: $spacing_extra-small;
 		background-color: $color_neutral;
@@ -111,10 +114,28 @@ const lastYear = 2026;
 		color: $color_black;
 		font-family: $font_family_body;
 		font-size: $font_size_body;
+		outline: none; // the browser's own focus ring would blend with the border color; the border shows focus instead
 	}
 
 	.year-field input:focus {
 		border-color: $color_black;
+	}
+
+	// A year box that doesn't hold a valid year (set by the page script)
+	.year-field input.is-invalid,
+	.year-field input.is-invalid:focus {
+		border-color: $color_secondary;
+	}
+
+	// Under the boxes: the form's own bottom padding ($spacing_extra-small) is the space between them and this text
+	.year-error {
+		box-sizing: border-box;
+		padding: 0 $spacing_extra-small $spacing_extra-small;
+		background-color: $color_neutral;
+		color: $color_secondary;
+		font-family: $font_family_body;
+		font-size: $font_size_body;
+		text-align: left;
 	}
 
 	.year-search {
@@ -152,7 +173,6 @@ const lastYear = 2026;
 		cursor: pointer;
 	}
 
-	// The checkmark: solid black, centered in the box
 	.checkbox:checked::after {
 		content: "";
 		position: absolute;
@@ -171,8 +191,11 @@ const lastYear = 2026;
 			width: $width_dropdown;
 		}
 
-		// Hover effect on desktop only; phones have no hover
-		.dropdown-item:hover {
+		/* Hover effect on desktop only; phones have no hover
+		The underline goes on the label's own text, not on the whole item: a decoration on the item would also run
+		through the ItemCount, and a child can't switch off a decoration its parent draws */
+		.dropdown-item:hover p:not(:has(.checkbox)),
+		.dropdown-item:hover .checkbox-label span:not(.item-count) {
 			text-decoration: underline;
 		}
 

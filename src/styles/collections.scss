@@ -79,7 +79,6 @@
 	gap: $spacing_small;
 }
 
-// The filters and the results (search bar + cards). Phone: stacked, centered. Desktop: filters on the left, results on the right.
 .collections-layout {
 	display: flex;
 	flex-direction: column;
@@ -92,12 +91,10 @@
 	position: static;
 }
 
-// Dates filter: override underline on hover
 .sidebar .dropdown-item:has(.year-range):hover {
 	text-decoration: none;
 }
 
-// The selected Search Criteria item
 .collections-search-criteria .dropdown-item.is-selected p {
 	font-weight: bold;
 }
@@ -111,13 +108,27 @@
 	min-width: 0; // lets the card grid shrink instead of overflowing
 }
 
-// Search criteria dropdown with the search bar beside it (no gap). Stacked when the column is narrow, side by side when it has room.
+// The search bar with the selected-filter badges right below it; the space around them is here, so it stays when the badges are hidden
+.collections-search-area {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	margin-block: $spacing_grid (2 * $spacing_grid);
+}
+
+/* With badges showing, the badges are what sits above the cards, so the space under them is $spacing_grid, not the
+2 * $spacing_grid kept under the bare search bar (the badges' own height makes up the difference beside the filters) */
+.collections-search-area:has(.select-filters:not([hidden])) {
+	margin-bottom: $spacing_grid;
+}
+
+// Search criteria dropdown with the search bar beside it. Stacked when the column is narrow, side by side when it has room.
 .collections-search-bar {
 	display: flex;
 	flex-direction: column;
 	width: $width_dropdown; // stacked: the input is as wide as the dropdown above it
 	max-width: 100%;
-	margin-block: $spacing_grid (2 * $spacing_grid);
 }
 
 .collections-search-criteria {
@@ -138,7 +149,7 @@
 	font-family: $font_family_body;
 	font-size: $font_size_body;
 	outline: none;
-	text-overflow: ellipsis; // last resort: a placeholder that still doesn't fit ends in "…" instead of being cut off
+	text-overflow: ellipsis;
 }
 
 .collections-search:focus {
@@ -148,6 +159,7 @@
 .collections-search::placeholder {
 	color: $color_black;
 	opacity: 1;
+	font-size: $font_size_body;
 }
 
 $card-width: 275px;
@@ -204,15 +216,20 @@ The row gap is 0 because the spans already include it; the last card's span adds
 		width: auto;
 	}
 
+	// Side by side with the search box, an open list in the flow would stretch the box taller, so it overlays instead
+	.collections-search-criteria .filter .dropdown-items {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 20;
+	}
+
 	.collections-search {
 		flex: 1 1 0;
 		min-width: 0;
 		width: auto;
 		height: auto; // stretches to the black button's height (never shorter than $height_control)
 		min-height: $height_control;
-		// Grows with the room the box has, from body size up to h3, so "Search the collections" (about 11.5em wide) always fits:
-		// room = the bar's width (at most 40rem) minus the dropdown, the box's padding and its border
-		font-size: clamp(#{$font_size_body}, calc((min(100cqw, 40rem) - #{$width_dropdown} - 1.5rem) / 11.5), #{$font_size_h3});
 	}
 }
 
@@ -247,7 +264,7 @@ The row gap is 0 because the spans already include it; the last card's span adds
 		flex: 1 1 0;
 	}
 
-	.collections-search-bar {
+	.collections-search-area {
 		margin-top: 0; // level with the top of the filters; the space above is the gap beside the filters
 	}
 
@@ -263,9 +280,14 @@ The row gap is 0 because the spans already include it; the last card's span adds
 			left: 0;
 		}
 
-		// the search bar stays centered but never reaches under the count and button on its left (or the matching space on its right)
+		// The search bar stays centered but never reaches under the count and button on its left (or the matching space on its right)
 		.collections-search-bar {
 			max-width: min(40rem, max(#{$width_dropdown}, calc(100% - #{2 * ($width_dropdown + $spacing_grid)})));
+		}
+
+		// The count and the Show Filters button sit in the top-left corner, so the badges start to the right of them
+		.select-filters {
+			padding-left: calc(#{$width_dropdown} + #{$spacing_grid});
 		}
 
 		/* The column count stays the same as with the filters shown; the cards stretch (image height follows the width)
