@@ -51,6 +51,27 @@ $size_icon_large: 4rem; // 64px
 $caret_half-width: 0.625rem; // 10px
 $caret_height: 1.125rem; // 18px
 
+/* Text-input styling: every search bar and text box shares this look (gray border that turns black on focus,
+black placeholder text). Each input adds its own size, padding and border radius on top. */
+@mixin text-input {
+	box-sizing: border-box;
+	border: $border_width_button solid $color_gray;
+	background-color: $color_white;
+	color: $color_black;
+	font-family: $font_family_body;
+	font-size: $font_size_body;
+	outline: none; // the browser's own focus ring would blend with the border color; the border shows focus instead
+
+	&:focus {
+		border-color: $color_black;
+	}
+
+	&::placeholder {
+		color: $color_black;
+		opacity: 1;
+	}
+}
+
 // Header heights (10px padding above and below the 48px logo on phones)
 $header_height_mobile: 4.25rem; // 68px
 $header_height_desktop: 4.375rem; // 70px

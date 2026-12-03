@@ -5,7 +5,7 @@
 	align-items: center;
 
 	h2 {
-		margin: $spacing_small 0 0; // the space above the count; it sticks with the sidebar, so it is also the space above it while scrolling
+		margin: $spacing_small 0 0;
 		text-align: center;
 	}
 }
@@ -24,7 +24,6 @@
 	font-weight: bold;
 }
 
-// The global button:hover turns the background $color_accent and the text black, so the icon switches to black too
 .hide-filters .icon-black,
 .hide-filters:hover .icon-white {
 	display: none;
@@ -41,11 +40,6 @@
 	position: sticky;
 	gap: $spacing_small;
 	width: 100%;
-}
-
-// display: flex above would otherwise win over the hidden attribute
-.collections-filters[hidden] {
-	display: none;
 }
 
 .collections-toggles {
@@ -100,12 +94,12 @@
 }
 
 .collections-results {
-	container-type: inline-size; // the search bar and the cards adapt to the room this column has, not to the screen
+	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	width: 100%;
-	min-width: 0; // lets the card grid shrink instead of overflowing
+	min-width: 0;
 }
 
 // The search bar with the selected-filter badges right below it; the space around them is here, so it stays when the badges are hidden
@@ -138,28 +132,12 @@
 }
 
 .collections-search {
-	box-sizing: border-box;
+	@include text-input;
 	width: 100%;
 	height: $height_control;
 	padding: 0 $spacing_extra-small;
-	border: $border_width_button solid $color_gray;
 	border-radius: 0;
-	background-color: $color_white;
-	color: $color_black;
-	font-family: $font_family_body;
-	font-size: $font_size_body;
-	outline: none;
 	text-overflow: ellipsis;
-}
-
-.collections-search:focus {
-	border-color: $color_black;
-}
-
-.collections-search::placeholder {
-	color: $color_black;
-	opacity: 1;
-	font-size: $font_size_body;
 }
 
 $card-width: 275px;
@@ -180,7 +158,7 @@ between cards is $spacing_grid however much room the results have (for example w
 .collections-cards {
 	@include card-columns(1);
 	display: grid;
-	align-items: start; // each card keeps its own height instead of stretching to the tallest card in its row
+	align-items: start;
 	gap: $spacing_grid;
 	margin-inline: auto;
 }
@@ -194,11 +172,6 @@ The row gap is 0 because the spans already include it; the last card's span adds
 	margin-bottom: -$spacing_grid;
 }
 
-// The card's own display: flex would otherwise win over the hidden attribute the filter sets
-.collections-cards > [hidden] {
-	display: none;
-}
-
 .collections-cards > * {
 	margin: 0 auto;
 }
@@ -207,7 +180,7 @@ The row gap is 0 because the spans already include it; the last card's span adds
 @container (min-width: 30rem) {
 	.collections-search-bar {
 		flex-direction: row;
-		align-items: stretch; // the search box is as tall as the dropdown's black button, which grows when its label wraps
+		align-items: stretch;
 		width: 100%;
 		max-width: 40rem;
 	}
@@ -228,7 +201,7 @@ The row gap is 0 because the spans already include it; the last card's span adds
 		flex: 1 1 0;
 		min-width: 0;
 		width: auto;
-		height: auto; // stretches to the black button's height (never shorter than $height_control)
+		height: auto;
 		min-height: $height_control;
 	}
 }
@@ -254,7 +227,7 @@ The row gap is 0 because the spans already include it; the last card's span adds
 	// Beside the results (desktop only; on a phone it is stacked above them and would cover the cards)
 	.sidebar {
 		position: sticky;
-		top: $header_height_desktop; // sticks just below the page header (which is sticky too); the h2's own margin-top is the space under it
+		top: $header_height_desktop;
 		max-height: calc(100vh - #{$header_height_desktop}); // never taller than the screen below the header
 		flex: 0 0 $width_dropdown;
 		width: $width_dropdown;
@@ -265,7 +238,7 @@ The row gap is 0 because the spans already include it; the last card's span adds
 	}
 
 	.collections-search-area {
-		margin-top: 0; // level with the top of the filters; the space above is the gap beside the filters
+		margin-top: 0;
 	}
 
 	/* Filters hidden: the count and the Show Filters button leave the flow and sit in the top-left corner, so the results

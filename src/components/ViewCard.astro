@@ -20,10 +20,7 @@ const Tag = Link ? 'a' : 'div';
 		flex-direction: column;
 		box-sizing: border-box;
 		background-color: $color_white;
-		padding-top: $spacing_extra-small;
-		padding-bottom: $spacing_extra-small;
-		padding-left: 0.75rem;
-		padding-right: 0.75rem;
+		padding: $spacing_extra-small 0.75rem $spacing_extra-small 0.75rem;
 		box-shadow: $box_shadow_card;
 		color: inherit;
 		text-decoration: none;
@@ -44,6 +41,7 @@ const Tag = Link ? 'a' : 'div';
 		min-height: 2.4em;
 		// A title longer than two lines ends in an ellipsis
 		display: -webkit-box;
+		margin-bottom: $spacing_extra-small;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
@@ -67,16 +65,11 @@ const Tag = Link ? 'a' : 'div';
 		object-fit: cover;
 	}
 
-	.view-card h3,
 	.view-card p {
 		margin: 0;
 	}
 
 	.view-card .badge {
-		margin-bottom: $spacing_extra-small;
-	}
-
-	.view-card h3 {
 		margin-bottom: $spacing_extra-small;
 	}
 
