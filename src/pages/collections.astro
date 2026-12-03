@@ -129,7 +129,9 @@ const crumbs = [
 
 <script>
 	import { setupCollectionFilter } from '../scripts/filter-cards';
+	import { setupMasonryGrid } from '../scripts/masonry-grid';
 	setupCollectionFilter();
+	setupMasonryGrid('.collections-cards');
 
 	// "Hide Filters" / "Show Filters": collapses the toggles and filters
 	const button = document.querySelector<HTMLButtonElement>(".hide-filters");
