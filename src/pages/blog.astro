@@ -17,6 +17,13 @@ const recentPosts = (await getCollection('blog'))
 // Category filter choices: every category used by a post (from each post's .md file)
 const categories = [...new Set(recentPosts.map((post) => post.data.category).filter((c): c is string => !!c))].sort();
 
+// Each category with the number of posts in it, shown at the far right of its row (the page script keeps the numbers current)
+const categoryItems = categories.map((category) => ({
+	Text: `${category} (${recentPosts.filter((post) => post.data.category === category).length})`,
+	Checkbox: true,
+	ItemCount: true,
+}));
+
 // MM/DD/YYYY (UTC, so the day never shifts with the user's time zone)
 const formatDate = (date: Date) => {
 	const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
@@ -43,7 +50,7 @@ const crumbs = [
 		<div class="blog-toolbar">
 			<div class="blog-controls">
 				<div class="blog-filter">
-					<Filter Label="Category" Items={categories.map((Text) => ({ Text, Checkbox: true }))} CloseOnOutsideClick />
+					<Filter Label="Category" Items={categoryItems} CloseOnOutsideClick />
 				</div>
 				<input class="blog-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
 			</div>

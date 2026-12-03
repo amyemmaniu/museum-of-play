@@ -10,19 +10,8 @@
 	margin-top: $spacing_extra-large;
 }
 
-.visit-sections h2,
-.visit-sections h3,
-.visit-sections p {
-	margin: 0;
-}
-
-// Space below each heading, before its text
+// The space below each heading is the global standard ($spacing_large below an h2, $spacing_medium below an h3)
 .visit-sections h2,
 .visit-sections h3 {
-	margin-bottom: $spacing_medium;
-}
-
-// Space between consecutive paragraphs
-.visit-sections p + p {
-	margin-top: $spacing_small;
+	margin-top: 0;
 }

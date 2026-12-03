@@ -87,21 +87,32 @@
 	box-sizing: border-box;
 	width: calc(100% - 3.796875rem);
 	margin: $spacing_grid auto 0;
-	padding: 0.625rem;
+	padding: $spacing_extra-small;
 	background-color: $color_black;
 }
 
 /* Mobile: one column. The text block's children join the promo's own column (display: contents),
 so the order can be: heading, description, benefits, slideshow, then the button. */
-.membership-promo .promo-content {
+.membership-promo .promo-content,
+.membership-promo .promo-intro {
 	display: contents;
 }
 
-.membership-promo h1 { order: 1; }
-.membership-promo p { order: 2; }
-.membership-promo ul { order: 3; }
-.membership-promo .promo-slideshow { order: 4; }
-.membership-promo .purchase-membership-button { order: 5; }
+.membership-promo h1 {
+	order: 1;
+}
+.membership-promo p {
+	order: 2;
+}
+.membership-promo ul {
+	order: 3;
+}
+.membership-promo .promo-slideshow {
+	order: 4;
+}
+.membership-promo .purchase-membership-button {
+	order: 5;
+}
 
 .membership-promo h1 {
 	margin: 0;
@@ -192,7 +203,6 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		padding: 0 5vw;
 	}
 
-	// Desktop: all collection cards sit in a single row
 	.collection-cards {
 		flex-direction: row;
 		flex-wrap: nowrap;
@@ -216,12 +226,18 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		padding: $spacing_small;
 	}
 
-	// Desktop: slideshow on the left, text block (with the button) on the right
 	.membership-promo .promo-content {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 1rem;
+		gap: $spacing_extra-large;
+	}
+
+	/* The heading and the paragraph under it stay $spacing_extra-small apart, closer than the rest of the text block */
+	.membership-promo .promo-intro {
+		display: flex;
+		flex-direction: column;
+		gap: $spacing_extra-small;
 	}
 
 	.membership-promo h1 {

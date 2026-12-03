@@ -18,14 +18,42 @@ const recentItems = (await getCollection('on-view'))
 const formatDate = (date: Date) =>
 	date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-// Filter choices (each one is shown with a checkbox)
-const toItems = (labels: string[]) => labels.map((Text) => ({ Text, Checkbox: true }));
-const ageGroups = toItems(["25+", "18 – 24", "12 – 17", "3 – 11"]);
-const types = toItems(["Exhibit", "Event"]);
-const times = toItems(["Current", "Upcoming", "Past"]);
-
 // YYYY-MM-DD, which the Time filter compares with today's date
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+
+// "Current", "Upcoming" or "Past" (the same rule the page script uses when the user filters)
+const timeStatus = (item: { date: Date; endDate?: Date; permanent: boolean }) => {
+	const today = isoDate(new Date());
+	const start = isoDate(item.date);
+	const end = item.endDate ? isoDate(item.endDate) : start;
+	if (item.permanent) {
+		return 'Current';
+	}
+	return today < start ? 'Upcoming' : today > end ? 'Past' : 'Current';
+};
+
+/* Filter choices: each one has a checkbox and, at the far right of its row, the number of items it matches
+(the page script keeps the numbers current as the user searches and filters) */
+const toItems = (labels: string[], valuesOf: (item: (typeof recentItems)[number]) => string[]) =>
+	labels.map((label) => ({
+		Text: `${label} (${recentItems.filter((item) => valuesOf(item).includes(label)).length})`,
+		Checkbox: true,
+		ItemCount: true,
+	}));
+
+/* The age groups and types are the distinct values found in the Markdown files in `src/content/on-view`, so a new one
+shows up in its Filter on its own. The ones listed here come first, in this order; any other value follows alphabetically. */
+const distinct = (values: string[], preferredOrder: string[]) =>
+	[...new Set(values)].sort((a, b) => {
+		const rank = (value: string) => (preferredOrder.includes(value) ? preferredOrder.indexOf(value) : preferredOrder.length);
+		return rank(a) - rank(b) || a.localeCompare(b);
+	});
+const ageGroups = toItems(
+	distinct(recentItems.flatMap((item) => item.data.ageGroups), ["25+", "18 – 24", "12 – 17", "3 – 11"]),
+	(item) => item.data.ageGroups,
+);
+const types = toItems(distinct(recentItems.map((item) => item.data.category), ["Exhibit", "Event"]), (item) => [item.data.category]);
+const times = toItems(["Current", "Upcoming", "Past"], (item) => [timeStatus(item.data)]);
 
 // Card date line: "Permanent Installation", a date range, or a single date
 const dateLine = (item: { date: Date; endDate?: Date; permanent: boolean }) =>

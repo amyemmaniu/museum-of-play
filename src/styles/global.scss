@@ -16,6 +16,7 @@
 	}
 
 	h1 {
+		margin-top: $spacing_page-margin;
 		font-size: $font_size_h1-mobile;
 		font-family: $font_family_heading;
 		font-weight: normal;
@@ -74,6 +75,44 @@
 			font-size: $font_size_h1-desktop;
 		}
 	}
+}
+
+/* Paragraphs have no margins of their own (not the browser's 1em above and below), so the space around one is set by
+what it sits next to, and a lone paragraph adds no extra space. Adjacent paragraphs are $spacing_small apart.
+:where() keeps specificity at zero, so a component or page that sets its own paragraph margins or spacing still wins.
+The p + p rule comes second so it beats the reset. */
+:where(p) {
+	margin: 0;
+}
+
+:where(p + p) {
+	margin-top: $spacing_small;
+}
+
+/* The space below a heading is its own bottom margin and nothing else: $spacing_large below an h2, $spacing_medium
+below an h3. The element after a heading, and the one after the breadcrumb trail (whose bottom padding of
+$spacing_grid is the space below it), has no top margin to add to it. (The h1 and the breadcrumb trail are
+$spacing_small apart, set above.) A page or component can still set its own spacing, since these have zero specificity. */
+:where(h2) {
+	margin-bottom: $spacing_large;
+}
+
+:where(h3) {
+	margin-bottom: $spacing_medium;
+}
+
+:where(h2 + *, h3 + *, nav[aria-label="Breadcrumb"] + *) {
+	margin-top: 0;
+}
+
+/* Lists have no margins of their own (not the browser's 1em above and below). Like paragraphs, a list and the
+paragraph or list next to it are $spacing_small apart, so the last list in a section adds no extra space below it. */
+:where(ul, ol) {
+	margin: 0;
+}
+
+:where(p + ul, p + ol, ul + p, ol + p, ul + ul, ol + ol, ul + ol, ol + ul) {
+	margin-top: $spacing_small;
 }
 
 /* Side margins for all page content; the header (navbar) stays full width.

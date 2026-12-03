@@ -6,12 +6,8 @@
 	--color_accent: #{$color_accent};
 }
 
-// The breadcrumb trail's bottom padding ($spacing_grid) is the only space above the intro
-nav[aria-label="Breadcrumb"] + p {
-	margin-top: 0;
-}
-
 .membership-card-group {
+	margin-top: $spacing_grid; // between the intro paragraph and the cards
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -19,9 +15,9 @@ nav[aria-label="Breadcrumb"] + p {
 	padding: 0 $spacing_small;
 }
 
-h2 {
+/* h2 {
 	margin-top: $spacing_grid;
-}
+} */
 
 .membership-comparison-table {
 	overflow-x: auto;
