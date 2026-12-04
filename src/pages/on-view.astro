@@ -8,6 +8,7 @@ import Filter from "../components/Filter.astro";
 import SelectFilters from "../components/SelectFilters.astro";
 import ViewCard from "../components/ViewCard.astro";
 import { getCollection } from 'astro:content';
+import Footer from '../components/Footer.astro';
 
 // The 9 most recent exhibits and events, newest first
 const recentItems = (await getCollection('on-view'))
@@ -65,7 +66,7 @@ const dateLine = (item: { date: Date; endDate?: Date; permanent: boolean }) =>
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Explore", Link: "/explore" },
+	{ Title: "Explore", Link: "" },
 	{ Title: "On View", Link: "" },
 ];
 ---
@@ -117,6 +118,7 @@ const crumbs = [
 			))}
 		</div>
 		<p class="no-results" hidden>Nothing on view matches your search query.</p>
+		<Footer />
 	</body>
 </html>
 

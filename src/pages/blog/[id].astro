@@ -5,6 +5,7 @@ import Navbar from '../../components/Navbar.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
+import Footer from '../../components/Footer.astro';
 
 // One page per blog post, at /blog/<post id>/
 export async function getStaticPaths() {
@@ -52,5 +53,6 @@ const crumbs = [
 		<div class="post-content">
 			<Content />
 		</div>
+		<Footer />
 	</body>
 </html>

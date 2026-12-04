@@ -8,6 +8,7 @@ import Filter from "../components/Filter.astro";
 import SelectFilters from "../components/SelectFilters.astro";
 import BlogPostCard from '../components/BlogPostCard.astro';
 import { getCollection } from 'astro:content';
+import Footer from '../components/Footer.astro';
 
 // The 6 most recent blog posts, newest first
 const recentPosts = (await getCollection('blog'))
@@ -72,6 +73,7 @@ const crumbs = [
 			))}
 		</div>
 		<p class="no-results" hidden>No posts match your search query.</p>
+		<Footer />
 	</body>
 </html>
 

@@ -1,5 +1,133 @@
-<div class="footer">
-	<body>
-		
-	</body>
-</div>
+---
+import logo from "../assets/logo_stacked.svg";
+---
+
+<footer class="footer">
+	<div class="footer-sections">
+		<div class="contact">
+			<img class="stacked-logo" src={logo.src} alt="Museum of Play logo" />
+			<p>108 Sablecrest Avenue</p>
+			<p>Seattle, WA 98105</p>
+		</div>
+
+		<div class="footer-section">
+			<h3>Visit</h3>
+			<a href="/plan-your-visit">Plan Your Visit</a>
+			<a href="/membership">Membership</a>
+		</div>
+
+		<div class="footer-section">
+			<h3>Explore</h3>
+			<a href="/on-view">On View</a>
+			<a href="/collections">Collections</a>
+		</div>
+
+		<div class="footer-section">
+			<h3>About</h3>
+			<a href="/mission-vision-and-values">Mission, Vision, and Values</a>
+			<a href="/leadership">Leadership</a>
+		</div>
+
+		<div class="footer-section">
+			<a href="/learn" class="h3-link">Learn</a>
+			<a href="/residencies">Residencies</a>
+			<a href="/fellowships">Fellowships</a>
+			<a href="/blog">Blog</a>
+		</div>
+	</div>
+
+	<div class="copyright">
+		<p>Copyright 2026 Museum of Play. All Rights Reserved.</p>
+		<p>Site designed and maintained by Amy Niu.</p>
+	</div>
+</footer>
+
+<style lang="scss">
+	.footer {
+		box-sizing: border-box;
+		color: $color_white;
+		background-color: $color_black;
+		width: 100%;
+		margin: $spacing_grid 0 0;
+		padding: $spacing_grid;
+		text-align: center;
+	}
+
+	.footer-sections {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: $spacing_grid;
+	}
+
+	.copyright {
+		width: fit-content;
+		margin: $spacing_grid auto 0;
+		text-align: left;
+	}
+
+	.copyright p + p {
+		margin-top: $spacing_small;
+	}
+
+	.footer-section h3 {
+		margin-bottom: $spacing_small;
+	}
+
+	.footer-section .h3-link {
+		margin-bottom: $spacing_small;
+		font-size: $font_size_h3;
+		font-weight: bold;
+		text-decoration: none;
+	}
+
+	.footer-section a {
+		display: block;
+		margin-bottom: $spacing_extra-small;
+		color: $color_white;
+	}
+
+	.footer-section a:hover {
+		color: $color_accent;
+	}
+
+	.footer-section a:last-child {
+		margin-bottom: 0;
+	}
+
+	.contact {
+		width: fit-content;
+	}
+
+	.stacked-logo {
+		display: block;
+		width: 0;
+		min-width: 100%;
+		height: auto;
+		margin-bottom: $spacing_small;
+	}
+
+	.contact p + p {
+		margin-top: $spacing_extra-small;
+	}
+
+	@media (min-width: $breakpoint_desktop) {
+		/* The footer becomes a single column as wide as the row of sections, centred on the page, so the copyright
+		(left-aligned) lines up with the left edge of the contact div, the row's first item */
+		.footer {
+			display: grid;
+			grid-template-columns: minmax(0, max-content);
+			justify-content: center;
+		}
+
+		.footer-sections {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+
+		.copyright {
+			width: auto;
+			margin: $spacing_grid 0 0;
+		}
+	}
+</style>

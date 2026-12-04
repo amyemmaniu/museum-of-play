@@ -7,10 +7,11 @@ import MembershipCard from '../components/MembershipCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import checkmark from '../assets/checkmark.svg';
+import Footer from '../components/Footer.astro';
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Visit", Link: "/plan-your-visit" },
+	{ Title: "Visit", Link: "" },
 	{ Title: "Membership", Link: "" },
 ];
 
@@ -85,5 +86,6 @@ const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
 				</tbody>
 			</table>
 		</div>
+		<Footer />
 	</body>
 </html>
