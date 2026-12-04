@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  margin-inline: 0; // the hero runs edge to edge; the side margins from global.scss would inset the canvas
+  margin-inline: 0;
 }
 
 .rainbow-reveal {
@@ -9,6 +9,7 @@
 	width: 100%;
 	height: calc(100vh - var(--header-height));
 	background-color: $color_black;
+	cursor: crosshair;
 }
 
 .hero h1 {
@@ -16,7 +17,7 @@
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	pointer-events: none; // mouse movement passes through the heading to the canvas beneath it
+	pointer-events: none;
 	color: white;
 }
 
@@ -161,7 +162,6 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 @media (min-width: $breakpoint_desktop) {
 	.rainbow-reveal {
 		--header-height: #{$header_height_desktop};
-		cursor: crosshair;
 	}
 
 	.call-to-action {

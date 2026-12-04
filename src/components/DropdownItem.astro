@@ -21,12 +21,12 @@ const lastYear = 2026;
 	{YearRange
 		? (
 			<>
-				<form class="year-range" novalidate>
-					<label class="year-field">From year<input type="text" inputmode="numeric" autocomplete="off" name="from-year" placeholder={String(firstYear)} data-min={firstYear} data-max={lastYear} /></label>
-					<label class="year-field">To year<input type="text" inputmode="numeric" autocomplete="off" name="to-year" placeholder={String(lastYear)} data-min={firstYear} data-max={lastYear} /></label>
+				<form class="year-range">
+					<label class="year-field">From year<input type="text" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,3}" name="from-year" placeholder={String(firstYear)} data-min={firstYear} data-max={lastYear} /></label>
+					<label class="year-field">To year<input type="text" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,3}" name="to-year" placeholder={String(lastYear)} data-min={firstYear} data-max={lastYear} /></label>
 					<button class="year-search" type="submit" aria-label="Search by year range"><img src={search.src} alt="" /></button>
 				</form>
-				<div class="year-error" role="alert" hidden>Please enter a valid year.</div>
+				<div class="year-error" role="alert">Please enter a valid year.</div>
 			</>
 		)
 		: Checkbox
@@ -113,16 +113,18 @@ const lastYear = 2026;
 		&::placeholder {
 			color: $color_gray;
 		}
+
+		/* A year box that doesn't hold a valid year, as soon as the user types in it. An empty box shows its placeholder
+		and is fine (no limit), so :not(:placeholder-shown) keeps it from counting as invalid. (:user-invalid would wait
+		until the box loses focus.) Listed last so it wins over the focus color */
+		&:not(:placeholder-shown):invalid {
+			border-color: $color_secondary;
+		}
 	}
 
-	// A year box that doesn't hold a valid year (set by the page script)
-	.year-field input.is-invalid,
-	.year-field input.is-invalid:focus {
-		border-color: $color_secondary;
-	}
-
-	// Under the boxes: the form's own bottom padding ($spacing_extra-small) is the space between them and this text
+	// Under the boxes: the form's own bottom padding ($spacing_extra-small) is the space between them and this text. It shows while either box is invalid.
 	.year-error {
+		display: none;
 		box-sizing: border-box;
 		padding: 0 $spacing_extra-small $spacing_extra-small;
 		background-color: $color_neutral;
@@ -130,6 +132,10 @@ const lastYear = 2026;
 		font-family: $font_family_body;
 		font-size: $font_size_body;
 		text-align: left;
+	}
+
+	.year-range:has(input:not(:placeholder-shown):invalid) + .year-error {
+		display: block;
 	}
 
 	.year-search {

@@ -112,8 +112,10 @@ const searchFields: Record<string, (card: HTMLElement) => string> = {
 	'creator': (card) => card.dataset.creator ?? '',
 	'accession number': (card) => card.dataset.accessionNumber ?? '',
 };
-// "All fields" looks through every one of them
-searchFields['all fields'] = (card) => Object.values(searchFields).map((field) => field(card)).join(' | ');
+/* "All fields" looks through every one of them. The list is taken before "all fields" is added to searchFields, so
+it doesn't include itself (which would call itself forever) */
+const singleFields = Object.values(searchFields);
+searchFields['all fields'] = (card) => singleFields.map((field) => field(card)).join(' | ');
 
 // The filter dropdown's label -> the card data it filters on
 const collectionFacets = [
@@ -140,6 +142,15 @@ export function setupCollectionFilter() {
 	// The years the Dates filter is using. They only change when the user presses the search icon, not as they type.
 	let appliedFrom = fromYear?.value ?? '';
 	let appliedTo = toYear?.value ?? '';
+
+	/* Tells the selected-filter badges (SelectFilters) which years are applied: they are kept on the form, and a
+	"years-applied" event says they changed */
+	const publishYears = () => {
+		if (!yearForm) return;
+		yearForm.dataset.appliedFrom = appliedFrom;
+		yearForm.dataset.appliedTo = appliedTo;
+		yearForm.dispatchEvent(new CustomEvent('years-applied', { bubbles: true }));
+	};
 
 	// Each facet: its options (checkbox + the "(n)" element) and the card data it looks at
 	const facets = collectionFacets.flatMap(({ label, value }) => {
@@ -233,45 +244,33 @@ export function setupCollectionFilter() {
 	document.querySelector('.collections-layout')?.addEventListener('change', (event) => {
 		if (!(event.target as HTMLElement).closest('.year-range')) apply();
 	});
-	/* A year box is fine when it is empty (no limit) or holds a whole number of 1 to 4 digits. Anything else, such as
-	letters, "1e3", "19.5" or "12345", is not a year. The boxes are text inputs (not type="number") so the user can
-	type anything and see the error, instead of the browser silently dropping letters. */
-	const isValidYear = (box?: HTMLInputElement | null) =>
-		!box || box.value.trim() === '' || /^[1-9]\d{0,3}$/.test(box.value.trim());
+	/* Each year box checks itself with the browser's own validation: the pattern in DropdownItem.astro accepts an empty
+	box (no limit) or a whole number of 1 to 4 digits, and the CSS shows the red border and the error text. The boxes are
+	text inputs (not type="number") so the user can type anything and see the error, instead of the browser silently
+	dropping letters. The one thing a pattern can't check is two boxes together: a From year after the To year matches
+	nothing, so both boxes are marked invalid until it is fixed. */
 	const yearError = yearForm?.closest('.dropdown-item')?.querySelector<HTMLElement>('.year-error');
-
-	// Shows the error under the boxes, with a red border on each box that is the problem
-	const showYearErrors = () => {
-		const notYears = [fromYear, toYear].map((box) => !isValidYear(box));
-		/* Two good years can still be a mistake: a From year after the To year matches nothing. Both boxes are
-		marked, since either one could be the one to change. */
-		const reversed = !notYears[0] && !notYears[1] && fromYear?.value.trim() !== '' && toYear?.value.trim() !== ''
-			&& Number(fromYear?.value) > Number(toYear?.value);
-		[fromYear, toYear].forEach((box, index) => {
-			const invalid = notYears[index] || reversed;
-			box?.classList.toggle('is-invalid', invalid);
-			box?.setAttribute('aria-invalid', String(invalid));
-		});
-		const anyInvalid = reversed || notYears.some(Boolean);
+	const checkYearRange = () => {
+		const bothYears = !!fromYear?.value && !!toYear?.value && !fromYear.validity.patternMismatch && !toYear.validity.patternMismatch;
+		const reversed = bothYears && Number(fromYear?.value) > Number(toYear?.value);
+		[fromYear, toYear].forEach((box) => box?.setCustomValidity(reversed ? 'The From year must not be after the To year.' : ''));
 		if (yearError) {
-			yearError.hidden = !anyInvalid;
-			yearError.textContent = reversed ?'The From year must not be after the To year.' : 'Please enter a valid year.';
+			yearError.textContent = reversed ? 'The From year must not be after the To year.' : 'Please enter a valid year.';
 		}
-		return anyInvalid;
 	};
+	[fromYear, toYear].forEach((box) => {
+		box?.addEventListener('input', checkYearRange);
+		box?.addEventListener('invalid', (event) => event.preventDefault()); // the red border and the error text replace the browser's pop-up
+	});
 
-	/* The boxes are checked as the user types, so a mistake shows right away (and goes away once it is fixed);
-	the filter itself still only changes when the user searches */
-	[fromYear, toYear].forEach((box) => box?.addEventListener('input', showYearErrors));
-
+	// The browser doesn't submit while a box is invalid, so the range that is already applied stays until both boxes are fine
 	yearForm?.addEventListener('submit', (event) => {
 		event.preventDefault(); // the search icon applies the range here instead of reloading the page
-		if (showYearErrors()) {
-			return; // the range that is already applied stays until both boxes are fine
-		}
 		appliedFrom = fromYear?.value ?? '';
 		appliedTo = toYear?.value ?? '';
+		publishYears();
 		apply();
 	});
+	publishYears();
 	apply();
 }

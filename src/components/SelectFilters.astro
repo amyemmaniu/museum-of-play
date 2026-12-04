@@ -1,7 +1,8 @@
 ---
 /* Shows the checkboxes that are checked in the page's Filter components and the Toggles that are on, one badge each with
 an x that unchecks it (switches the toggle off), followed by a "Clear filters" link that does so for all of them.
-It is hidden while nothing is selected.
+A Dates filter (a year range, as in DropdownItem's YearRange) that has been applied gets a badge too, "From {from} to {to}",
+and its x empties the year boxes. It is hidden while nothing is selected.
 Put it right after the controls (the Filters and the search bar). It needs no props. */
 ---
 
@@ -38,21 +39,64 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 		box.dispatchEvent(new Event('change', { bubbles: true }));
 	};
 
+	/* The Dates filter's year range, if the page has one. The page's filter script keeps the years it has applied on the
+	form (data-applied-from, data-applied-to) and sends "years-applied" when they change, so the badge shows what is
+	filtering the cards, not what is half typed in the boxes. */
+	const yearForm = document.querySelector<HTMLFormElement>('.year-range');
+	const yearBox = (name: string) => yearForm?.querySelector<HTMLInputElement>(`[name="${name}"]`);
+
+	/* Empties both year boxes and submits the form, the way the search icon would, so the page's filter script applies the
+	empty range. (The "input" events make the boxes re-check themselves, since the range may have been marked invalid.) */
+	const clearYears = () => {
+		[yearBox('from-year'), yearBox('to-year')].forEach((box) => {
+			if (box) {
+				box.value = '';
+				box.dispatchEvent(new Event('input', { bubbles: true }));
+			}
+		});
+		yearForm?.requestSubmit();
+	};
+
+	// A year left empty stands for the earliest (From) or latest (To) year in the collection, the boxes' placeholders
+	const appliedYears = () => {
+		const from = yearForm?.dataset.appliedFrom ?? '';
+		const to = yearForm?.dataset.appliedTo ?? '';
+		return from === '' && to === ''
+			? null
+			: `From ${from || yearBox('from-year')?.dataset.min} to ${to || yearBox('to-year')?.dataset.max}`;
+	};
+
+	// Everything that gets a badge: the checked boxes and the applied year range
+	type Selection = { key: object; name: string; remove: () => void };
+	const selections = (): Selection[] => {
+		const boxes = filterBoxes()
+			.filter((box) => box.checked)
+			.map((box) => ({ key: box, name: nameOf(box), remove: () => uncheck(box) }));
+		const years = appliedYears();
+		return yearForm && years ? [...boxes, { key: yearForm, name: years, remove: clearYears }] : boxes;
+	};
+
+	/* The selections in the order they were made, so a newly selected Filter option, Toggle or year range is added at the
+	end (the right) of the badges, wherever it sits on the page. Ones already selected when the page loaded start in page
+	order. */
+	let order: object[] = [];
+
 	function render() {
-		const checked = filterBoxes().filter((box) => box.checked);
+		const current = selections();
+		order = [...order.filter((key) => current.some((item) => item.key === key)), ...current.map((item) => item.key).filter((key) => !order.includes(key))];
+		const checked = order.map((key) => current.find((item) => item.key === key)!);
 
 		document.querySelectorAll<HTMLElement>('.select-filters').forEach((bar) => {
 			const badges = bar.querySelector<HTMLElement>('.select-filters-badges')!;
 			const template = bar.querySelector<HTMLTemplateElement>('template')!;
 
 			badges.replaceChildren(
-				...checked.map((box) => {
+				...checked.map(({ name, remove }) => {
 					const badge = template.content.cloneNode(true) as DocumentFragment;
-					const name = nameOf(box);
 					badge.querySelector('.select-filter-name')!.textContent = name;
-					const remove = badge.querySelector<HTMLButtonElement>('.select-filter-remove')!;
-					remove.setAttribute('aria-label', `Remove ${name} filter`);
-					remove.addEventListener('click', () => uncheck(box));
+					const removeButton = badge.querySelector<HTMLButtonElement>('.select-filter-remove')!;
+					removeButton.setAttribute('aria-label', `Remove ${name} filter`);
+					removeButton.addEventListener('click', remove);
 					return badge;
 				}),
 			);
@@ -66,6 +110,8 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 		}
 	});
 
+	document.addEventListener('years-applied', render);
+
 	document.querySelectorAll<HTMLAnchorElement>('.clear-filters').forEach((link) => {
 		link.addEventListener('click', (event) => {
 			event.preventDefault(); // the link only clears the filters; it doesn't jump to the top of the page
@@ -73,6 +119,9 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 			checked.forEach((box) => (box.checked = false));
 			// One "change" is enough: the page's filter script and the badges both re-read every box
 			checked[0]?.dispatchEvent(new Event('change', { bubbles: true }));
+			if (appliedYears()) {
+				clearYears();
+			}
 		});
 	});
 

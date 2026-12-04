@@ -149,10 +149,14 @@ between cards is $spacing_grid however much room the results have (for example w
 	@return calc(#{$count} * #{$card-width} + #{$count - 1} * #{$spacing_grid});
 }
 
+@mixin card-grid-width($count) {
+	width: min(100%, #{columns-width($count)});
+}
+
 @mixin card-columns($count) {
 	--card-columns: #{$count};
 	grid-template-columns: repeat(var(--card-columns), minmax(0, $card-width));
-	width: min(100%, #{columns-width($count)});
+	@include card-grid-width($count);
 }
 
 .collections-cards {
@@ -161,6 +165,19 @@ between cards is $spacing_grid however much room the results have (for example w
 	align-items: start;
 	gap: $spacing_grid;
 	margin-inline: auto;
+}
+
+/* The selected-filter badges are as wide as the card grid below them (and centered over it), and wrap onto new lines
+inside that width. The extra class names keep this ahead of the width SelectFilters sets for itself. */
+.collections-results .collections-search-area .select-filters,
+.collections-results .no-results {
+	@include card-grid-width(1);
+}
+
+/* The message sits where the cards would: the empty card grid has a -$spacing_grid bottom margin (see .is-masonry), which
+would otherwise pull it up flush against the badges, so it starts $spacing_grid lower to make up for it */
+.collections-results .no-results {
+	margin-top: $spacing_grid;
 }
 
 /* Added by masonry-grid.ts once it runs. The rows are 1px tall and each card spans as many as its height plus
@@ -258,9 +275,14 @@ The row gap is 0 because the spans already include it; the last card's span adds
 			max-width: min(40rem, max(#{$width_dropdown}, calc(100% - #{2 * ($width_dropdown + $spacing_grid)})));
 		}
 
-		// The count and the Show Filters button sit in the top-left corner, so the badges start to the right of them
-		.select-filters {
+		// The count and the Show Filters button sit in the top-left corner, so the badges start to the right of them. The cards fill the layout here, so the badges' row and the no-results message do too.
+		.collections-search-area .select-filters {
+			width: 100%;
 			padding-left: calc(#{$width_dropdown} + #{$spacing_grid});
+		}
+
+		.no-results {
+			width: 100%;
 		}
 
 		/* The column count stays the same as with the filters shown; the cards stretch (image height follows the width)
@@ -278,11 +300,21 @@ The row gap is 0 because the spans already include it; the last card's span adds
 		.collections-cards {
 			@include card-columns(2);
 		}
+
+		.collections-results .collections-search-area .select-filters,
+		.collections-results .no-results {
+			@include card-grid-width(2);
+		}
 	}
 
 	@container (min-width: #{columns-width(3)}) {
 		.collections-cards {
 			@include card-columns(3);
+		}
+
+		.collections-results .collections-search-area .select-filters,
+		.collections-results .no-results {
+			@include card-grid-width(3);
 		}
 	}
 }
