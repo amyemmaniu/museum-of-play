@@ -12,6 +12,7 @@ import Filter from '../components/Filter.astro';
 import SelectFilters from '../components/SelectFilters.astro';
 import { getCollection } from 'astro:content';
 import { collectionPath } from '../scripts/collection-url.ts';
+import Footer from '../components/Footer.astro';
 
 // Every object in the collection, ordered by accession number
 const items = (await getCollection('collections'))
@@ -47,7 +48,7 @@ const dates = [{ YearRange: true }];
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Explore", Link: "/explore" },
+	{ Title: "Explore", Link: "" },
 	{ Title: "Collections", Link: "" },
 ];
 ---
@@ -128,6 +129,7 @@ const crumbs = [
 				<p class="no-results" hidden>No collection items match your search query.</p>
 			</div>
 		</div>
+		<Footer />
 	</body>
 </html>
 

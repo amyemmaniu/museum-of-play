@@ -7,6 +7,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { collectionSlug } from '../../scripts/collection-url';
+import Footer from '../../components/Footer.astro';
 
 // One page per object in the collection, at /collections/<title as a slug>/ (e.g. /collections/pink-bonnet-doll/)
 export async function getStaticPaths() {
@@ -69,5 +70,6 @@ const description = `${data.title} by ${data.creator} (${data.date}), ${data['pl
 				))}
 			</dl>
 		</main>
+		<Footer />
 	</body>
 </html>

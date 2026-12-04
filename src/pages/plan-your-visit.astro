@@ -4,10 +4,11 @@ import '../styles/plan-your-visit.scss';
 import Head from '../components/Head.astro';
 import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/Footer.astro';
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Visit", Link: "/visit" },
+	{ Title: "Visit", Link: "" },
 	{ Title: "Plan Your Visit", Link: "" },
 ];
 ---
@@ -90,5 +91,6 @@ const crumbs = [
 				</div>
 			</div>
 		</div>
+		<Footer />
 	</body>
 </html>
