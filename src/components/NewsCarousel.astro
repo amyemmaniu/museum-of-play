@@ -38,29 +38,16 @@ const { Cards = [] } = Astro.props;
 		// Distance from one card to the next (card width + the gap between cards)
 		const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
 
-		/* The carousel never hits an end. Copies of the last cards sit before the first card and copies of the
-		first cards sit after the last, as many as are on screen at once (one on phones, two on desktop).
-		Once scrolling settles on a copy, the track jumps to the identical real card. */
-		const isDesktop = window.matchMedia('(min-width: 768px)');
-		let clones: HTMLElement[] = [];
-		let pad = 0; // number of copies on each side
+		/* The carousel never hits an end. A full set of copies of the cards sits before the first card and another
+		after the last, so there are always enough on both sides to fill the screen (one card on phones, two on desktop).
+		Once scrolling comes to rest on a copy, the track jumps to the identical real card. */
+		const pad = count < 2 ? 0 : count; // number of copies on each side
 
 		function makeClone(card: HTMLElement) {
 			const clone = card.cloneNode(true) as HTMLElement;
 			clone.setAttribute('aria-hidden', 'true');
 			clone.setAttribute('inert', ''); // keeps the copied "Read more" links out of the tab order
 			return clone;
-		}
-
-		function buildClones() {
-			clones.forEach((clone) => clone.remove());
-			pad = count < 2 ? 0 : Math.min(isDesktop.matches ? 2 : 1, count);
-			const before = cards.slice(count - pad).map(makeClone);
-			const after = cards.slice(0, pad).map(makeClone);
-			track.prepend(...before);
-			track.append(...after);
-			clones = [...before, ...after];
-			jumpTo(pad);
 		}
 
 		// Moves instantly (no animation); scroll-snap is switched off so the jump can't be undone by snapping
@@ -77,7 +64,6 @@ const { Cards = [] } = Astro.props;
 		}
 
 		// After scrolling comes to rest on a copy, jump to the matching real card
-		let settleTimer: number;
 		function settle() {
 			if (!pad) return;
 			const position = Math.round(track.scrollLeft / step());
@@ -85,21 +71,18 @@ const { Cards = [] } = Astro.props;
 			else if (position >= pad + count) jumpTo(position - count);
 		}
 
-		function applyLayout() {
-			buildClones();
-			update();
+		if (pad) {
+			track.prepend(...cards.map(makeClone));
+			track.append(...cards.map(makeClone));
+			jumpTo(pad);
 		}
+		update();
 
 		prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
 		next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-		track.addEventListener('scroll', () => {
-			update();
-			clearTimeout(settleTimer);
-			settleTimer = window.setTimeout(settle, 120);
-		}, { passive: true });
+		track.addEventListener('scroll', update, { passive: true });
+		track.addEventListener('scrollend', settle);
 		window.addEventListener('resize', update);
-		isDesktop.addEventListener('change', applyLayout);
-		applyLayout();
 	});
 </script>
 
