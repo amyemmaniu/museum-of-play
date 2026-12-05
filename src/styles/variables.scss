@@ -1,17 +1,12 @@
-@use "sass:color";
-
 // Colors
 $color_black: #000000;
 $color_white: #FFFFFF;
 $color_gray: #959595;
-$color_dark-gray: #484646;
 $color_primary: #1A1782;
 $color_secondary: #EA1404;
 $color_tertiary: #4E8252;
 $color_accent: #D1D658;
 $color_neutral: #FDF3CF;
-// The background of a dropdown item when hovered over ($color_neutral, 15% darker)
-$dropdown_item_hover_bg: color.adjust($color_neutral, $lightness: -15%);
 
 // Font Families
 $font_family_body: 'Rubik', sans-serif;
@@ -60,7 +55,7 @@ black placeholder text). Each input adds its own size, padding and border radius
 	color: $color_black;
 	font-family: $font_family_body;
 	font-size: $font_size_body;
-	outline: none; // the browser's own focus ring would blend with the border color; the border shows focus instead
+	outline: none;
 
 	&:focus {
 		border-color: $color_black;
@@ -100,7 +95,7 @@ the far right of the controls row, taking the space the filters leave ($flex set
 	}
 }
 
-// Header heights (10px padding above and below the 48px logo on phones)
+// Header heights (10px padding above and below the 48px logo on mobile)
 $header_height_mobile: 4.25rem; // 68px
 $header_height_desktop: 4.375rem; // 70px
 
