@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 
 // Img must be an imported image (not a string path) so Astro can optimize it
 // Link (optional): where the whole card goes when clicked
-const { Title, Creator, Status, Img, ImgAltText, Link, ...attrs } = Astro.props; // attrs: extra attributes (e.g. data-*) for the card element
+const { Title, Creator, Status, Img, ImgAltText, Link, ...attrs } = Astro.props;
 const Tag = Link ? 'a' : 'div';
 ---
 
@@ -21,7 +21,7 @@ const Tag = Link ? 'a' : 'div';
 		flex-direction: column;
 		box-sizing: border-box;
 		width: 100%;
-		max-width: var(--item-card-max-width, 275px); // the card is as wide as its image (capped at 275px unless the page sets the variable), as is the horizontal line below it
+		max-width: var(--item-card-max-width, 275px);
 		color: inherit;
 		text-decoration: none;
 	}
@@ -39,7 +39,7 @@ const Tag = Link ? 'a' : 'div';
 		display: block;
 		width: 100%;
 		max-width: var(--item-card-max-width, 275px);
-		height: auto; // keeps the photo's own proportions (no cropping)
+		height: auto;
 	}
 
 	.item-card h2,
@@ -48,10 +48,8 @@ const Tag = Link ? 'a' : 'div';
 		margin: 0;
 	}
 
-	// Space between the image and the title
 	.item-card h2 {
 		margin-top: $spacing_small;
-		// A title longer than two lines ends in an ellipsis
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
@@ -59,7 +57,6 @@ const Tag = Link ? 'a' : 'div';
 		overflow: hidden;
 	}
 
-	// Space between the title, creator, status, and line
 	.item-card h3,
 	.item-card p,
 	.item-card .horizontal-line {
