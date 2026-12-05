@@ -22,5 +22,4 @@ Alarie's source code is printed on the walls and updated daily, so visitors can 
 ## Visitor notes
 
 - No programming experience is needed
-- Free coding workshops are held on select Saturdays; see the events calendar
 - The gallery contains moving projections and low light

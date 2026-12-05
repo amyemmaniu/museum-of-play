@@ -26,6 +26,5 @@ Sable Sparrow is located on the first floor, next to the entrance to the Sculptu
 
 - Open during regular Museum hours; no admission ticket is needed to visit the café
 - [Members](/membership) receive a discount on food and drinks
-- The café is fully accessible. High chairs are available upon request
 
 We can't wait to see you at the table!
