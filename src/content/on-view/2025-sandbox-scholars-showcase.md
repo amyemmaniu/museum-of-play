@@ -4,8 +4,8 @@ date: 2025-12-17
 endDate: 2025-12-18
 category: "Event"
 ageGroups: ["12 – 17", "18 – 24", "25+"]
-keywords: ["scholars", "research", "presentation"]
-description: "See the research process on view: sketchbooks, annotated photographs, and prototypes from the 2025 Sandbox Scholars, arranged by question, not by student."
+keywords: ["sandbox scholars", "research", "fellowship", "presentation"]
+description: "See the research process on view: sketchbooks, annotated photographs, and prototypes from the 2025 Sandbox Scholars."
 images:
   - src: ../../assets/images/sandbox-scholars.jpg
     alt: "A presentation in a dimly lit room"

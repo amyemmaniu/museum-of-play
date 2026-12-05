@@ -4,22 +4,11 @@ import favicon from '../assets/favicon.svg';
 import defaultImage from '../assets/images/explore_collections_board-games.jpg';
 
 interface Props {
-	// Page name, e.g. "Membership". Shown as "Membership | Museum of Play". Leave out on the home page.
 	title?: string;
-
-	// 120-160 characters reads best in search results.
 	description: string;
-
-	// Preview image for link shares (Slack, iMessage, Facebook, X). Falls back to a site-wide image.
 	image?: ImageMetadata;
-
-	// "article" for blog posts, "website" for everything else
 	type?: 'website' | 'article';
-
-	// When the page was published
 	publishedTime?: Date;
-	
-	// Keeps a page out of search results
 	noindex?: boolean;
 }
 
