@@ -7,9 +7,7 @@
 	text-align: left;
 }
 
-.residencies-section,
-.fellowships-section,
-.blog-section {
+.learn-section {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -39,25 +37,20 @@
 		align-items: stretch;
 	}
 
-	.residencies-section,
-	.fellowships-section,
-	.blog-section {
+	.learn-section {
 		flex-direction: row;
 		align-items: flex-start;
 		gap: $spacing_grid;
 	}
 
-	.residencies-section img,
-	.fellowships-section img,
-	.blog-section img,
+	.learn-section img,
 	.section-content {
 		flex: 1 1 0;
 		min-width: 0;
 	}
 
-	// Image comes first in the markup: reverse for image on the right
-	.residencies-section,
-	.blog-section {
+	// Image comes first in the markup: reverse the 1st and 3rd sections (residencies, blog) for image on the right
+	.learn-section:nth-child(odd) {
 		flex-direction: row-reverse;
 	}
 }
