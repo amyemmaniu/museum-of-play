@@ -72,6 +72,34 @@ black placeholder text). Each input adds its own size, padding and border radius
 	}
 }
 
+/* Mobile: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the screen's content width,
+so the whole placeholder fits. width = 100vw minus the page side margins. */
+$search-desktop-width: 640;
+$search-mobile-width: calc(100vw - #{2 * $spacing_page-margin});
+@function search-scaled($px) {
+	@return calc(#{$search-mobile-width} * #{$px} / #{$search-desktop-width});
+}
+
+/* The search bar on the Blog and On View pages: full width and scaled to the screen on mobile; on desktop it sits on
+the far right of the controls row, taking the space the filters leave ($flex sets how much it asks for) */
+@mixin page-search($flex: 1 1 0) {
+	@include text-input;
+	width: 100%;
+	height: $height_control; // the same height as the Filter buttons
+	padding: 0 search-scaled(8);
+	border-radius: search-scaled(8);
+	line-height: normal;
+
+	@media (min-width: $breakpoint_desktop) {
+		padding: 0 $spacing_extra-small;
+		border-radius: $border_radius_body;
+		flex: $flex;
+		min-width: 0;
+		max-width: 40rem;
+		margin-left: auto;
+	}
+}
+
 // Header heights (10px padding above and below the 48px logo on phones)
 $header_height_mobile: 4.25rem; // 68px
 $header_height_desktop: 4.375rem; // 70px

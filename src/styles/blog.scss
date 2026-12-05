@@ -1,11 +1,3 @@
-/* Phone: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the phone's content width,
-so the whole placeholder fits. width = 100vw minus the page side margins. */
-$search-desktop-width: 640;
-$search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
-@function search-scaled($px) {
-	@return calc(#{$search-phone-width} * #{$px} / #{$search-desktop-width});
-}
-
 // The controls with the selected-filter badges right below them; the space before the cards is here, so it stays when the badges are hidden
 .blog-toolbar {
 	margin-bottom: $spacing_grid;
@@ -20,12 +12,7 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 }
 
 .blog-search {
-	@include text-input;
-	width: 100%;
-	height: $height_control; // the same height as the Filter buttons
-	padding: 0 search-scaled(8);
-	border-radius: search-scaled(8);
-	line-height: normal;
+	@include page-search;
 }
 
 // Blog post cards: one column on mobile, rows of 3 on desktop
@@ -49,18 +36,8 @@ $search-phone-width: calc(100vw - #{2 * $spacing_page-margin});
 		width: $width_dropdown;
 	}
 
-	.blog-search {
-		padding: 0 $spacing_extra-small;
-		border-radius: $border_radius_body;
-		flex: 1 1 0;
-		min-width: 0;
-		max-width: 40rem;
-		margin-left: auto;
-	}
-
 	.blog-post-cards {
 		// rows of 3 equal cards; $spacing_grid between them horizontally and vertically
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: $spacing_grid;
 	}
 }
