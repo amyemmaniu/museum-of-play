@@ -35,6 +35,8 @@ const lastYear = 2026;
 </div>
 
 <style lang="scss">
+	@use "sass:color";
+	
 	a {
 		display: block;
 		text-decoration: none;
@@ -200,7 +202,7 @@ const lastYear = 2026;
 		}
 
 		.dropdown-item:hover p {
-			background-color: $dropdown_item_hover_bg;
+			background-color: color.adjust($color_neutral, $lightness: -15%);
 		}
 
 		p {

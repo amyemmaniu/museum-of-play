@@ -93,6 +93,8 @@ const crumbs = [
 					</div>
 
 					<div class="horizontal-line"></div>
+
+					<button class="surprise-me" type="button">Surprise Me!</button>
 				</div>
 			</div>
 
@@ -180,4 +182,21 @@ const crumbs = [
 	if (items[0]) {
 		select(items[0]);
 	}
+
+	/* "Surprise Me!": picks a random accession number from the collection and goes to that object's page. Every card is
+	a link carrying its object's accession number, so the number picked leads to the card (and address) it belongs to,
+	whether or not the filters currently hide that card. */
+	const surpriseButton = document.querySelector<HTMLButtonElement>(".surprise-me");
+	surpriseButton?.addEventListener("click", () => {
+		const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>(".collections-cards [data-accession-number]"));
+		const accessionNumbers = cards.map((card) => card.dataset.accessionNumber);
+		if (accessionNumbers.length === 0) {
+			return;
+		}
+		const randomAccessionNumber = accessionNumbers[Math.floor(Math.random() * accessionNumbers.length)];
+		const randomCard = cards.find((card) => card.dataset.accessionNumber === randomAccessionNumber);
+		if (randomCard?.href) {
+			window.location.href = randomCard.href;
+		}
+	});
 </script>

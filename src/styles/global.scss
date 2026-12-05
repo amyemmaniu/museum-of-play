@@ -8,8 +8,8 @@
 :root {
 	body {
 		box-sizing: border-box;
-		min-height: 100vh; // short pages still fill the screen
-		margin: 0; // removes the default gap around the page so the header is flush with the edges
+		min-height: 100vh;
+		margin: 0;
 		background-color: $color_white;
 		color: $color_black;
 		font-family: $font_family_body;
@@ -22,7 +22,6 @@
 		font-weight: normal;
 	}
 
-	// Gap between a page's H1 and the breadcrumb trail right below it
 	h1:has(+ nav[aria-label="Breadcrumb"]) {
 		margin-bottom: $spacing_small;
 	}
@@ -31,7 +30,6 @@
 		margin-top: 0;
 	}
 
-	// Space below the breadcrumb trail, before the page content
 	nav[aria-label="Breadcrumb"] {
 		padding-bottom: $spacing_grid;
 	}
@@ -139,7 +137,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	cursor: pointer;
 }
 
-// Cards filtered out by a page's filters and search are hidden, even where a component sets its own display
 [hidden] {
 	display: none !important;
 }

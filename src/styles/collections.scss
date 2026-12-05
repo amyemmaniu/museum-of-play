@@ -1,4 +1,3 @@
-// Everything above the collection cards: the count, the Hide Filters button, the toggles, and the filters
 .sidebar {
 	display: flex;
 	flex-direction: column;
@@ -65,6 +64,24 @@
 	border-top: $border_width_icon solid $color_black;
 }
 
+.surprise-me {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: $spacing_extra-small $spacing_small;
+	border: none;
+	background-color: $color_primary;
+	color: $color_white;
+	font-family: $font_family_body;
+	font-size: $font_size_h3;
+	font-weight: bold;
+}
+
+.collections-filters .surprise-me:hover {
+	background-color: $color_secondary;
+	color: $color_white;
+}
+
 .collections-filters-group {
 	display: flex;
 	flex-direction: column;
@@ -79,7 +96,6 @@
 	margin-top: $spacing_grid;
 }
 
-// Filters open in the flow of the page. The filters below one that opens move down with the same gap as before
 .sidebar .filter .dropdown-items {
 	position: static;
 }
@@ -101,7 +117,6 @@
 	min-width: 0;
 }
 
-// The search bar with the selected-filter badges right below it; the space around them is here, so it stays when the badges are hidden
 .collections-search-area {
 	display: flex;
 	flex-direction: column;
@@ -116,11 +131,10 @@
 	margin-bottom: $spacing_grid;
 }
 
-// Search criteria dropdown with the search bar beside it. Stacked when the column is narrow, side by side when it has room.
 .collections-search-bar {
 	display: flex;
 	flex-direction: column;
-	width: $width_dropdown; // stacked: the input is as wide as the dropdown above it
+	width: $width_dropdown;
 	max-width: 100%;
 }
 
@@ -274,7 +288,6 @@ The row gap is 0 because the spans already include it; the last card's span adds
 			max-width: min(40rem, max(#{$width_dropdown}, calc(100% - #{2 * ($width_dropdown + $spacing_grid)})));
 		}
 
-		// The count and the Show Filters button sit in the top-left corner, so the badges start to the right of them. The cards fill the layout here, so the badges' row and the no-results message do too.
 		.collections-search-area .select-filters {
 			width: 100%;
 			padding-left: calc(#{$width_dropdown} + #{$spacing_grid});
