@@ -1,12 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 
-// Link (optional): where the whole card goes when clicked
+/* Link (optional): where the whole card goes when clicked. The card's Title is also the name of a Category on the
+Collections page, so the link carries it as ?category=<Title>, and that page selects the matching Category filter. */
 const { Title, Img, ImgAltText, Link } = Astro.props;
 const Tag = Link ? 'a' : 'div';
+const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 ---
 
-<Tag class="collection-card" href={Link}>
+<Tag class="collection-card" href={href}>
 	<h2>{Title}</h2>
 	<div class="collection-card-image">
 		<Image src={Img} alt={ImgAltText} width={700} />

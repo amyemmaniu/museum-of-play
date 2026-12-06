@@ -21,7 +21,7 @@ Consult these guides before working on related tasks:
 
 ## Formatting
 
-When running a prod server with `npm run dev` as part of a task, always ensure the server is closed before completing said task. When writing comments as part of the code, use `/*...*/` for multi-line comments. Don't add inline comments to CSS/SCSS unless they clarify what a CSS selector is targeting. When doing so, use "mobile" instead of "phone".
+When running a prod server with `npm run dev` as part of a task, always ensure the server is closed before completing said task. When writing comments as part of the code, use `/*...*/` for multi-line comments. Don't add inline comments to CSS/SCSS unless they clarify what a CSS selector is targeting. When doing so, use "mobile" instead of "phone". When writing JavaScript/TypeScript(default to JavaScript where possible) make sure all variables are at least three letters long and than variable names have meaning.
 
 Use curly braces when writing `if-else` statements, `for` loops and arrow functions, even those that are one line long. Always name HTML classes and IDs descriptively.
 
