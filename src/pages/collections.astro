@@ -138,8 +138,25 @@ const crumbs = [
 <script>
 	import { setupCollectionFilter } from '../scripts/filter-cards';
 	import { setupMasonryGrid } from '../scripts/masonry-grid';
+	import { setupConfettiBurst, ANIMATION_DURATION } from '../scripts/confetti-burst';
 	setupCollectionFilter();
 	setupMasonryGrid('.collections-cards');
+
+	/* A link such as /collections?category=Board%20Games (the home page's collection cards) arrives with that Category
+	already selected: its checkbox is checked the way the user would, so the cards are filtered and the badge appears. */
+	const requestedCategory = new URLSearchParams(window.location.search).get("category")?.trim().toLowerCase();
+	if (requestedCategory) {
+		const categoryFilter = Array.from(document.querySelectorAll<HTMLElement>(".sidebar .filter"))
+			.find((filter) => filter.querySelector(".filter-button")?.textContent?.trim() === "Category");
+		const categoryBoxes = Array.from(categoryFilter?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]') ?? []);
+		const requestedBox = categoryBoxes.find((box) => {
+			return box.closest("label")?.querySelector("span")?.textContent?.trim().toLowerCase() === requestedCategory;
+		});
+		if (requestedBox) {
+			requestedBox.checked = true;
+			requestedBox.dispatchEvent(new Event("change", { bubbles: true }));
+		}
+	}
 
 	// "Hide Filters" / "Show Filters": collapses the toggles and filters
 	const button = document.querySelector<HTMLButtonElement>(".hide-filters");
@@ -187,7 +204,17 @@ const crumbs = [
 	a link carrying its object's accession number, so the number picked leads to the card (and address) it belongs to,
 	whether or not the filters currently hide that card. */
 	const surpriseButton = document.querySelector<HTMLButtonElement>(".surprise-me");
+	setupConfettiBurst(surpriseButton);
+
+	/* On mobile (a narrow screen or a touch screen, where a tap starts the confetti and clicks at the same moment) the
+	page waits for the confetti animation to finish, plus 10ms, before it changes. Taps while it waits are ignored. */
+	const MOBILE_NAVIGATION_DELAY = ANIMATION_DURATION + 10;
+	const isMobile = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+	let isNavigating = false;
 	surpriseButton?.addEventListener("click", () => {
+		if (isNavigating) {
+			return;
+		}
 		const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>(".collections-cards [data-accession-number]"));
 		const accessionNumbers = cards.map((card) => card.dataset.accessionNumber);
 		if (accessionNumbers.length === 0) {
@@ -196,7 +223,15 @@ const crumbs = [
 		const randomAccessionNumber = accessionNumbers[Math.floor(Math.random() * accessionNumbers.length)];
 		const randomCard = cards.find((card) => card.dataset.accessionNumber === randomAccessionNumber);
 		if (randomCard?.href) {
-			window.location.href = randomCard.href;
+			isNavigating = true;
+			window.setTimeout(() => {
+				window.location.href = randomCard.href;
+			}, isMobile.matches ? MOBILE_NAVIGATION_DELAY : 0);
 		}
+	});
+
+	// Coming back with the browser's back button can show this page as it was left, so the button works again
+	window.addEventListener("pageshow", () => {
+		isNavigating = false;
 	});
 </script>

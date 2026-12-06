@@ -13,7 +13,6 @@ export function setupMasonryGrid(containerSelector: string) {
 	const gap = () => parseFloat(getComputedStyle(container).columnGap) || 0;
 
 	function place(card: HTMLElement) {
-		// Hidden cards (filtered out) take up no room; their span is set again when they are shown
 		if (card.hidden) {
 			return;
 		}

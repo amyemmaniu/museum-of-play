@@ -82,11 +82,32 @@
 	color: $color_white;
 }
 
+/* The confetti colors for the burst when the button is hovered, read by confetti-burst.js (a script can't read Sass variables) */
+.surprise-me {
+	--confetti-color-1: #{$color_primary};
+	--confetti-color-2: #{$color_secondary};
+	--confetti-color-3: #{$color_tertiary};
+	--confetti-color-4: #{$color_accent};
+	--confetti-color-5: #{$color_neutral};
+}
+
+/* A piece of confetti, added to the page by confetti-burst.js. Its margin is 0 because global.scss gives direct children
+of the body side margins, which would shift it away from the button. */
+.confetti-particle {
+	position: fixed;
+	z-index: 1000;
+	margin: 0;
+	pointer-events: none;
+}
+
+/* As wide as the filters column, no wider: when the column scrolls and its scrollbar takes some of the width, the filters
+(250px at most, shrinking with max-width: 100%) shrink with it instead of spilling out sideways */
 .collections-filters-group {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: $spacing_small;
+	width: 100%;
 }
 
 .collections-layout {
