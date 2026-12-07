@@ -2,10 +2,12 @@
 /* Checkbox: when true, a checkbox is shown before the label (default: no checkbox)
 Checked: whether that checkbox starts out checked
 ItemCount: when true, the number of items at the end of Text (e.g. "Toys (3)") is shown at the far right of the row
-YearRange: when true, the item is a "From year" / "To year" search instead of a label (Text is not used) */
+YearRange: when true, the item is a "From year" / "To year" search instead of a label (Text is not used)
+Selectable: when true, a plain-text item (no link, checkbox or year range) is a button the keyboard can reach and press,
+because the page's script acts on clicks on the item */
 import search from "../assets/search.svg";
 
-const { Text, Link, Checkbox = false, Checked = false, ItemCount = false, YearRange = false } = Astro.props;
+const { Text, Link, Checkbox = false, Checked = false, ItemCount = false, YearRange = false, Selectable = false } = Astro.props;
 
 // "Toys (3)" -> label "Toys", count "(3)"
 const countMatch = ItemCount ? Text?.match(/^(.*?)\s*(\(\d+\))$/) : null;
@@ -17,7 +19,7 @@ const firstYear = 1836;
 const lastYear = 2026;
 ---
 
-<div class="dropdown-item">
+<div class="dropdown-item" tabindex={Selectable ? 0 : undefined} role={Selectable ? "button" : undefined}>
 	{YearRange
 		? (
 			<>
@@ -44,6 +46,15 @@ const lastYear = 2026;
 
 	.dropdown-item:not(:has(.year-range)) {
 		cursor: pointer;
+	}
+
+	/* The focused item (a link inside it, or the item itself when it is a button) is raised above the items after it.
+	Otherwise the next item's background is painted over the bottom of the outline, which sits 2px outside the item. */
+	.dropdown-item[tabindex]:focus-visible,
+	a:focus-visible {
+		position: relative;
+		z-index: 1;
+		outline-offset: 2px;
 	}
 
 	p {
@@ -173,6 +184,11 @@ const lastYear = 2026;
 		border: $border_width_button solid $color_black;
 		background-color: $color_white;
 		cursor: pointer;
+	}
+
+	.checkbox:focus-visible {
+		outline: 2px solid $color_primary;
+		outline-offset: 2px;
 	}
 
 	.checkbox:checked::after {

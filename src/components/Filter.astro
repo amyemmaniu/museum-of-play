@@ -9,10 +9,10 @@ const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 		? <a class="filter-button" href={Link}>{Label}</a>
 		: <button class="filter-button" type="button" aria-expanded="false">{Label}</button>}
 	<div class="dropdown-items">
-		{Items.map((Item: string | { Text?: string; Link?: string; Checkbox?: boolean; Checked?: boolean; ItemCount?: boolean; YearRange?: boolean }) =>
+		{Items.map((Item: string | { Text?: string; Link?: string; Checkbox?: boolean; Checked?: boolean; ItemCount?: boolean; YearRange?: boolean; Selectable?: boolean }) =>
 			typeof Item === "string"
 				? <DropdownItem Text={Item} />
-				: <DropdownItem Text={Item.Text} Link={Item.Link} Checkbox={Item.Checkbox} Checked={Item.Checked} ItemCount={Item.ItemCount} YearRange={Item.YearRange} />
+				: <DropdownItem Text={Item.Text} Link={Item.Link} Checkbox={Item.Checkbox} Checked={Item.Checked} ItemCount={Item.ItemCount} YearRange={Item.YearRange} Selectable={Item.Selectable} />
 		)}
 	</div>
 </div>

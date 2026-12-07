@@ -23,7 +23,6 @@ $spacing_extra-large, and one step and the next is $spacing_large (the gap below
 	align-items: center;
 	gap: $spacing_small;
 	min-height: $size_icon_large;
-	margin-top: 0; // the space below comes from the global h3 standard
 }
 
 .application-step h3::before {
