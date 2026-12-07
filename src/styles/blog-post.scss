@@ -20,13 +20,27 @@
 	margin: 0;
 }
 
-/* The post's Markdown text follows the same spacing as the other pages (see global.scss). Headings have no spacing
-above them in the global rules, so a heading that follows a paragraph or list gets $spacing_extra-large, the space
-between sections on the text pages. The first element has none: the space above it is the meta's bottom margin. */
 .post-content :where(p, ul, ol) + :where(h2, h3) {
 	margin-top: $spacing_extra-large;
 }
 
 .post-content > :first-child {
 	margin-top: 0;
+}
+
+.scroll-progress {
+	position: fixed;
+	top: $header_height_mobile;
+	left: 0;
+	z-index: 99;
+	width: 100%;
+	height: 0.75rem;
+	margin: 0;
+	pointer-events: none;
+}
+
+@media (min-width: $breakpoint_desktop) {
+	.scroll-progress {
+		top: $header_height_desktop;
+	}
 }
