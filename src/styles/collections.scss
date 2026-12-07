@@ -36,7 +36,6 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	position: sticky;
 	gap: $spacing_small;
 	width: 100%;
 }
@@ -75,20 +74,16 @@
 	font-family: $font_family_body;
 	font-size: $font_size_h3;
 	font-weight: bold;
-}
-
-.collections-filters .surprise-me:hover {
-	background-color: $color_secondary;
-	color: $color_white;
-}
-
-/* The confetti colors for the burst when the button is hovered, read by confetti-burst.js (a script can't read Sass variables) */
-.surprise-me {
 	--confetti-color-1: #{$color_primary};
 	--confetti-color-2: #{$color_secondary};
 	--confetti-color-3: #{$color_tertiary};
 	--confetti-color-4: #{$color_accent};
 	--confetti-color-5: #{$color_neutral};
+}
+
+.collections-filters .surprise-me:hover {
+	background-color: $color_secondary;
+	color: $color_white;
 }
 
 /* A piece of confetti, added to the page by confetti-burst.js. Its margin is 0 because global.scss gives direct children
@@ -273,6 +268,12 @@ The row gap is 0 because the spans already include it; the last card's span adds
 		flex: 0 1 auto;
 		min-height: 0;
 		overflow-y: auto;
+		/* overflow-y: auto clips sideways too, which cut off the toggles' focus outline (3px + 2px offset = 5px).
+		The padding gives the outline room inside the clip, and the matching negative margin and wider width keep
+		the filters exactly where they were. */
+		width: calc(100% + 0.625rem);
+		margin: -0.3125rem;
+		padding: 0.3125rem;
 	}
 
 	// Beside the results (desktop only; on a phone it is stacked above them and would cover the cards)

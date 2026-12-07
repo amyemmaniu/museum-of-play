@@ -20,7 +20,7 @@ const items = (await getCollection('collections'))
 
 // "All fields" is selected to begin with and must stay first (the page script selects the first item on load)
 const searchCriteria = ["All fields", "Title", "Place of origin", "Creator", "Accession number"]
-	.map((Text) => ({ Text, Checkbox: false, Checked: Text === "All fields" }));
+	.map((Text) => ({ Text, Checkbox: false, Checked: Text === "All fields", Selectable: true }));
 
 const toggles = [
 	{ Id: "toggle-on-display", Label: "On display" },
@@ -194,6 +194,14 @@ const crumbs = [
 		select(item);
 		criteria?.classList.remove("open");
 		criteria?.querySelector(".filter-button")?.setAttribute("aria-expanded", "false");
+	}));
+	// Enter or Space picks the focused criterion, like a click, and focus returns to the dropdown's button (the list closes)
+	items.forEach((item) => item.addEventListener("keydown", (event) => {
+		if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			item.click();
+			criteria?.querySelector<HTMLElement>(".filter-button")?.focus();
+		}
 	}));
 	// "All fields" is selected to begin with (matches the page's searchCriteria)
 	if (items[0]) {

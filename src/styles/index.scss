@@ -34,17 +34,9 @@
 	margin: 0;
 }
 
-.whats-new-heading {
-	font-weight: normal;
-}
-
-.h1 {
-	font-family: $font_family_heading;
-	font-size: $font_size_h1-mobile;
-}
-
 .view-more-link {
 	display: block;
+	width: fit-content;
 	margin-top: $spacing_small;
 }
 
@@ -66,10 +58,7 @@
 .explore-collections h1 {
 	margin: 0;
 	width: 100%;
-	color: $color_black;
-	font-family: $font_family_heading;
 	font-size: $font_size_h1-mobile;
-	font-weight: normal;
 	text-align: center;
 }
 
@@ -110,7 +99,6 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 
 .membership-promo p {
 	order: 2;
-	margin: 0;
 	color: $color_white;
 	font-size: 0.625rem;
 }
@@ -120,7 +108,6 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 	display: flex;
 	flex-direction: column;
 	gap: $spacing_extra-small;
-	margin: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -130,7 +117,6 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 	align-items: center;
 	gap: 0.375rem;
 	color: $color_white;
-	font-family: $font_family_body;
 	font-size: 0.75rem; // 12px
 	font-weight: bold;
 }

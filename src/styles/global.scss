@@ -26,10 +26,6 @@
 		margin-bottom: $spacing_small;
 	}
 
-	h1 + nav[aria-label="Breadcrumb"] {
-		margin-top: 0;
-	}
-
 	nav[aria-label="Breadcrumb"] {
 		padding-bottom: $spacing_grid;
 	}
@@ -66,6 +62,11 @@
 		background-color: $color_accent;
 		color: $color_black;
 		cursor: pointer;
+	}
+
+	a:focus-visible,
+	button:focus-visible {
+		outline-offset: 2px;
 	}
 
 	@media (min-width: $breakpoint_desktop) {
