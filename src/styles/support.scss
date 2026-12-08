@@ -1,8 +1,6 @@
 // Intro text, donation chart, and statistics: stacked on mobile, side by side on desktop
 .frontmatter {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_large;
+	@include column-to-row($spacing_large, $desktop-align: flex-start);
 }
 
 .frontmatter p {
@@ -10,16 +8,13 @@
 }
 
 .donation-chart img {
-	display: block;
-	max-width: 100%;
-	height: auto;
+	@include fluid-image;
 }
 
 // Carousels: a heading, then the cards with arrow buttons on either side and a slide indicator in the middle
 .areas-that-benefit,
 .gifts-in-action {
-	display: flex;
-	flex-direction: column;
+	@include flex-column;
 	margin-top: $spacing_grid;
 }
 
@@ -31,14 +26,8 @@
 }
 
 @media (min-width: $breakpoint_desktop) {
-	.frontmatter {
-		flex-direction: row;
-		align-items: flex-start;
-	}
-
 	.frontmatter > * {
-		flex: 1 1 0;
-		min-width: 0;
+		@include flex-fill;
 	}
 
 	.areas-that-benefit h2,
@@ -49,9 +38,7 @@
 
 // Statistics: each number with its caption, stacked
 .statistics {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_small;
+	@include flex-column($spacing_small);
 	box-sizing: border-box;
 	padding: 1.625rem;
 	background-color: $color_neutral;
@@ -62,7 +49,6 @@
 	margin: 0;
 }
 
-// Space between a number and the caption right below it
 .statistics h1 + p {
 	margin-top: $spacing_extra-small;
 }

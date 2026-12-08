@@ -1,25 +1,18 @@
-// Mobile (default): one column of cards, each card's elements stacked and centered
+// Mobile: one column of cards, each card's elements stacked and centered
 .leadership-cards {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_grid;
+	@include flex-column($spacing_grid, center);
 }
 
 .leadership-card {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+	@include flex-column(null, center);
 	width: 100%;
 	text-align: center;
 }
 
 .leadership-card img {
-	display: block;
+	@include fluid-image(20rem);
 	width: 100%;
-	max-width: 20rem;
-	height: auto;
-	margin-bottom: $spacing_extra-large; // space between the image and the heading
+	margin-bottom: $spacing_extra-large;
 }
 
 .leadership-info {
@@ -36,11 +29,11 @@
 }
 
 .leadership-card h3 {
-	margin-bottom: $spacing_extra-small; // space between the heading and the title
+	margin-bottom: $spacing_extra-small;
 }
 
 .leadership-card .title {
-	margin-bottom: $spacing_small; // space between the title and the paragraph after it
+	margin-bottom: $spacing_small;
 }
 
 // Desktop: image on the left, text on the right; cards stay in one column

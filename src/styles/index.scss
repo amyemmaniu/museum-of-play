@@ -22,10 +22,7 @@
 }
 
 .call-to-action {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_small;
+	@include flex-column($spacing_small, center);
 	padding-top: $spacing_small;
 	text-align: center;
 }
@@ -41,17 +38,12 @@
 }
 
 .view-cards {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_medium;
+	@include column-to-row($spacing_medium, $desktop-gap: 3vw, $desktop-align: stretch, $justify: center, $wrap: nowrap);
 }
 
 .explore-collections {
 	margin-top: $spacing_grid;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_medium;
+	@include flex-column($spacing_medium, center);
 	padding: 0 $spacing_small;
 }
 
@@ -63,17 +55,12 @@
 }
 
 .collection-cards {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_extra-large;
+	@include column-to-row($spacing_extra-large, center, 3vw, flex-start, center, nowrap);
 	width: 100%;
 }
 
 .membership-promo {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_extra-small;
+	@include flex-column($spacing_extra-small);
 	box-sizing: border-box;
 	width: calc(100% - 3.796875rem);
 	margin: $spacing_grid auto 0;
@@ -105,17 +92,13 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 
 .membership-promo ul {
 	order: 3;
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_extra-small;
+	@include flex-column($spacing_extra-small);
 	padding: 0;
 	list-style: none;
 }
 
 .membership-promo li {
-	display: flex;
-	align-items: center;
-	gap: 0.375rem;
+	@include flex-row(0.375rem);
 	color: $color_white;
 	font-size: 0.75rem; // 12px
 	font-weight: bold;
@@ -134,15 +117,9 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 }
 
 .purchase-membership-button {
+	@include filled-button($color_tertiary, $border-radius: $border_radius_body);
 	order: 5;
 	width: 100%;
-	padding: $spacing_extra-small;
-	border: none;
-	border-radius: $border_radius_body;
-	color: $color_white;
-	background-color: $color_tertiary;
-	font-family: $font_family_body;
-	font-size: $font_size_body;
 }
 
 @media (min-width: $breakpoint_desktop) {
@@ -159,19 +136,8 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		width: 12.5vw; // 1/8 of the viewport width
 	}
 
-	// Desktop: the view cards sit in a single row
-	.view-cards {
-		flex-direction: row;
-		flex-wrap: nowrap;
-		justify-content: center;
-		align-items: stretch;
-		gap: 3vw;
-	}
-
 	.view-cards > * {
-		flex: 1 1 0;
-		min-width: 0;
-		max-width: 30vw;
+		@include flex-fill($max-width: 30vw);
 	}
 
 	.explore-collections {
@@ -179,18 +145,8 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		padding: 0 5vw;
 	}
 
-	.collection-cards {
-		flex-direction: row;
-		flex-wrap: nowrap;
-		justify-content: center;
-		align-items: flex-start;
-		gap: 3vw;
-	}
-
 	.collection-cards > * {
-		flex: 1 1 0;
-		min-width: 0;
-		max-width: 30vw;
+		@include flex-fill($max-width: 30vw);
 	}
 
 	.membership-promo {
@@ -203,17 +159,13 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 	}
 
 	.membership-promo .promo-content {
-		display: flex;
-		flex-direction: column;
+		@include flex-column($spacing_extra-large);
 		justify-content: center;
-		gap: $spacing_extra-large;
 	}
 
 	/* The heading and the paragraph under it stay $spacing_extra-small apart, closer than the rest of the text block */
 	.membership-promo .promo-intro {
-		display: flex;
-		flex-direction: column;
-		gap: $spacing_extra-small;
+		@include flex-column($spacing_extra-small);
 	}
 
 	.membership-promo h1 {

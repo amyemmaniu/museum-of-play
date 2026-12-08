@@ -6,17 +6,15 @@ $detail-label-width: 17rem; // 272px
 }
 
 .collection-item {
-	// width stays inside the page's side margins, and the block is centered when the screen is wider
+	// Width stays inside the page's side margins, and the block is centered when the screen is wider
 	width: min(#{$detail-width}, calc(100% - #{2 * $spacing_page-margin}));
 	margin: 0 auto;
 }
 
 // Centered at its original size; only shrunk (proportionally) when the page is narrower than the image
 .collection-item-image {
-	display: block;
+	@include fluid-image;
 	width: auto;
-	height: auto;
-	max-width: 100%;
 	margin: 0 auto $spacing_extra-large;
 }
 

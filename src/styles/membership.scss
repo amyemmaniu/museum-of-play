@@ -1,4 +1,3 @@
-// Lets components receive a Sass color as a CSS value, e.g. BorderColor="var(--color_secondary)"
 :root {
 	--color_primary: #{$color_primary};
 	--color_secondary: #{$color_secondary};
@@ -8,10 +7,7 @@
 
 .membership-card-group {
 	margin-top: $spacing_grid;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_extra-large;
+	@include column-to-row($spacing_extra-large, center, $desktop-align: stretch, $justify: center);
 	padding: 0 $spacing_small;
 }
 
@@ -26,7 +22,7 @@
 
 .membership-comparison-table table {
 	width: 100%;
-	min-width: 68.25rem; // four 273px columns
+	min-width: 68.25rem; // 273px
 	border-collapse: collapse;
 	table-layout: fixed;
 }
@@ -59,15 +55,8 @@
 }
 
 @media (min-width: $breakpoint_desktop) {
-	.membership-card-group {
-		flex-direction: row;
-		align-items: stretch;
-		justify-content: center;
-	}
-
 	.membership-card-group > * {
-		flex: 1 1 0;
-		min-width: 0;
+		@include flex-fill;
 	}
 
 	.membership-comparison-table {

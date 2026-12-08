@@ -1,17 +1,12 @@
 .banner {
-	display: block;
 	// the page's side margins are on the image itself, so subtract them to keep it on screen
-	max-width: calc(100% - 2 * #{$spacing_page-margin});
-	height: auto;
+	@include fluid-image(calc(100% - 2 * #{$spacing_page-margin}));
 	margin-bottom: $spacing_grid;
 }
 
 // The mission, vision, and values divs: stacked vertically, spanning the page width
 .statements {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_extra-large;
+	@include flex-column($spacing_extra-large, center);
 	// full width inside the same left/right margins as the banner image
 	width: calc(100% - 2 * #{$spacing_page-margin});
 }

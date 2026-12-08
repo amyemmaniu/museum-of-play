@@ -1,7 +1,5 @@
 .sidebar {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+	@include flex-column(null, center);
 
 	h2 {
 		margin: $spacing_small 0 0;
@@ -10,17 +8,9 @@
 }
 
 .hide-filters {
-	display: flex;
-	align-items: center;
-	gap: $spacing_extra-small;
+	@include filled-button($color_tertiary, $font_size_h3, $spacing_extra-small $spacing_small, bold);
+	@include flex-row($spacing_extra-small);
 	margin: $spacing_medium 0;
-	padding: $spacing_extra-small $spacing_small;
-	border: none;
-	background-color: $color_tertiary;
-	color: $color_white;
-	font-family: $font_family_body;
-	font-size: $font_size_h3;
-	font-weight: bold;
 }
 
 .hide-filters .icon-black,
@@ -34,24 +24,17 @@
 
 .collections-filters,
 .collections-filters-group {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_small;
+	@include flex-column($spacing_small, center);
 	width: 100%;
 }
 
 .collections-toggles {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_extra-small;
+	@include flex-column($spacing_extra-small);
 	width: 100%;
 }
 
 .toggle-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+	@include flex-row($justify: space-between);
 
 	label {
 		cursor: pointer;
@@ -64,16 +47,9 @@
 }
 
 .surprise-me {
-	display: flex;
-	align-items: center;
+	@include filled-button($color_primary, $font_size_h3, $spacing_extra-small $spacing_small, bold);
+	@include flex-row;
 	margin: 0;
-	padding: $spacing_extra-small $spacing_small;
-	border: none;
-	background-color: $color_primary;
-	color: $color_white;
-	font-family: $font_family_body;
-	font-size: $font_size_h3;
-	font-weight: bold;
 	--confetti-color-1: #{$color_primary};
 	--confetti-color-2: #{$color_secondary};
 	--confetti-color-3: #{$color_tertiary};
@@ -96,9 +72,7 @@ of the body side margins, which would shift it away from the button. */
 }
 
 .collections-layout {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+	@include column-to-row($align: center, $desktop-gap: $spacing_grid, $desktop-align: flex-start);
 	margin-top: $spacing_grid;
 }
 
@@ -116,17 +90,13 @@ of the body side margins, which would shift it away from the button. */
 
 .collections-results {
 	container-type: inline-size;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+	@include flex-column(null, center);
 	width: 100%;
 	min-width: 0;
 }
 
 .collections-search-area {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+	@include flex-column(null, center);
 	width: 100%;
 	margin-block: $spacing_grid (2 * $spacing_grid);
 }
@@ -138,8 +108,7 @@ of the body side margins, which would shift it away from the button. */
 }
 
 .collections-search-bar {
-	display: flex;
-	flex-direction: column;
+	@include flex-column;
 	width: $width_dropdown;
 	max-width: 100%;
 }
@@ -234,8 +203,7 @@ The row gap is 0 because the spans already include it; the last card's span adds
 	}
 
 	.collections-search {
-		flex: 1 1 0;
-		min-width: 0;
+		@include flex-fill;
 		width: auto;
 		height: auto;
 		min-height: $height_control;
@@ -244,9 +212,6 @@ The row gap is 0 because the spans already include it; the last card's span adds
 
 @media (min-width: $breakpoint_desktop) {
 	.collections-layout {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: $spacing_grid;
 		// never wider than 1320px, centered on wide screens, and inside the page's side margins on narrower ones
 		width: calc(100% - #{2 * $spacing_page-margin});
 		max-width: 1320px;
