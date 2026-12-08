@@ -32,7 +32,8 @@
 	display: block;
 }
 
-.collections-filters {
+.collections-filters,
+.collections-filters-group {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -53,7 +54,6 @@
 	justify-content: space-between;
 
 	label {
-		font-size: $font_size_body;
 		cursor: pointer;
 	}
 }
@@ -93,16 +93,6 @@ of the body side margins, which would shift it away from the button. */
 	z-index: 1000;
 	margin: 0;
 	pointer-events: none;
-}
-
-/* As wide as the filters column, no wider: when the column scrolls and its scrollbar takes some of the width, the filters
-(250px at most, shrinking with max-width: 100%) shrink with it instead of spilling out sideways */
-.collections-filters-group {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_small;
-	width: 100%;
 }
 
 .collections-layout {
@@ -282,7 +272,6 @@ The row gap is 0 because the spans already include it; the last card's span adds
 		top: $header_height_desktop;
 		max-height: calc(100vh - #{$header_height_desktop}); // never taller than the screen below the header
 		flex: 0 0 $width_dropdown;
-		width: $width_dropdown;
 	}
 
 	.collections-results {

@@ -1,10 +1,7 @@
-/* Headings, paragraphs and lists get their spacing from global.scss. Here: one section and the next is
-$spacing_extra-large, and one step and the next is $spacing_large (the gap below) */
 .amenities {
 	margin-top: $spacing_extra-large;
 }
 
-// Application process: numbered steps
 .application-process {
 	display: flex;
 	flex-direction: column;
@@ -14,7 +11,7 @@ $spacing_extra-large, and one step and the next is $spacing_large (the gap below
 }
 
 .application-step {
-	counter-increment: step; // 1st step -> 1, 2nd -> 2, ...
+	counter-increment: step;
 }
 
 // Step heading row: the number circle and the H3 sit on one line, vertically centered together
@@ -36,7 +33,6 @@ $spacing_extra-large, and one step and the next is $spacing_large (the gap below
 	border-radius: 50%;
 	background-color: $color_black;
 	color: $color_white;
-	font-family: $font_family_body;
 	font-size: $font_size_h2;
 	font-weight: normal;
 	line-height: 1;
@@ -52,7 +48,6 @@ $spacing_extra-large, and one step and the next is $spacing_large (the gap below
 with $spacing_extra-small between them; the step text lines up under the H3 */
 @media (max-width: #{$breakpoint_desktop - 1}) {
 	.application-step h3 {
-		align-items: center;
 		gap: $spacing_extra-small;
 	}
 }
