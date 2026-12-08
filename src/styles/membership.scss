@@ -29,8 +29,6 @@
 	min-width: 68.25rem; // four 273px columns
 	border-collapse: collapse;
 	table-layout: fixed;
-	font-family: $font_family_body;
-	font-size: $font_size_body;
 }
 
 .membership-comparison-table th,
@@ -40,13 +38,11 @@
 	padding: $spacing_extra-small;
 	border: $border_width_button solid $color_black;
 	text-align: center;
-	vertical-align: middle;
 }
 
 .membership-comparison-table thead th {
 	color: $color_white;
 	background-color: $color_primary;
-	font-weight: bold;
 }
 
 .membership-comparison-table tbody th {

@@ -29,7 +29,6 @@ const lastIndex = Crumbs.length - 1;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-family: $font_family_body;
 		font-size: 0.875rem;
 		// Mobile: the trail hugs its content and wraps onto new lines inside the screen width
 		width: fit-content;
@@ -52,16 +51,11 @@ const lastIndex = Crumbs.length - 1;
 	}
 
 	a {
-		color: $color_primary;
 		text-decoration: none;
 	}
 
 	a:hover {
 		text-decoration: underline;
-	}
-
-	.separator {
-		color: $color_black;
 	}
 
 	// The current page's title may wrap onto multiple lines on narrow screens
