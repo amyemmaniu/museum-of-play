@@ -3,9 +3,7 @@
 }
 
 .application-process {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_large;
+	@include flex-column($spacing_large);
 	counter-reset: step;
 	margin-top: $spacing_extra-large;
 }
@@ -16,18 +14,14 @@
 
 // Step heading row: the number circle and the H3 sit on one line, vertically centered together
 .application-step h3 {
-	display: flex;
-	align-items: center;
-	gap: $spacing_small;
+	@include flex-row($spacing_small);
 	min-height: $size_icon_large;
 }
 
 .application-step h3::before {
 	content: counter(step);
-	display: flex;
+	@include flex-row($justify: center);
 	flex-shrink: 0;
-	align-items: center;
-	justify-content: center;
 	width: $size_icon_large;
 	height: $size_icon_large;
 	border-radius: 50%;
@@ -38,7 +32,6 @@
 	line-height: 1;
 }
 
-// Step text lines up under the H3 text, beside (not under) the number
 .application-step > p,
 .application-step > ul {
 	margin-left: calc(#{$size_icon_large} + #{$spacing_small});

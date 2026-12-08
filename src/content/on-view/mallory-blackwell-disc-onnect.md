@@ -13,17 +13,16 @@ images:
 
 ## Description
 
-A blue-painted room, a wall of switches, and a console humming with light: *DISC/ONNECT* turns the control panel into the artwork.
+Oftentimes at art museums, we are forbidden from tactile interaction with works of art, as canvases sit behind roped-off partitions and statuettes behind glass cases. With _DISC/ONNECT_, the artwork is tactile by design and invites the utmost interaction from all your senses.
 
-Artist Mallory Blackwell built the installation from the buttons, dials, sliders, and toggles of analog devices, from radios and mixing boards to arcade cabinets and early game consoles. Each control is wired to a digital system that drives the projections on the walls and the soundscape around you. Press a button, turn a dial, or flip a switch, and the room responds: colors shift, images scatter and reassemble, and layers of audio fall in and out of the mix.
+Artist Mallory Blackwell built the installation from the buttons, dials, sliders, and toggles of analog devices, from radios and mixing boards to arcade cabinets and early game consoles. Each control is wired to a digital system that drives the projections on the walls and the soundscape around you. Press a button, turn a dial, or flip a switch, and the room responds. Colors shift, images scatter and reassemble, and layers of audio fall in and out of the mix.
 
-Blackwell's work interrogates the divide between analog and digital devices. A knob you can feel under your fingers gives way to a signal you can't see, and the connection between action and result is never quite what you expect. Through that gap, *DISC/ONNECT* asks what we gain and what we lose as the things we touch become things we only tap, and how play changes when the controls disappear.
+Blackwell's work interrogates the divide between the analog and the digital. A knob you can feel under your fingers gives way to a change you can't. The connection between action and result is never quite what you expect. Through that gap, *DISC/ONNECT* asks what we gain and what we lose as the things we touch become things we only tap, and how play changes when the controls disappear.
 
-The installation is permanent and has recently been refurbished, with updated hardware, projectors, and sound design. Blackwell updates the room's contents each season.
+The installation is permanent and has recently been refurbished, with updated hardware, projectors, and sound design.
 
 ## Visitor notes
 
 - Visitors are invited to touch every control; there is no wrong way to play
 - The installation can be explored alone or with others, and some effects respond to several controls at once
 - The gallery contains moving projections and loud sounds at times; headphones are available for sound-sensitive visitors
-- Please keep drinks and food out of the gallery

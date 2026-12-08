@@ -1,58 +1,27 @@
 // The controls with the selected-filter badges right below them; the space before the cards is here, so it stays when the badges are hidden
 .on-view-toolbar {
-	margin-bottom: $spacing_grid;
+	@include page-toolbar;
 }
 
 // Filters + search bar: stacked on mobile, spread across the row (search on the far right) on desktop
 .on-view-controls {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_small;
+	// the search bar drops to its own row when the filters fill the width
+	@include page-controls;
 }
 
 .on-view-filters {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_small;
+	@include column-to-row($spacing_small, center, $spacing_grid, flex-start, $wrap: wrap);
 }
 
 .on-view-search {
 	@include page-search(1 1 20rem);
 }
 
-@media (min-width: $breakpoint_desktop) {
-	.on-view-controls {
-		flex-direction: row;
-		flex-wrap: wrap; // the search bar drops to its own row when the filters fill the width
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: $spacing_grid;
-	}
-
-	.on-view-filters {
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		gap: $spacing_grid;
-	}
-
-	.on-view-filter {
-		flex-shrink: 0;
-		width: $width_dropdown;
-	}
+.on-view-filter {
+	@include page-filter;
 }
 
 // ViewCards: one column on mobile, rows of 3 on desktop
 .on-view-cards {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr); // one column; minmax(0, …) stops wide content from stretching it
-	gap: $spacing_grid;
-}
-
-@media (min-width: $breakpoint_desktop) {
-	.on-view-cards {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
+	@include responsive-card-grid(3);
 }

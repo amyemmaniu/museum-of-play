@@ -1,0 +1,148 @@
+@use "variables" as *;
+
+/* Text-input styling: every search bar and text box shares this look (gray border that turns black on focus,
+black placeholder text). Each input adds its own size, padding and border radius on top. */
+@mixin text-input {
+	box-sizing: border-box;
+	border: $border_width_button solid $color_gray;
+	background-color: $color_white;
+	color: $color_black;
+	font-family: $font_family_body;
+	font-size: $font_size_body;
+	outline: none;
+
+	&:focus {
+		border-color: $color_black;
+	}
+
+	&::placeholder {
+		color: $color_black;
+		opacity: 1;
+	}
+}
+
+/* Mobile: the desktop search bar (640px wide, 50px tall, 36px text) scaled to the screen's content width,
+so the whole placeholder fits. width = 100vw minus the page side margins. */
+$search-desktop-width: 640;
+$search-mobile-width: calc(100vw - #{2 * $spacing_page-margin});
+@function search-scaled($px) {
+	@return calc(#{$search-mobile-width} * #{$px} / #{$search-desktop-width});
+}
+
+/* The search bar on the Blog and On View pages: full width and scaled to the screen on mobile; on desktop it sits on
+the far right of the controls row, taking the space the filters leave ($flex sets how much it asks for) */
+@mixin page-search($flex: 1 1 0) {
+	@include text-input;
+	width: 100%;
+	height: $height_control; // the same height as the Filter buttons
+	padding: 0 search-scaled(8);
+	border-radius: search-scaled(8);
+	line-height: normal;
+
+	@media (min-width: $breakpoint_desktop) {
+		padding: 0 $spacing_extra-small;
+		border-radius: $border_radius_body;
+		@include flex-fill($flex);
+		max-width: 40rem;
+		margin-left: auto;
+	}
+}
+
+/* A vertical stack of children (a flex column). $gap is the space between the children and $align is how they line up
+across the column (align-items); either is left out when not given. */
+@mixin flex-column($gap: null, $align: null) {
+	display: flex;
+	flex-direction: column;
+	align-items: $align;
+	gap: $gap;
+}
+
+/* Use next to flex-column: from desktop up, the column becomes a row. Whatever is given replaces the column's
+$gap, $align (align-items), $justify (justify-content) and $wrap (flex-wrap); the rest is left as the column had it. */
+@mixin row-on-desktop($gap: null, $align: null, $justify: null, $wrap: null) {
+	@media (min-width: $breakpoint_desktop) {
+		flex-direction: row;
+		flex-wrap: $wrap;
+		align-items: $align;
+		justify-content: $justify;
+		gap: $gap;
+	}
+}
+
+/* A stack of children on mobile that sits side by side from desktop up: flex-column and row-on-desktop in one.
+The mobile column takes $gap and $align; the desktop row takes $desktop-gap, $desktop-align, $justify and $wrap.
+Anything left out keeps what the column had. */
+@mixin column-to-row($gap: null, $align: null, $desktop-gap: null, $desktop-align: null, $justify: null, $wrap: null) {
+	@include flex-column($gap, $align);
+	@include row-on-desktop($desktop-gap, $desktop-align, $justify, $wrap);
+}
+
+/* A horizontal row of children (a flex row). $gap is the space between them, $align is how they line up
+(align-items, centered unless given) and $justify is how they spread along the row (justify-content). */
+@mixin flex-row($gap: null, $align: center, $justify: null) {
+	display: flex;
+	align-items: $align;
+	justify-content: $justify;
+	gap: $gap;
+}
+
+/* A child of a row that takes an equal share of the row's width. min-width: 0 lets it shrink below its content's width,
+and $max-width caps it when given. */
+@mixin flex-fill($flex: 1 1 0, $max-width: null) {
+	flex: $flex;
+	min-width: 0;
+	max-width: $max-width;
+}
+
+/* A grid of cards: one column on mobile and $desktop-columns equal columns on desktop, with $spacing_grid between the
+cards horizontally and vertically. minmax(0, ...) stops wide content from stretching a column. */
+@mixin responsive-card-grid($desktop-columns: 3) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: $spacing_grid;
+
+	@media (min-width: $breakpoint_desktop) {
+		grid-template-columns: repeat($desktop-columns, minmax(0, 1fr));
+	}
+}
+
+/* An image that is never wider than $max-width and shrinks proportionally (never distorted). It is a block, so it
+has no gap below it from the text line. */
+@mixin fluid-image($max-width: 100%) {
+	display: block;
+	max-width: $max-width;
+	height: auto;
+}
+
+/* A solid-color button with white text, no border and the body font. Each button adds its own layout on top.
+$font-weight and $border-radius are left out when not given. */
+@mixin filled-button($background, $font-size: $font_size_body, $padding: $spacing_extra-small, $font-weight: null, $border-radius: null) {
+	padding: $padding;
+	border: none;
+	border-radius: $border-radius;
+	background-color: $background;
+	color: $color_white;
+	font-family: $font_family_body;
+	font-size: $font-size;
+	font-weight: $font-weight;
+}
+
+/* The space under the controls and the selected-filter badges on the Blog and On View pages. It is the space before the
+cards, so it stays when the badges are hidden. */
+@mixin page-toolbar {
+	margin-bottom: $spacing_grid;
+}
+
+/* The row of filters and search bar on the Blog and On View pages: stacked on mobile, spread across the row on desktop
+(the search bar on the far right). It wraps, so the search bar drops to its own row when the filters fill the width. */
+@mixin page-controls {
+	@include column-to-row($spacing_small, center, $spacing_grid, flex-start, space-between, wrap);
+}
+
+/* A filter dropdown in the row of controls: from desktop up it keeps its width so the search bar takes the rest. */
+@mixin page-filter {
+	@media (min-width: $breakpoint_desktop) {
+		flex-shrink: 0;
+		width: $width_dropdown;
+	}
+}

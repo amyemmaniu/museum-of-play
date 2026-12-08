@@ -1,8 +1,5 @@
-// All of the page's sections, stacked with space between them
 .visit-sections {
-	display: flex;
-	flex-direction: column;
-	gap: $spacing_extra-large;
+	@include flex-column($spacing_extra-large);
 }
 
 // Sub-sections inside Accessibility get the same space between them

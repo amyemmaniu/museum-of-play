@@ -1,14 +1,11 @@
 // The controls with the selected-filter badges right below them; the space before the cards is here, so it stays when the badges are hidden
 .blog-toolbar {
-	margin-bottom: $spacing_grid;
+	@include page-toolbar;
 }
 
 // Filter + search bar: stacked on mobile, side by side (search on the far right) on desktop
 .blog-controls {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: $spacing_small;
+	@include page-controls;
 }
 
 .blog-search {
@@ -17,27 +14,9 @@
 
 // Blog post cards: one column on mobile, rows of 3 on desktop
 .blog-post-cards {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr); // one column; minmax(0, …) stops wide content from stretching it
-	gap: $spacing_grid;
+	@include responsive-card-grid(3);
 }
 
-@media (min-width: $breakpoint_desktop) {
-	.blog-controls {
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: $spacing_grid;
-	}
-
-	.blog-filter {
-		flex-shrink: 0;
-		width: $width_dropdown;
-	}
-
-	.blog-post-cards {
-		// rows of 3 equal cards; $spacing_grid between them horizontally and vertically
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
+.blog-filter {
+	@include page-filter;
 }
