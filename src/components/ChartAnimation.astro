@@ -47,7 +47,8 @@ const drawingBudgetMs = TOTAL_DURATION
 	- (segments.length - 1) * SEGMENT_PAUSE;
 
 let runningValue = 0;
-let elapsedMs = 0;
+// The caption above the chart fades in first (for LABEL_DURATION), and the first segment starts SEGMENT_PAUSE after it
+let elapsedMs = LABEL_DURATION + SEGMENT_PAUSE;
 const drawnSegments = segments.map((segment) => {
 	const startDegrees = (runningValue / totalValue) * 360;
 	const endDegrees = ((runningValue + segment.Value) / totalValue) * 360;
@@ -110,11 +111,12 @@ const drawnSegments = segments.map((segment) => {
 const footnoteStartMs = elapsedMs;
 
 const description = segments.map((segment) => {
-	return `${segment.Label} ${segment.Value}`;
+	return `${segment.Label} ${segment.Value}%`;
 }).join(", ");
 ---
 
 <div class="chart-animation">
+<h3 class="donut-caption" style={`--label-delay: 0ms; --label-duration: ${LABEL_DURATION}ms;`}>How we use donations</h3>
 <svg class="donation-donut" style={`--segment-stroke-width: ${SEGMENT_STROKE_WIDTH}px;`} viewBox="0 0 640 430" role="img" aria-label={`A donut chart showing the breakdown of how donations were used in 2026: ${description}`}>
 	<defs>
 		{drawnSegments.map((segment, index) => (
@@ -138,7 +140,7 @@ const description = segments.map((segment) => {
 			<g class="donut-label" style={`--label-delay: ${segment.labelStartMs}ms; --label-duration: ${LABEL_DURATION}ms;`}>
 				<polyline class="donut-leader-line" points={segment.leaderLine} />
 				<text class="donut-label-name" x={segment.textX} y={segment.textY - 4} text-anchor={segment.textAnchor}>{segment.Label}</text>
-				<text class="donut-label-value" x={segment.textX} y={segment.textY + 16} text-anchor={segment.textAnchor}>{segment.Value}</text>
+				<text class="donut-label-value" x={segment.textX} y={segment.textY + 16} text-anchor={segment.textAnchor}>{segment.Value}%</text>
 			</g>
 		</g>
 	))}
@@ -151,6 +153,7 @@ const description = segments.map((segment) => {
 	<style is:inline>
 		.chart-animation .donut-sweep,
 		.chart-animation .donut-label,
+		.chart-animation .donut-caption,
 		.chart-animation .donut-footnote {
 			animation: none;
 		}
@@ -228,6 +231,7 @@ const description = segments.map((segment) => {
 	/* The labels and the footnote fade in the same way. The ease-in-out curves (here and on the sweep) make each
 	appearance start and end gently instead of abruptly. */
 	.donut-label,
+	.donut-caption,
 	.donut-footnote {
 		animation: donut-label-fade var(--label-duration) var(--label-delay) ease-in-out both;
 		animation-play-state: paused;
@@ -236,8 +240,13 @@ const description = segments.map((segment) => {
 	/* The animations wait (paused, so nothing is drawn yet) until the script below adds is-playing */
 	.is-playing .donut-sweep,
 	.is-playing .donut-label,
+	.is-playing .donut-caption,
 	.is-playing .donut-footnote {
 		animation-play-state: running;
+	}
+
+	.donut-caption {
+		text-align: center;
 	}
 
 	.donut-label-name,
@@ -270,6 +279,7 @@ const description = segments.map((segment) => {
 	@media (prefers-reduced-motion: reduce) {
 		.donut-sweep,
 		.donut-label,
+		.donut-caption,
 		.donut-footnote {
 			animation: none;
 		}
