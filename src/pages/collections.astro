@@ -226,7 +226,7 @@ const crumbs = [
 	surpriseButton?.addEventListener("pointerleave", () => {
 		isMouseHovering = false;
 	});
-	surpriseButton?.addEventListener("click", () => {
+	surpriseButton?.addEventListener("click", (event) => {
 		if (isNavigating) {
 			return;
 		}
@@ -241,7 +241,7 @@ const crumbs = [
 			isNavigating = true;
 			window.setTimeout(() => {
 				window.location.href = randomCard.href;
-			}, isMouseHovering ? 0 : LOAD_DELAY);
+			}, isMouseHovering && event.detail > 0 ? 0 : LOAD_DELAY);
 		}
 	});
 

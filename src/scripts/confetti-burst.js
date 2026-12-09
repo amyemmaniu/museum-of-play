@@ -1,5 +1,5 @@
 // How many pieces of confetti are in each burst
-const PARTICLE_COUNT = 50;
+const PARTICLE_COUNT = 75;
 export const ANIMATION_DURATION = 600; // also used by the page, which waits for it to finish on mobile
 // When the pieces start to fade out, in milliseconds after the burst starts
 const FADE_START = 500;
@@ -80,7 +80,7 @@ export function setupConfettiBurst(button) {
 		return;
 	}
 
-	button.addEventListener("mouseenter", () => {
+	function launchConfetti() {
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			return;
 		}
@@ -123,6 +123,17 @@ export function setupConfettiBurst(button) {
 			fade.addEventListener("finish", () => {
 				particle.remove();
 			});
+		}
+	}
+
+	button.addEventListener("mouseenter", launchConfetti);
+
+	/* Pressing Enter or Space on the focused button counts as a click too, so it starts the confetti as well. A click
+	from the keyboard has a detail of 0. A click from a mouse or a tap (detail 1 or more) is skipped because the pointer
+	already started the confetti when it reached the button, and a second burst would play on top of it. */
+	button.addEventListener("click", (event) => {
+		if (event.detail === 0) {
+			launchConfetti();
 		}
 	});
 }
