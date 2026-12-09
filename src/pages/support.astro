@@ -4,8 +4,7 @@ import '../styles/support.scss';
 import Head from '../components/Head.astro';
 import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { Image } from 'astro:assets';
-import donationChart from '../assets/images/donation-chart.png';
+import ChartAnimation from '../components/ChartAnimation.astro';
 import NewsCarousel from '../components/NewsCarousel.astro';
 import collectionsImage from '../assets/images/gift-shop.jpg';
 import educationImage from '../assets/images/sandbox-scholars.jpg';
@@ -119,8 +118,7 @@ const crumbs = [
 			</p>
 
 			<div class="donation-chart">
-				<Image src={donationChart} alt="A donut chart showing the breakdown of how donations were used in 2026" />
-				<p>*Per 2026 Annual Report</p>
+				<ChartAnimation />
 			</div>
 
 			<div class="statistics">

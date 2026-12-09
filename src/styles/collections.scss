@@ -185,7 +185,6 @@ The row gap is 0 because the spans already include it; the last card's span adds
 @container (min-width: 30rem) {
 	.collections-search-bar {
 		flex-direction: row;
-		align-items: stretch;
 		width: 100%;
 		max-width: 40rem;
 	}
@@ -220,8 +219,6 @@ The row gap is 0 because the spans already include it; the last card's span adds
 
 	// When the filters are taller than the screen, only they scroll: the count and the Hide Filters button stay put above them
 	.sidebar .collections-filters {
-		flex: 0 1 auto;
-		min-height: 0;
 		overflow-y: auto;
 		/* overflow-y: auto clips sideways too, which cut off the toggles' focus outline (3px + 2px offset = 5px).
 		The padding gives the outline room inside the clip, and the matching negative margin and wider width keep

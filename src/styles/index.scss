@@ -38,7 +38,7 @@
 }
 
 .view-cards {
-	@include column-to-row($spacing_medium, $desktop-gap: 3vw, $desktop-align: stretch, $justify: center, $wrap: nowrap);
+	@include column-to-row($spacing_medium, $desktop-gap: 3vw, $justify: center);
 }
 
 .explore-collections {
@@ -55,7 +55,7 @@
 }
 
 .collection-cards {
-	@include column-to-row($spacing_extra-large, center, 3vw, flex-start, center, nowrap);
+	@include column-to-row($spacing_extra-large, center, 3vw, flex-start, center);
 	width: 100%;
 }
 

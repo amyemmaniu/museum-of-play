@@ -4,6 +4,7 @@
  places the cards in order, each in the column that is free soonest. This script measures the cards and sets their spans. */
 
 export function setupMasonryGrid(containerSelector: string) {
+	// The grid whose children are packed
 	const container = document.querySelector<HTMLElement>(containerSelector);
 	if (!container) {
 		return;
@@ -16,6 +17,7 @@ export function setupMasonryGrid(containerSelector: string) {
 		if (card.hidden) {
 			return;
 		}
+		// How many 1px rows the card spans: its height plus the gap below it
 		const rows = Math.ceil(card.getBoundingClientRect().height + gap());
 		card.style.gridRowEnd = `span ${rows}`;
 	}

@@ -1,0 +1,277 @@
+---
+/*
+	An animated donut chart of how donations were used. The segments are drawn clockwise from the top, one after
+	another, and together they take TOTAL_DURATION to form the whole donut. Each segment is drawn first, then there
+	is a pause (LABEL_PAUSE), then its label fades in (LABEL_DURATION), and after another pause (SEGMENT_PAUSE),
+	the next segment starts. The time left after all the fades and pauses is shared between the segments in proportion to their values.
+*/
+const TOTAL_DURATION = 6000;
+const LABEL_DURATION = 650;
+const LABEL_PAUSE = 200;
+const SEGMENT_PAUSE = 400;
+const CENTER_X = 320;
+const CENTER_Y = 205;
+const OUTER_RADIUS = 147;
+const INNER_RADIUS = 103;
+const MIDDLE_RADIUS = (OUTER_RADIUS + INNER_RADIUS) / 2;
+const SEGMENT_STROKE_WIDTH = 2;
+const GAP_WIDTH = 4;
+const LABEL_RADIUS = 154;
+const LABEL_ELBOW_RADIUS = 166;
+const LABEL_LINE_LENGTH = 14;
+const LABEL_TEXT_OFFSET = 4;
+
+// Value is the share of donations; Color is the class that sets the segment's color
+const segments = [
+	{ Label: "Grant payouts", Value: 45, Color: "donut-primary" },
+	{ Label: "Operations", Value: 18, Color: "donut-accent" },
+	{ Label: "Exhibitions", Value: 23, Color: "donut-secondary" },
+	{ Label: "Artifact acquisition", Value: 14, Color: "donut-tertiary" },
+];
+
+const totalValue = segments.reduce((sum, segment) => {
+	return sum + segment.Value;
+}, 0);
+
+// The point at a distance from the center, measured in degrees clockwise from twelve o'clock
+function polarPoint(radius: number, degrees: number) {
+	const radians = (degrees * Math.PI) / 180;
+	return {
+		x: CENTER_X + radius * Math.sin(radians),
+		y: CENTER_Y - radius * Math.cos(radians),
+	};
+}
+
+const drawingBudgetMs = TOTAL_DURATION
+	- segments.length * (LABEL_PAUSE + LABEL_DURATION)
+	- (segments.length - 1) * SEGMENT_PAUSE;
+
+let runningValue = 0;
+let elapsedMs = 0;
+const drawnSegments = segments.map((segment) => {
+	const startDegrees = (runningValue / totalValue) * 360;
+	const endDegrees = ((runningValue + segment.Value) / totalValue) * 360;
+	const middleDegrees = (startDegrees + endDegrees) / 2;
+	const share = Math.round((segment.Value / totalValue) * 10000) / 100;
+	runningValue += segment.Value;
+
+	// The segment draws first; its label fades in after a pause, and the next segment starts after another pause
+	const drawStartMs = elapsedMs;
+	const drawDurationMs = Math.round((share / 100) * drawingBudgetMs);
+	const labelStartMs = drawStartMs + drawDurationMs + LABEL_PAUSE;
+	elapsedMs = labelStartMs + LABEL_DURATION + SEGMENT_PAUSE;
+
+	/*
+		Each end of the segment is a straight edge parallel to the radial line where it meets its neighbor, pulled in by
+		half the gap plus half the stroke (the stroke grows the shape outward). Because the edges are parallel, the
+		whitespace between two segments is GAP_WIDTH from the inner ring to the outer ring. The angle that offset makes
+		depends on the radius, so it is worked out separately for the outer and inner arcs.
+	*/
+	const edgeOffset = GAP_WIDTH / 2 + SEGMENT_STROKE_WIDTH / 2;
+	const offsetDegrees = (radius: number) => {
+		return (Math.asin(edgeOffset / radius) * 180) / Math.PI;
+	};
+	const outerStart = polarPoint(OUTER_RADIUS, startDegrees + offsetDegrees(OUTER_RADIUS));
+	const outerEnd = polarPoint(OUTER_RADIUS, endDegrees - offsetDegrees(OUTER_RADIUS));
+	const innerStart = polarPoint(INNER_RADIUS, startDegrees + offsetDegrees(INNER_RADIUS));
+	const innerEnd = polarPoint(INNER_RADIUS, endDegrees - offsetDegrees(INNER_RADIUS));
+	const largeArc = endDegrees - startDegrees > 180 ? 1 : 0;
+	const path = [
+		`M ${outerStart.x} ${outerStart.y}`,
+		`A ${OUTER_RADIUS} ${OUTER_RADIUS} 0 ${largeArc} 1 ${outerEnd.x} ${outerEnd.y}`,
+		`L ${innerEnd.x} ${innerEnd.y}`,
+		`A ${INNER_RADIUS} ${INNER_RADIUS} 0 ${largeArc} 0 ${innerStart.x} ${innerStart.y}`,
+		"Z",
+	].join(" ");
+
+	// The label's leader line leaves the middle of the segment, bends, and runs sideways toward the label
+	const lineStart = polarPoint(LABEL_RADIUS, middleDegrees);
+	const lineElbow = polarPoint(LABEL_ELBOW_RADIUS, middleDegrees);
+	const isOnRight = lineElbow.x >= CENTER_X;
+	const lineEndX = lineElbow.x + (isOnRight ? LABEL_LINE_LENGTH : -LABEL_LINE_LENGTH);
+	const textX = lineEndX + (isOnRight ? LABEL_TEXT_OFFSET : -LABEL_TEXT_OFFSET);
+
+	return {
+		...segment,
+		path,
+		share,
+		rotation: startDegrees - 90,
+		drawStartMs,
+		drawDurationMs,
+		labelStartMs,
+		leaderLine: `${lineStart.x},${lineStart.y} ${lineElbow.x},${lineElbow.y} ${lineEndX},${lineElbow.y}`,
+		textX,
+		textY: lineElbow.y,
+		textAnchor: isOnRight ? "start" : "end",
+	};
+});
+
+// After the loop, elapsedMs is the moment the last label has finished fading in plus SEGMENT_PAUSE
+const footnoteStartMs = elapsedMs;
+
+const description = segments.map((segment) => {
+	return `${segment.Label} ${segment.Value}`;
+}).join(", ");
+---
+
+<div class="chart-animation">
+<svg class="donation-donut" style={`--segment-stroke-width: ${SEGMENT_STROKE_WIDTH}px;`} viewBox="0 0 640 430" role="img" aria-label={`A donut chart showing the breakdown of how donations were used in 2026: ${description}`}>
+	<defs>
+		{drawnSegments.map((segment, index) => (
+			<mask id={`donut-reveal-${index}`} maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="430">
+				<circle
+					class="donut-sweep"
+					cx={CENTER_X}
+					cy={CENTER_Y}
+					r={MIDDLE_RADIUS}
+					pathLength="100"
+					transform={`rotate(${segment.rotation} ${CENTER_X} ${CENTER_Y})`}
+					style={`--segment-length: ${segment.share}; --sweep-delay: ${segment.drawStartMs}ms; --sweep-duration: ${segment.drawDurationMs}ms;`}
+				/>
+			</mask>
+		))}
+	</defs>
+
+	{drawnSegments.map((segment, index) => (
+		<g aria-hidden="true">
+			<path class={`donut-segment ${segment.Color}`} d={segment.path} mask={`url(#donut-reveal-${index})`} />
+			<g class="donut-label" style={`--label-delay: ${segment.labelStartMs}ms; --label-duration: ${LABEL_DURATION}ms;`}>
+				<polyline class="donut-leader-line" points={segment.leaderLine} />
+				<text class="donut-label-name" x={segment.textX} y={segment.textY - 4} text-anchor={segment.textAnchor}>{segment.Label}</text>
+				<text class="donut-label-value" x={segment.textX} y={segment.textY + 16} text-anchor={segment.textAnchor}>{segment.Value}</text>
+			</g>
+		</g>
+	))}
+</svg>
+<p class="donut-footnote" style={`--label-delay: ${footnoteStartMs}ms; --label-duration: ${LABEL_DURATION}ms;`}>*Per 2026 Annual Report</p>
+</div>
+
+<!-- Without JavaScript the animations would stay paused and the chart would stay hidden, so they are switched off instead -->
+<noscript>
+	<style is:inline>
+		.chart-animation .donut-sweep,
+		.chart-animation .donut-label,
+		.chart-animation .donut-footnote {
+			animation: none;
+		}
+	</style>
+</noscript>
+
+<script>
+	/* The chart starts animating START_OFFSET after the page has fully loaded (images included) */
+	const START_OFFSET = 600;
+
+	function startChartAnimation() {
+		window.setTimeout(() => {
+			document.querySelectorAll(".chart-animation").forEach((chart) => {
+				chart.classList.add("is-playing");
+			});
+		}, START_OFFSET);
+	}
+
+	if (document.readyState === "complete") {
+		startChartAnimation();
+	} else {
+		window.addEventListener("load", startChartAnimation, { once: true });
+	}
+</script>
+
+<style lang="scss">
+	.donation-donut {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.donut-segment {
+		stroke-width: var(--segment-stroke-width);
+		stroke-linejoin: round;
+	}
+
+	.donut-primary {
+		fill: $color_primary;
+		stroke: $color_primary;
+	}
+
+	.donut-accent {
+		fill: $color_accent;
+		stroke: $color_accent;
+	}
+
+	.donut-secondary {
+		fill: $color_secondary;
+		stroke: $color_secondary;
+	}
+
+	.donut-tertiary {
+		fill: $color_tertiary;
+		stroke: $color_tertiary;
+	}
+
+	/* The mask's circle is a thick ring stroke that is drawn clockwise from the start of its segment, uncovering the segment
+	as it goes. pathLength is 100, so a dash of --segment-length covers exactly that share of the ring. */
+	.donut-sweep {
+		fill: none;
+		stroke: $color_white;
+		stroke-width: 4rem;
+		stroke-dasharray: var(--segment-length) 200;
+		animation: donut-sweep var(--sweep-duration) var(--sweep-delay) ease-in-out both;
+		animation-play-state: paused;
+	}
+
+	.donut-leader-line {
+		fill: none;
+		stroke: $color_black;
+		stroke-width: $border_width_button;
+	}
+
+	/* The labels and the footnote fade in the same way. The ease-in-out curves (here and on the sweep) make each
+	appearance start and end gently instead of abruptly. */
+	.donut-label,
+	.donut-footnote {
+		animation: donut-label-fade var(--label-duration) var(--label-delay) ease-in-out both;
+		animation-play-state: paused;
+	}
+
+	/* The animations wait (paused, so nothing is drawn yet) until the script below adds is-playing */
+	.is-playing .donut-sweep,
+	.is-playing .donut-label,
+	.is-playing .donut-footnote {
+		animation-play-state: running;
+	}
+
+	.donut-label-name,
+	.donut-label-value {
+		fill: $color_black;
+		font-family: $font_family_body;
+		font-size: 1.25rem;
+	}
+
+	@keyframes donut-sweep {
+		from {
+			stroke-dashoffset: var(--segment-length);
+		}
+
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes donut-label-fade {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.donut-sweep,
+		.donut-label,
+		.donut-footnote {
+			animation: none;
+		}
+	}
+</style>

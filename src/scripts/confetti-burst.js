@@ -1,22 +1,35 @@
+// How many pieces of confetti are in each burst
 const PARTICLE_COUNT = 50;
 export const ANIMATION_DURATION = 600; // also used by the page, which waits for it to finish on mobile
+// When the pieces start to fade out, in milliseconds after the burst starts
 const FADE_START = 500;
+// The least a piece turns during the burst, in degrees
 const MIN_ROTATION = 75;
+// The most a piece turns during the burst, in degrees
 const MAX_ROTATION = 180;
+// The shortest distance a piece flies from the center of the button, in pixels
 const MIN_DISTANCE = 70;
+// The longest distance a piece flies from the center of the button, in pixels
 const MAX_DISTANCE = 160;
+// The shortest a piece's length can be, in pixels
 const MIN_LENGTH = 6;
+// The longest a piece's length can be, in pixels
 const MAX_LENGTH = 12;
+// The thinnest a piece can be, in pixels
 const MIN_THICKNESS = 6;
+// The thickest a piece can be, in pixels
 const MAX_THICKNESS = 12;
 const SPREAD = 100; // how far either side of straight up a particle can fly
 
 /* The colors are CSS custom properties on the button (--confetti-color-1, --confetti-color-2, and so on), set in
 collections.scss from the Sass color variables, because a script can't read Sass variables. */
 function getConfettiColors(button) {
+	// The button's computed styles, where the confetti color custom properties are read
 	const styles = getComputedStyle(button);
+	// The confetti colors found so far
 	const colors = [];
 	for (let index = 1; ; index++) {
+		// The next confetti color, or an empty string when there are no more
 		const color = styles.getPropertyValue(`--confetti-color-${index}`).trim();
 		if (!color) {
 			break;
@@ -31,8 +44,11 @@ function randomBetween(min, max) {
 }
 
 function createParticle(originX, originY, colors) {
+	// How long this piece of confetti is, in pixels
 	const length = randomBetween(MIN_LENGTH, MAX_LENGTH);
+	// How thick this piece of confetti is, in pixels
 	const thickness = randomBetween(MIN_THICKNESS, MAX_THICKNESS);
+	// The element that is the piece of confetti
 	const particle = document.createElement("span");
 	particle.className = "confetti-particle";
 	particle.style.width = `${length}px`;
@@ -44,7 +60,9 @@ function createParticle(originX, originY, colors) {
 	/* Straight up is -90 degrees (the y axis points down on screen). Flying within SPREAD_DEGREES of it keeps every
 	particle above the center of the button, so none ends up below it. */
 	const angle = (-90 + randomBetween(-SPREAD, SPREAD)) * (Math.PI / 180);
+	// How far this piece flies from the center of the button, in pixels
 	const distance = randomBetween(MIN_DISTANCE, MAX_DISTANCE);
+	// How far this piece turns while it flies, in degrees
 	const rotation = randomBetween(MIN_ROTATION, MAX_ROTATION);
 	return {
 		particle,
@@ -67,16 +85,21 @@ export function setupConfettiBurst(button) {
 			return;
 		}
 
+		// The confetti colors set on the button
 		const colors = getConfettiColors(button);
 		if (colors.length === 0) {
 			return;
 		}
 
+		// The button's position and size on screen
 		const bounds = button.getBoundingClientRect();
+		// The x position of the center of the button, where the confetti starts
 		const originX = bounds.left + bounds.width / 2;
+		// The y position of the center of the button, where the confetti starts
 		const originY = bounds.top + bounds.height / 2;
 
 		for (let index = 0; index < PARTICLE_COUNT; index++) {
+			// The piece of confetti, and where and how far it flies
 			const { particle, x, y, rotation } = createParticle(originX, originY, colors);
 			document.body.appendChild(particle);
 
@@ -88,6 +111,7 @@ export function setupConfettiBurst(button) {
 				{ duration: ANIMATION_DURATION, easing: "ease-out", fill: "forwards" },
 			);
 
+			// The fade-out animation, so the piece can be removed when it finishes
 			const fade = particle.animate(
 				[
 					{ opacity: 1, offset: 0 },

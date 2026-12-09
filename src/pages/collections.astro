@@ -158,7 +158,7 @@ const crumbs = [
 		}
 	}
 
-	// "Hide Filters" / "Show Filters": collapses the toggles and filters
+	// Collapses the toggles and filters
 	const button = document.querySelector<HTMLButtonElement>(".hide-filters");
 	const panel = document.querySelector<HTMLElement>(".collections-filters");
 	const label = button?.querySelector<HTMLElement>(".hide-filters-label");
@@ -168,7 +168,7 @@ const crumbs = [
 		}
 		const hide = !panel.hidden;
 		panel.hidden = hide;
-		// Lets the stylesheet re-center the results without the filters' column
+		// Re-center the results when the sidebar is hidden
 		const layout = document.querySelector<HTMLElement>(".collections-layout");
 		layout?.classList.toggle("filters-hidden", hide);
 		label.textContent = hide ? "Show Filters" : "Hide Filters";
@@ -214,11 +214,18 @@ const crumbs = [
 	const surpriseButton = document.querySelector<HTMLButtonElement>(".surprise-me");
 	setupConfettiBurst(surpriseButton);
 
-	/* On mobile (a narrow screen or a touch screen, where a tap starts the confetti and clicks at the same moment) the
-	page waits for the confetti animation to finish, plus 10ms, before it changes. Taps while it waits are ignored. */
-	const MOBILE_NAVIGATION_DELAY = ANIMATION_DURATION + 10;
-	const isMobile = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+	/* A mouse pointer over the button has already started the confetti burst, so the page changes right away. Without
+	a hover event, the page waits for the confetti burst animation to finish, plus 10ms, before it changes.
+	Only a mouse counts: a touch screen can leave :hover stuck on the button after a tap, so :hover isn't used. */
+	const LOAD_DELAY = ANIMATION_DURATION + 10;
+	let isMouseHovering = false;
 	let isNavigating = false;
+	surpriseButton?.addEventListener("pointerenter", (event) => {
+		isMouseHovering = event.pointerType === "mouse";
+	});
+	surpriseButton?.addEventListener("pointerleave", () => {
+		isMouseHovering = false;
+	});
 	surpriseButton?.addEventListener("click", () => {
 		if (isNavigating) {
 			return;
@@ -234,7 +241,7 @@ const crumbs = [
 			isNavigating = true;
 			window.setTimeout(() => {
 				window.location.href = randomCard.href;
-			}, isMobile.matches ? MOBILE_NAVIGATION_DELAY : 0);
+			}, isMouseHovering ? 0 : LOAD_DELAY);
 		}
 	});
 
