@@ -33,6 +33,9 @@
 	box-sizing: border-box;
 	padding: $spacing_extra-small;
 	border: $border_width_button solid $color_black;
+}
+
+.membership-comparison-table td {
 	text-align: center;
 }
 
@@ -48,7 +51,6 @@
 
 // Checkmark scaled down to fit the 50px-tall table cell
 .membership-comparison-table td img {
-	display: inline-block;
 	width: 2rem;
 	height: auto;
 	vertical-align: middle;

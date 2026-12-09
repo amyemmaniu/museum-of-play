@@ -1,5 +1,6 @@
 /* A reading progress bar across the top of the page. It grows from the left edge as the user scrolls down: empty at the
 top of the page, full at the bottom. The bar is styled by .scroll-progress in blog-post.scss. */
+// The rainbow's colors and where each one starts along the bar, in percent
 const gradient = [
 	{ stop: 0, color: "#FF0000" },
 	{ stop: 20, color: "#FF8800" },
@@ -9,6 +10,7 @@ const gradient = [
 	{ stop: 100, color: "#8800FF" },
 ];
 
+// The progress bar element
 const bar = document.createElement("div");
 bar.className = "scroll-progress";
 bar.setAttribute("aria-hidden", "true");
@@ -17,6 +19,7 @@ document.body.appendChild(bar);
 
 // How far down the page the user is: 0 at the top, 1 when the bottom of the page is in view
 function getScrollFraction() {
+	// How far the page can scroll in total, in pixels
 	const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
 	if (scrollableHeight <= 0) {
 		return 0;
@@ -24,6 +27,7 @@ function getScrollFraction() {
 	return Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
 }
 
+// Whether a bar update is already waiting for the next frame
 let updateScheduled = false;
 function updateBar() {
 	updateScheduled = false;

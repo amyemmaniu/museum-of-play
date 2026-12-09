@@ -1,4 +1,6 @@
+// The canvas the user draws the rainbow on
 const canvas = document.querySelector(".rainbow-reveal");
+// The canvas's 2D drawing tools
 const context = canvas.getContext("2d");
 
 // Match the canvas's drawing size to its size on screen, so the brush isn't stretched or blurry
@@ -28,8 +30,11 @@ let lastY = null;
 
 // Listen for mouse movement
 canvas.addEventListener("pointermove", (event) => {
+	// The canvas's position and size on screen
 	const rect = canvas.getBoundingClientRect();
+	// The x position of the pointer on the canvas, in the canvas's drawing pixels
 	const currentX = (event.clientX - rect.left) * (canvas.width / rect.width);
+	// The y position of the pointer on the canvas, in the canvas's drawing pixels
 	const currentY = (event.clientY - rect.top) * (canvas.height / rect.height);
 
 	// Only draw if we have a previous mouse position

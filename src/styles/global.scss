@@ -38,7 +38,6 @@
 	h3 {
 		font-size: $font_size_h3;
 		font-family: $font_family_body;
-		font-weight: bold;
 	}
 
 	p,
@@ -55,7 +54,6 @@
 
 	a:hover {
 		color: $color_secondary;
-		cursor: pointer;
 	}
 
 	button:hover {

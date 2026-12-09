@@ -12,7 +12,9 @@ type Group = { label: string; values: (card: HTMLElement) => string[] };
 // "Current", "Upcoming" or "Past" for a card, compared with today (UTC, like the dates themselves)
 function timeStatus(card: HTMLElement): string {
 	if (card.dataset.permanent === 'true') return 'Current';
+	// Today's date as YYYY-MM-DD (UTC)
 	const today = new Date().toISOString().slice(0, 10);
+	// The date the card's item starts, or an empty string if it has none
 	const start = card.dataset.start ?? '';
 	const end = card.dataset.end || start; // a single-day item ends the day it starts
 	if (today < start) return 'Upcoming';
@@ -29,21 +31,28 @@ const groups: Group[] = [
 ];
 
 export function setupCardFilter(cardsSelector: string, searchSelector: string) {
+	// The element that holds the cards
 	const container = document.querySelector<HTMLElement>(cardsSelector);
+	// The search box
 	const search = document.querySelector<HTMLInputElement>(searchSelector);
 	if (!container || !search) return;
 
+	// Every card in the container
 	const cards = Array.from(container.children) as HTMLElement[];
+	// The message shown when no card matches
 	const noResults = document.querySelector<HTMLElement>('.no-results');
 
 	/* Each dropdown on the page, paired with the card data it filters on, and its options: the checkbox, the label
 	(without the "(n)" count) and the element showing the count, if the option has one */
 	const filters = Array.from(document.querySelectorAll<HTMLElement>('.filter')).flatMap((filter) => {
+		// The text on the dropdown's button, which says what the dropdown filters on
 		const label = filter.querySelector('.filter-button')?.textContent?.trim();
+		// The card data that matches the dropdown's label, if there is any
 		const group = groups.find((g) => g.label === label);
 		if (!group) {
 			return [];
 		}
+		// The dropdown's options: each one's checkbox, label text, and count element
 		const options = Array.from(filter.querySelectorAll<HTMLElement>('.checkbox-label')).map((row) => ({
 			box: row.querySelector<HTMLInputElement>('input')!,
 			name: row.querySelector('span')?.textContent?.trim() ?? '',
@@ -53,6 +62,7 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 	});
 
 	function apply() {
+		// What the user typed in the search box, trimmed and in lowercase
 		const query = search!.value.trim().toLowerCase();
 
 		// For each dropdown: the labels of the checked boxes
@@ -62,6 +72,7 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 			checked: options.filter((option) => option.box.checked).map((option) => option.name),
 		}));
 
+		// The card's text that the search box looks through, in lowercase
 		const haystackOf = (card: HTMLElement) => `${card.dataset.title ?? ''} ${card.dataset.keywords ?? ''}`.toLowerCase();
 		// All the dropdowns at once, except (optionally) one, which that dropdown's own counts leave out
 		const matchesFilters = (card: HTMLElement, skip?: (typeof checkedByFilter)[number]) =>
@@ -69,6 +80,7 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 				entry === skip || entry.checked.length === 0 || entry.group.values(card).some((value) => entry.checked.includes(value)),
 			);
 
+		// How many cards are showing
 		let visible = 0;
 		for (const card of cards) {
 			card.hidden = !(haystackOf(card).includes(query) && matchesFilters(card));
@@ -78,8 +90,10 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 		/* The count beside each option: the cards that match the search and every other dropdown and have this option's
 		value, so it is how many cards would show if the option were checked */
 		for (const entry of checkedByFilter) {
+			// The cards that match the search and every other dropdown
 			const others = cards.filter((card) => haystackOf(card).includes(query) && matchesFilters(card, entry));
 			for (const option of entry.options) {
+				// How many of those cards have this option's value
 				const count = others.filter((card) => entry.group.values(card).includes(option.name)).length;
 				if (option.count) {
 					option.count.textContent = `(${count})`;
@@ -125,19 +139,31 @@ const collectionFacets = [
 ];
 
 export function setupCollectionFilter() {
+	// The element that holds the cards
 	const container = document.querySelector<HTMLElement>('.collections-cards');
+	// The search box
 	const search = document.querySelector<HTMLInputElement>('.collections-search');
 	if (!container || !search) return;
 
+	// Every card in the container
 	const cards = Array.from(container.children) as HTMLElement[];
+	// The heading that shows how many objects are showing
 	const heading = document.querySelector<HTMLElement>('.sidebar h2');
+	// The message shown when no card matches
 	const noResults = document.querySelector<HTMLElement>('.no-results');
+	// Finds a toggle's checkbox by its id
 	const toggle = (id: string) => document.querySelector<HTMLInputElement>(`#${id}`);
+	// The "On display" toggle
 	const onDisplay = toggle('toggle-on-display');
+	// The "View by appointment" toggle
 	const byAppointment = toggle('toggle-by-appointment');
+	// The "Has image" toggle
 	const hasImage = toggle('toggle-has-image');
+	// The form for the Dates range
 	const yearForm = document.querySelector<HTMLFormElement>('.sidebar .year-range');
+	// The From year box
 	const fromYear = yearForm?.querySelector<HTMLInputElement>('[name="from-year"]');
+	// The To year box
 	const toYear = yearForm?.querySelector<HTMLInputElement>('[name="to-year"]');
 	// The years the Dates filter is using. They only change when the user presses the search icon, not as they type.
 	let appliedFrom = fromYear?.value ?? '';
@@ -154,9 +180,11 @@ export function setupCollectionFilter() {
 
 	// Each facet: its options (checkbox + the "(n)" element) and the card data it looks at
 	const facets = collectionFacets.flatMap(({ label, value }) => {
+		// The dropdown whose button label matches this facet
 		const filter = Array.from(document.querySelectorAll<HTMLElement>('.sidebar .filter'))
 			.find((f) => f.querySelector('.filter-button')?.textContent?.trim() === label);
 		if (!filter) return [];
+		// The dropdown's options: each one's checkbox, label text, and count element
 		const options = Array.from(filter.querySelectorAll<HTMLElement>('.checkbox-label')).map((row) => ({
 			box: row.querySelector<HTMLInputElement>('input')!,
 			name: row.querySelector('span')?.textContent?.trim() ?? '',
@@ -167,22 +195,30 @@ export function setupCollectionFilter() {
 
 	// The first 4-digit number in the card's date text, e.g. "1936" or "circa 1950" -> 1950
 	const yearOf = (card: HTMLElement) => {
+		// The first 4-digit number in the card's date text, if there is one
 		const match = (card.dataset.date ?? '').match(/\d{4}/);
 		return match ? Number(match[0]) : null;
 	};
 
 	type Facet = (typeof facets)[number];
+	// The labels of the facet's checked boxes
 	const checkedNames = (facet: Facet) => facet.options.filter((o) => o.box.checked).map((o) => o.name);
 
+	// Whether the card matches the search box, looking through the card data that the selected criterion names
 	const matchesSearch = (card: HTMLElement) => {
+		// What the user typed in the search box, trimmed and in lowercase
 		const query = search.value.trim().toLowerCase();
 		if (!query) return true;
+		// The selected search criterion in lowercase, or "all fields" if none is selected
 		const criterion = (document.querySelector('.collections-search-criteria .dropdown-item.is-selected')?.textContent?.trim() ?? 'All fields').toLowerCase();
+		// The card's text that the search criterion looks through, in lowercase
 		const text = (searchFields[criterion] ?? searchFields['all fields'])(card).toLowerCase();
 		return criterion === 'title' ? text.startsWith(query) : text.includes(query);
 	};
 
+	// Whether the card matches the toggles that are on
 	const matchesToggles = (card: HTMLElement) => {
+		// The card's status, such as "On display"
 		const status = card.dataset.status ?? '';
 		// "On display" and "View by appointment" are alternatives: with both on, either one matches
 		const statuses: string[] = [];
@@ -193,12 +229,18 @@ export function setupCollectionFilter() {
 		return true;
 	};
 
+	// Whether the card's year is inside the applied Dates range
 	const matchesYears = (card: HTMLElement) => {
+		// The applied From year, or NaN if there is none
 		const from = appliedFrom === '' ? NaN : Number(appliedFrom);
+		// The applied To year, or NaN if there is none
 		const to = appliedTo === '' ? NaN : Number(appliedTo);
+		// The earliest year of the whole collection, and the latest
 		const min = Number(fromYear?.dataset.min), max = Number(toYear?.dataset.max);
+		// Whether the applied range is smaller than the collection's full range
 		const narrowed = (!isNaN(from) && from > min) || (!isNaN(to) && to < max);
 		if (!narrowed) return true; // the full range of the collection: don't filter
+		// The card's year, or null if its date has none
 		const year = yearOf(card);
 		if (year === null) return false;
 		return (isNaN(from) || year >= from) && (isNaN(to) || year <= to);
@@ -213,6 +255,7 @@ export function setupCollectionFilter() {
 		});
 
 	function apply() {
+		// How many cards are showing
 		let visible = 0;
 		for (const card of cards) {
 			card.hidden = !(matchesSearch(card) && matchesToggles(card) && matchesYears(card) && matchesFacets(card));
@@ -249,9 +292,12 @@ export function setupCollectionFilter() {
 	text inputs (not type="number") so the user can type anything and see the error, instead of the browser silently
 	dropping letters. The one thing a pattern can't check is two boxes together: a From year after the To year matches
 	nothing, so both boxes are marked invalid until it is fixed. */
+	// The error text next to the year boxes
 	const yearError = yearForm?.closest('.dropdown-item')?.querySelector<HTMLElement>('.year-error');
 	const checkYearRange = () => {
+		// Whether both year boxes have text that is a valid year
 		const bothYears = !!fromYear?.value && !!toYear?.value && !fromYear.validity.patternMismatch && !toYear.validity.patternMismatch;
+		// Whether the From year is after the To year
 		const reversed = bothYears && Number(fromYear?.value) > Number(toYear?.value);
 		[fromYear, toYear].forEach((box) => box?.setCustomValidity(reversed ? 'The From year must not be after the To year.' : ''));
 		if (yearError) {

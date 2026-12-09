@@ -37,7 +37,6 @@ the far right of the controls row, taking the space the filters leave ($flex set
 	height: $height_control; // the same height as the Filter buttons
 	padding: 0 search-scaled(8);
 	border-radius: search-scaled(8);
-	line-height: normal;
 
 	@media (min-width: $breakpoint_desktop) {
 		padding: 0 $spacing_extra-small;
