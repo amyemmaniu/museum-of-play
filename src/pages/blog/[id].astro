@@ -38,21 +38,23 @@ const crumbs = [
 			type="article"
 			publishedTime={post.data.date}
 		/>
-		<Navbar />
 	</head>
-	<h1>{post.data.title}</h1>
 	<body>
-		<Breadcrumbs Crumbs={crumbs} />
-		{post.data.images.map((image) => (
-			<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
-		))}
-		<div class="post-meta">
-			<p><b>{date}</b></p>
-			<p><b>By: {post.data.author}</b></p>
-		</div>
-		<div class="post-content">
-			<Content />
-		</div>
+		<Navbar />
+		<main id="main-content">
+			<h1>{post.data.title}</h1>
+			<Breadcrumbs Crumbs={crumbs} />
+			{post.data.images.map((image) => (
+				<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
+			))}
+			<div class="post-meta">
+				<p><strong><time datetime={d.toISOString().slice(0, 10)}>{date}</time></strong></p>
+				<p><strong>By: {post.data.author}</strong></p>
+			</div>
+			<div class="post-content">
+				<Content />
+			</div>
+		</main>
 		<Footer />
 	</body>
 </html>

@@ -8,6 +8,11 @@
 	margin-top: $spacing_extra-large;
 }
 
+// Only residencies.astro has the h2 directly inside .application-process, where the flex gap already supplies the space below it
+.application-process > h2 {
+	margin-bottom: 0;
+}
+
 .application-step {
 	counter-increment: step;
 }
@@ -33,7 +38,8 @@
 }
 
 .application-step > p,
-.application-step > ul {
+.application-step > ul,
+.application-step > dl {
 	margin-left: calc(#{$size_icon_large} + #{$spacing_small});
 }
 

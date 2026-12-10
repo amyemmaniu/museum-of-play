@@ -57,80 +57,82 @@ const crumbs = [
 <html lang="en">
 		<head>
 		<Head title="Collections" description="Explore toys, games, and other collection items at the Museum of Play" />
-		<Navbar />
 	</head>
-	<h1>Collections</h1>
 	<body>
-		<Breadcrumbs Crumbs={crumbs} />
-		<p>The Museum of Play is home to tons of toys, games, video game cartridges, and other artifacts of play.</p>
-		<div class="collections-layout">
-			<div class="sidebar">
-				<h2>{items.length} objects</h2>
+		<Navbar />
+		<main id="main-content">
+			<h1>Collections</h1>
+			<Breadcrumbs Crumbs={crumbs} />
+			<p>The Museum of Play is home to tons of toys, games, video game cartridges, and other artifacts of play.</p>
+			<div class="collections-layout">
+				<div class="sidebar">
+					<h2>{items.length} objects</h2>
 
-				<button class="hide-filters" type="button" aria-expanded="true" aria-controls="collections-filters">
-					<span class="hide-filters-label">Hide Filters</span>
-					<img class="icon-white" src={filter_white.src} alt="" />
-					<img class="icon-black" src={filter_black.src} alt="" />
-				</button>
+					<button class="hide-filters" type="button" aria-expanded="true" aria-controls="collections-filters">
+						<span class="hide-filters-label">Hide Filters</span>
+						<img class="icon-white" src={filter_white.src} alt="" />
+						<img class="icon-black" src={filter_black.src} alt="" />
+					</button>
 
-				<div class="collections-filters" id="collections-filters">
-					<div class="collections-toggles">
-						{toggles.map((toggle) => (
-							<div class="toggle-row">
-								<label for={toggle.Id}>{toggle.Label}</label>
-								<Toggle Id={toggle.Id} Label={toggle.Label} />
+					<div class="collections-filters" id="collections-filters">
+						<div class="collections-toggles">
+							{toggles.map((toggle) => (
+								<div class="toggle-row">
+									<label for={toggle.Id}>{toggle.Label}</label>
+									<Toggle Id={toggle.Id} Label={toggle.Label} />
+								</div>
+							))}
+						</div>
+
+						<div class="horizontal-line"></div>
+
+						<div class="collections-filters-group">
+							<Filter Label="Category" Items={category} CloseOnOutsideClick />
+							<Filter Label="Place of Origin" Items={placeOfOrigin} CloseOnOutsideClick />
+							<Filter Label="Creator" Items={creator} CloseOnOutsideClick />
+							<Filter Label="Dates" Items={dates} CloseOnOutsideClick />
+						</div>
+
+						<div class="horizontal-line"></div>
+
+						<button class="surprise-me" type="button">Surprise Me!</button>
+					</div>
+				</div>
+
+				<div class="collections-results">
+					<search class="collections-search-area" aria-label="Collections">
+						<div class="collections-search-bar">
+							<div class="collections-search-criteria">
+								<Filter Label={searchCriteria.find((criterion) => criterion.Checked)?.Text} Items={searchCriteria} CloseOnOutsideClick />
 							</div>
+							<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collections" />
+						</div>
+						<SelectFilters />
+					</search>
+
+					<div class="collections-cards">
+						{items.map((item) => (
+							<ItemCard
+								Title={item.data.title}
+								Creator={item.data.creator}
+								Status={item.data.status}
+								Img={item.data.image}
+								ImgAltText={item.data['image-alt']}
+								Link={`${collectionPath(item.data.title)}/`}
+								data-title={item.data.title}
+								data-category={item.data.category}
+								data-place-of-origin={item.data['place-of-origin']}
+								data-creator={item.data.creator}
+								data-date={item.data.date}
+								data-accession-number={item.data['accession-number']}
+								data-status={item.data.status}
+							/>
 						))}
 					</div>
-
-					<div class="horizontal-line"></div>
-
-					<div class="collections-filters-group">
-						<Filter Label="Category" Items={category} CloseOnOutsideClick />
-						<Filter Label="Place of Origin" Items={placeOfOrigin} CloseOnOutsideClick />
-						<Filter Label="Creator" Items={creator} CloseOnOutsideClick />
-						<Filter Label="Dates" Items={dates} CloseOnOutsideClick />
-					</div>
-
-					<div class="horizontal-line"></div>
-
-					<button class="surprise-me" type="button">Surprise Me!</button>
+					<p class="no-results" hidden>No collection items match your search query.</p>
 				</div>
 			</div>
-
-			<div class="collections-results">
-				<div class="collections-search-area">
-					<div class="collections-search-bar">
-						<div class="collections-search-criteria">
-							<Filter Label={searchCriteria.find((criterion) => criterion.Checked)?.Text} Items={searchCriteria} CloseOnOutsideClick />
-						</div>
-						<input class="collections-search" type="search" placeholder="Search the collections" aria-label="Search the collections" />
-					</div>
-					<SelectFilters />
-				</div>
-
-				<div class="collections-cards">
-					{items.map((item) => (
-						<ItemCard
-							Title={item.data.title}
-							Creator={item.data.creator}
-							Status={item.data.status}
-							Img={item.data.image}
-							ImgAltText={item.data['image-alt']}
-							Link={`${collectionPath(item.data.title)}/`}
-							data-title={item.data.title}
-							data-category={item.data.category}
-							data-place-of-origin={item.data['place-of-origin']}
-							data-creator={item.data.creator}
-							data-date={item.data.date}
-							data-accession-number={item.data['accession-number']}
-							data-status={item.data.status}
-						/>
-					))}
-				</div>
-				<p class="no-results" hidden>No collection items match your search query.</p>
-			</div>
-		</div>
+		</main>
 		<Footer />
 	</body>
 </html>

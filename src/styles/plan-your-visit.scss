@@ -2,6 +2,22 @@
 	@include flex-column($spacing_extra-large);
 }
 
+// Each price and each set of hours sits $spacing_small below the one above, like paragraphs
+.ticket-prices .label-value-list > div + div,
+.hours .label-value-list > div + div {
+	margin-top: $spacing_small;
+}
+
+// The days aren't bold, unlike the labels in the other lists
+.hours dt {
+	font-weight: normal;
+}
+
+// The address is upright, not italic like the browser's default
+address {
+	font-style: normal;
+}
+
 // Sub-sections inside Accessibility get the same space between them
 .accessibility-group + .accessibility-group {
 	margin-top: $spacing_extra-large;

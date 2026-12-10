@@ -3,15 +3,31 @@ import { Image } from 'astro:assets';
 
 // Img must be an imported image (not a string path) so Astro can optimize it
 // Link (optional): where the whole card goes when clicked
-const { Type, Title, Img, ImgAltText, Date, Link, ...attrs } = Astro.props; // attrs: extra attributes (e.g. data-*) for the card element
+/* Date: text shown as it is (e.g. "Permanent Installation"). StartDate and EndDate (optional): YYYY-MM-DD, shown as
+dates in <time> elements, as a single date or a range. They are used instead of Date when given. */
+const { Type, Title, Img, ImgAltText, Date, StartDate, EndDate, Link, ...attrs } = Astro.props; // attrs: extra attributes (e.g. data-*) for the card element
 const Tag = Link ? 'a' : 'div';
+
+// Month spelled out, e.g. "November 18, 2026" (UTC, so the day never shifts with the user's time zone)
+const formatDate = (isoDate: string) => {
+	return new globalThis.Date(isoDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+};
 ---
 
 <Tag class="view-card" href={Link} {...attrs}>
 	<p class="badge">{Type}</p>
 	<h3>{Title}</h3>
 	<Image src={Img} alt={ImgAltText} width={700} />
-	<p>{Date}</p>
+	{StartDate ? (
+		<p>
+			<time datetime={StartDate}>{formatDate(StartDate)}</time>
+			{EndDate && (
+				<Fragment> – <time datetime={EndDate}>{formatDate(EndDate)}</time></Fragment>
+			)}
+		</p>
+	) : (
+		<p>{Date}</p>
+	)}
 </Tag>
 
 <style lang="scss">

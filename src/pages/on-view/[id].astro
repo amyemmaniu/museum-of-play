@@ -31,17 +31,19 @@ const crumbs = [
 			description={item.data.description}
 			image={(item.data.banner ?? item.data.images[0]).src}
 		/>
-		<Navbar />
 	</head>
-	<h1>{item.data.title}</h1>
 	<body>
-		<Breadcrumbs Crumbs={crumbs} />
-		{(item.data.banner ? [item.data.banner] : item.data.images).map((image) => (
-			<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
-		))}
-		<div class="post-content">
-			<Content />
-		</div>
+		<Navbar />
+		<main id="main-content">
+			<h1>{item.data.title}</h1>
+			<Breadcrumbs Crumbs={crumbs} />
+			{(item.data.banner ? [item.data.banner] : item.data.images).map((image) => (
+				<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
+			))}
+			<div class="post-content">
+				<Content />
+			</div>
+		</main>
 		<Footer />
 	</body>
 </html>

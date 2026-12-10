@@ -47,7 +47,7 @@
 	padding: 0 $spacing_small;
 }
 
-.explore-collections h1 {
+.explore-collections h2 {
 	margin: 0;
 	width: 100%;
 	font-size: $font_size_h1-mobile;
@@ -75,7 +75,7 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 	display: contents;
 }
 
-.membership-promo h1 {
+.membership-promo h2 {
 	order: 1;
 	margin: 0;
 	color: $color_white;
@@ -116,10 +116,20 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 	height: 12.9375rem;
 }
 
-.purchase-membership-button {
+/* The "a" in front of the class makes this selector as specific as the global link styles (:root a), so it wins
+by coming later */
+a.purchase-membership-button {
 	@include filled-button($color_tertiary, $border-radius: $border_radius_body);
 	order: 5;
+	box-sizing: border-box;
 	width: 100%;
+	text-align: center;
+	text-decoration: none;
+}
+
+a.purchase-membership-button:hover {
+	background-color: $color_accent;
+	color: $color_black;
 }
 
 @media (min-width: $breakpoint_desktop) {
@@ -168,7 +178,7 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		@include flex-column($spacing_extra-small);
 	}
 
-	.membership-promo h1 {
+	.membership-promo h2 {
 		font-size: $font_size_h2;
 	}
 
@@ -194,7 +204,7 @@ so the order can be: heading, description, benefits, slideshow, then the button.
 		height: 100%;
 	}
 
-	.purchase-membership-button {
+	a.purchase-membership-button {
 		font-size: 2rem;
 	}
 }

@@ -4,6 +4,8 @@ import logo from "../assets/logo.svg";
 ---
 
 <header class="header">
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+
 	<div class="header-bar">
 		<a class="logo-link" href="/">
 			<img class="logo" src={logo.src} alt="Museum of Play logo" />
@@ -17,16 +19,18 @@ import logo from "../assets/logo.svg";
 		</button>
 	</div>
 
-	<nav class="navbar" id="main-navigation">
-		<DropdownMenu Label="Visit" Items={[{ Text: "Plan Your Visit" , Link: "/plan-your-visit"}, { Text: "Membership", Link: "/membership" }]} />
-		<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view" }, { Text: "Collections", Link: "/collections" }]} />
-		<DropdownMenu Label="Learn" Link="/learn" Items={[{ Text: "Residencies", Link : "/residencies" }, { Text: "Fellowships", Link: "/fellowships" }, { Text: "Blog", Link: "/blog" }]} />
-		<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values" }, { Text: "Leadership", Link: "/leadership" }]} />
-		<a class="navbar-link" href="/support">Support</a>
+	<nav class="navbar" id="main-navigation" aria-label="Main">
+		<ul class="navbar-list">
+			<DropdownMenu Label="Visit" Items={[{ Text: "Plan Your Visit" , Link: "/plan-your-visit"}, { Text: "Membership", Link: "/membership" }]} />
+			<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view" }, { Text: "Collections", Link: "/collections" }]} />
+			<DropdownMenu Label="Learn" Link="/learn" Items={[{ Text: "Residencies", Link : "/residencies" }, { Text: "Fellowships", Link: "/fellowships" }, { Text: "Blog", Link: "/blog" }]} />
+			<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values" }, { Text: "Leadership", Link: "/leadership" }]} />
+			<li><a class="navbar-link" href="/support">Support</a></li>
 
-		<div class="navbar-cta-group">
-			<a class="navbar-cta" href="/membership"><h3>Become a Member</h3></a>
-		</div>
+			<li class="navbar-cta-group">
+				<a class="navbar-cta" href="/membership">Become a Member</a>
+			</li>
+		</ul>
 	</nav>
 </header>
 
@@ -132,7 +136,31 @@ import logo from "../assets/logo.svg";
 	}
 
 	.header.open .navbar {
+		display: block;
+	}
+
+	.navbar-list {
 		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	// Hidden until a keyboard user tabs to it: then it appears at the top left, over the header
+	.skip-link {
+		position: absolute;
+		top: -100%;
+		left: $spacing_extra-small;
+		z-index: 200;
+		padding: $spacing_extra-small $spacing_small;
+		background-color: $color_white;
+		color: $color_black;
+		font-weight: bold;
+	}
+
+	.skip-link:focus {
+		top: $spacing_extra-small;
 	}
 
 	.navbar-link {
@@ -172,12 +200,10 @@ import logo from "../assets/logo.svg";
 		box-sizing: border-box;
 		background-color: $color_tertiary;
 		color: $color_white;
+		font-size: $font_size_h3;
+		font-weight: bold;
 		text-decoration: none;
 		white-space: nowrap;
-
-		h3 {
-			margin: 0;
-		}
 	}
 
 	// Same hover as the global button:hover (accent background, black text); overrides the global a:hover
@@ -212,14 +238,17 @@ import logo from "../assets/logo.svg";
 			max-height: none;
 			overflow-y: visible;
 			display: flex;
-			flex-direction: row;
-			align-items: flex-start;
-			justify-content: flex-end;
-			gap: clamp(1rem, 2.5vw, 2.5rem); // 40px on wide screens, tighter on narrower desktops so the CTA button stays inside the header
 			width: auto;
 			height: $height_control;
 			padding: 0 0 0 1.5625rem; // 25px on the left only, so the CTA button reaches the header's right edge
 			box-sizing: border-box;
+		}
+
+		.navbar-list {
+			flex-direction: row;
+			align-items: flex-start;
+			justify-content: flex-end;
+			gap: clamp(1rem, 2.5vw, 2.5rem); // 40px on wide screens, tighter on narrower desktops so the CTA button stays inside the header
 		}
 
 		.navbar-link {

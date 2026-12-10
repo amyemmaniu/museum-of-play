@@ -17,80 +17,88 @@ const crumbs = [
 <html lang="en">
 	<head>
 		<Head title="Plan Your Visit" description="Find the Museum of Play at 108 Sablecrest Avenue. See ticket prices, free admission for students and children under 6, and accessibility information." />
-		<Navbar />
 	</head>
-	<h1>Plan Your Visit</h1>
 	<body>
-		<Breadcrumbs Crumbs={crumbs} />
+		<Navbar />
+		<main id="main-content">
+			<h1>Plan Your Visit</h1>
+			<Breadcrumbs Crumbs={crumbs} />
 
-		<div class="visit-sections">
-			<div class="location">
-				<h2>Location</h2>
-				<p>108 Sablecrest Avenue</p>
-				<p>Seattle, WA 98105</p>
-			</div>
-
-			<div class="hours">
-				<h2>Hours</h2>
-				<p>Monday to Friday: 9am – 6pm</p>
-				<p>Saturday to Sunday: 10am – 5pm</p>
-			</div>
-
-			<div class="ticket-prices">
-				<h2>Ticket Prices</h2>
-				<p><b>Children under 6: </b>FREE</p>
-				<p><b>Students (upon presentation of valid student ID): </b>FREE</p>
-				<p><b>Youth (6 – 24, non-student): </b>$5</p>
-				<p><b>Adults (25 – 64, non-student): </b>$15</p>
-				<p><b>Seniors (65+): </b>$12</p>
-			</div>
-
-			<div class="accessibility">
-				<h2>Accessibility</h2>
-
-				<div class="accessibility-group">
-					<h3>Sensory Needs</h3>
-					<p>
-						We are committed to ensuring all guests enjoy an enriching and fun time at the Museum of Play.
-						Sensory-Friendly Spaces provide environments with low lighting and reduced sound. To locate
-						Sensory-Friendly Spaces throughout the museum, please refer to the directories at the first and second floor entrances.
-						Noise-canceling headphones are available upon request at the admissions desk.
-						When borrowing headphones, guests are asked to leave a driver’s license or state ID as collateral.
-					</p>
+			<div class="visit-sections">
+				<div class="location">
+					<h2>Location</h2>
+					<address>
+						<p>108 Sablecrest Avenue</p>
+						<p>Seattle, WA 98105</p>
+					</address>
 				</div>
-				<div class="accessibility-group">
-					<h3>Multilingual Needs</h3>
-					<p>
-						The Museum of Play app, available for Android and iOS, provides audio guides and written exhibit
-						descriptions in multiple different languages.
-					</p>
+
+				<div class="hours">
+					<h2>Hours</h2>
+					<dl class="label-value-list">
+						<div><dt>Monday to Friday</dt><dd>9am – 6pm</dd></div>
+						<div><dt>Saturday to Sunday</dt><dd>10am – 5pm</dd></div>
+					</dl>
 				</div>
-				<div class="accessibility-group">
-					<h3>Mobility Needs</h3>
-					<p>
-						All public entrances are accessible via wheelchair, walker, and stroller. There are five wheelchair-accessible
-						seats in the Auditorium.
-						There are four elevators that allow guests entry to the second floor. They can be located via the
-						directories at the first and second floor entrances, as well as by following the overhead signage.
-						The museum provides an ample number of benches along the corridors outside exhibition room.
-					</p>
+
+				<div class="ticket-prices">
+					<h2>Ticket Prices</h2>
+					<dl class="label-value-list">
+						<div><dt>Children under 6</dt><dd>FREE</dd></div>
+						<div><dt>Students (upon presentation of valid student ID)</dt><dd>FREE</dd></div>
+						<div><dt>Youth (6 – 24, non-student)</dt><dd>$5</dd></div>
+						<div><dt>Adults (25 – 64, non-student)</dt><dd>$15</dd></div>
+						<div><dt>Seniors (65+)</dt><dd>$12</dd></div>
+					</dl>
 				</div>
-				<div class="accessibility-group">
-					<h3>Pets and Service Animals</h3>
-					<p>
-						The Museum of Play welcomes service animals. A visitor may be asked to remove their service animal
-						from the premises if: (1) the animal is disturbing other patrons and the visitor does not take effective actions to
-						control it; or (2) the animal is not housebroken.
-					</p>
-					<p>
-						The Museum’s unofficial mascot, a cat named Peanut, roams the offices that are inaccessible to visitors.
-						On special events, Peanut is permitted to roam the public gallery areas under supervision by museum staff.
-						Guests with pet allergies are advised to refer to the pages for individual exhibits or events to check
-						whether Peanut will be present.
-					</p>
+
+				<div class="accessibility">
+					<h2>Accessibility</h2>
+
+					<div class="accessibility-group">
+						<h3>Sensory Needs</h3>
+						<p>
+							We are committed to ensuring all guests enjoy an enriching and fun time at the Museum of Play.
+							Sensory-Friendly Spaces provide environments with low lighting and reduced sound. To locate
+							Sensory-Friendly Spaces throughout the museum, please refer to the directories at the first and second floor entrances.
+							Noise-canceling headphones are available upon request at the admissions desk.
+							When borrowing headphones, guests are asked to leave a driver’s license or state ID as collateral.
+						</p>
+					</div>
+					<div class="accessibility-group">
+						<h3>Multilingual Needs</h3>
+						<p>
+							The Museum of Play app, available for Android and iOS, provides audio guides and written exhibit
+							descriptions in multiple different languages.
+						</p>
+					</div>
+					<div class="accessibility-group">
+						<h3>Mobility Needs</h3>
+						<p>
+							All public entrances are accessible via wheelchair, walker, and stroller. There are five wheelchair-accessible
+							seats in the Auditorium.
+							There are four elevators that allow guests entry to the second floor. They can be located via the
+							directories at the first and second floor entrances, as well as by following the overhead signage.
+							The museum provides an ample number of benches along the corridors outside exhibition room.
+						</p>
+					</div>
+					<div class="accessibility-group">
+						<h3>Pets and Service Animals</h3>
+						<p>
+							The Museum of Play welcomes service animals. A visitor may be asked to remove their service animal
+							from the premises if: (1) the animal is disturbing other patrons and the visitor does not take effective actions to
+							control it; or (2) the animal is not housebroken.
+						</p>
+						<p>
+							The Museum’s unofficial mascot, a cat named Peanut, roams the offices that are inaccessible to visitors.
+							On special events, Peanut is permitted to roam the public gallery areas under supervision by museum staff.
+							Guests with pet allergies are advised to refer to the pages for individual exhibits or events to check
+							whether Peanut will be present.
+						</p>
+					</div>
 				</div>
 			</div>
-		</div>
+		</main>
 		<Footer />
 	</body>
 </html>

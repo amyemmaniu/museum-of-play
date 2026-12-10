@@ -84,7 +84,8 @@ of the body side margins, which would shift it away from the button. */
 	text-decoration: none;
 }
 
-.collections-search-criteria .dropdown-item.is-selected p {
+.collections-search-criteria .dropdown-item.is-selected p,
+.collections-search-criteria .dropdown-item.is-selected .dropdown-item-button {
 	font-weight: bold;
 }
 

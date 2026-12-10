@@ -1,6 +1,7 @@
 ---
 /* Crumbs: ordered list of { Title, Link }, from the top-level page to the current page.
-The last crumb is the current page: it is bold, not a link, and has no separator. */
+The last crumb is the current page: it is bold, not a link, and has no separator. A crumb with an empty Link
+(a section that has no page of its own, like "Explore") is plain text, followed by a separator. */
 const { Crumbs = [] } = Astro.props;
 const lastIndex = Crumbs.length - 1;
 ---
@@ -12,7 +13,7 @@ const lastIndex = Crumbs.length - 1;
 				<li class="breadcrumb current" aria-current="page">{Crumb.Title}</li>
 			) : (
 				<li class="breadcrumb">
-					<a href={Crumb.Link}>{Crumb.Title}</a>
+					{Crumb.Link ? <a href={Crumb.Link}>{Crumb.Title}</a> : <span>{Crumb.Title}</span>}
 					<span class="separator" aria-hidden="true">/</span>
 				</li>
 			)

@@ -17,77 +17,86 @@ const crumbs = [
 <html lang="en">
 	<head>
 		<Head title="Fellowships" description="Fellowships for academics and researchers at the Museum of Play." />
-		<Navbar />
 	</head>
 	<body>
-		<h1>Fellowships</h1>
-		<Breadcrumbs Crumbs={crumbs} />
+		<Navbar />
+		<main id="main-content">
+			<h1>Fellowships</h1>
+			<Breadcrumbs Crumbs={crumbs} />
 
-		<div class="forward">
 			<p>
 			Fellowships empower students and researchers in the fields of ludology, art history, design, and digital media.
 			Three different kinds of fellowships are available.
 			</p>
-			<ul>
-				<li>
-					<b>Homo Ludens Fellowship: </b>A two year-long postdoctoral and early-career (&lt;3 years of work experience) program
-					in which fellows pursue an independent research project and contribute to
-					an exhibition, lecture series, or book-length manuscript.
-				</li>
+			<dl class="label-value-list label-value-list-bulleted">
+				<div>
+					<dt>Homo Ludens Fellowship</dt>
+					<dd>
+						A two year-long postdoctoral and early-career (&lt;3 years of work experience) program
+						in which fellows pursue an independent research project and contribute to
+						an exhibition, lecture series, or book-length manuscript.
+					</dd>
+				</div>
 
-				<li>
-					<b>Magic Circle Fellowship: </b>A year-long program for master's and doctoral candidates whoses theses or dissertations
-					engage play, games, or toys through a critical lens.
-				</li>
+				<div>
+					<dt>Magic Circle Fellowship</dt>
+					<dd>
+						A year-long program for master's and doctoral candidates whoses theses or dissertations
+						engage play, games, or toys through a critical lens.
+					</dd>
+				</div>
 
-				<li>
-					<b>Sandbox Scholars Fellowship: </b>A year-long program for undergraduate college students studying HCI, digital humanities,
-					anthropology, and related fields. Each fellow is paired with a mentor who guides an independent research project.
-					At the end of the program, Sandbox Scholars present their work to curatorial staff and the public.
-				</li>
-			</ul>
-		</div>
+				<div>
+					<dt>Sandbox Scholars Fellowship</dt>
+					<dd>
+						A year-long program for undergraduate college students studying HCI, digital humanities,
+						anthropology, and related fields. Each fellow is paired with a mentor who guides an independent research project.
+						At the end of the program, Sandbox Scholars present their work to curatorial staff and the public.
+					</dd>
+				</div>
+			</dl>
 
-		<div class="application-process">
-			<div class="application-step">
-				<h2>Application Process</h2>
-				<h3>Cover Letter</h3>
-				<p>Draft a cover letter (less than 1,500 words total) that includes:</p>
-				<ul>
-					<li>Your full name, email, phone number, and address</li>
-					<li>Your current professional affiliation(s)</li>
-					<li>A brief description of your practice</li>
-					<li>An explanation of how being a resident at the Museum of Play will impact your practice</li>
-				</ul>
+			<div class="application-process">
+				<div class="application-step">
+					<h2>Application Process</h2>
+					<h3>Cover Letter</h3>
+					<p>Draft a cover letter (less than 1,500 words total) that includes:</p>
+					<ul>
+						<li>Your full name, email, phone number, and address</li>
+						<li>Your current professional affiliation(s)</li>
+						<li>A brief description of your practice</li>
+						<li>An explanation of how being a resident at the Museum of Play will impact your practice</li>
+					</ul>
+				</div>
+
+				<div class="application-step">
+					<h3>Supplemental Materials</h3>
+					<p>You may include the following materials to support your application:</p>
+					<ul>
+						<li>Curriculum vitae</li>
+						<li>Up to 2 letters of reference, submitted separately via email by the references</li>
+					</ul>
+				</div>
+
+				<div class="application-step">
+					<h3>Deadlines</h3>
+					<dl class="label-value-list">
+						<div><dt>Homo Ludens Fellowship</dt><dd>September 20</dd></div>
+						<div><dt>Magic Circle Fellowship</dt><dd>November 15</dd></div>
+						<div><dt>Sandbox Scholars Fellowship</dt><dd>November 15</dd></div>
+					</dl>
+				</div>
+
+				<div class="application-step">
+					<h3>Application Review</h3>
+					<p>
+						Your application will be reviewed by our Research Team, a dedicated, interdisciplinary team of
+						scholars, curators, and scientists. Successful fellowship applicants will be notified by January 20
+						for the Magic Circle and Sandbox Scholars fellowships, and by December 12 for the Homo Ludens Fellowship.
+					</p>
+				</div>
 			</div>
-
-			<div class="application-step">
-				<h3>Supplemental Materials</h3>
-				<p>You may include the following materials to support your application:</p>
-				<ul>
-					<li>Curriculum vitae</li>
-					<li>Up to 2 letters of reference, submitted separately via email by the references</li>
-				</ul>
-			</div>
-
-			<div class="application-step">
-				<h3>Deadlines</h3>
-				<ul>
-					<li><b>Homo Ludens Fellowship: </b>September 20</li>
-					<li><b>Magic Circle Fellowship: </b>November 15</li>
-					<li><b>Sandbox Scholars Fellowship: </b>November 15</li>
-				</ul>
-			</div>
-
-			<div class="application-step">
-				<h3>Application Review</h3>
-				<p>
-					Your application will be reviewed by our Research Team, a dedicated, interdisciplinary team of
-					scholars, curators, and scientists. Successful fellowship applicants will be notified by January 20
-					for the Magic Circle and Sandbox Scholars fellowships, and by December 12 for the Homo Ludens Fellowship.
-				</p>
-			</div>
-		</div>
+		</main>
 		<Footer />
 	</body>
 </html>

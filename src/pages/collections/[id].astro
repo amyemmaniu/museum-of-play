@@ -36,7 +36,7 @@ const details: { Label: string; Values: string[]; Link?: string }[] = [
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Explore", Link: "/explore" },
+	{ Title: "Explore", Link: "" },
 	{ Title: "Collections", Link: "/collections" },
 	{ Title: data.title, Link: "" },
 ];
@@ -48,13 +48,13 @@ const description = `${data.title} by ${data.creator} (${data.date}), ${data['pl
 <html lang="en">
 	<head>
 		<Head title={data.title} description={description} image={data.image} />
-		<Navbar />
 	</head>
 	<body>
+		<Navbar />
 		<div class="collection-item-crumbs">
 			<Breadcrumbs Crumbs={crumbs} />
 		</div>
-		<main class="collection-item">
+		<main id="main-content" class="collection-item">
 			<Image class="collection-item-image" src={data.image} alt={data['image-alt']} loading="eager" />
 			<h1>{data.title}</h1>
 			<dl class="collection-item-details">
