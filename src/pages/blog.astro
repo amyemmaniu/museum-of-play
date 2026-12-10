@@ -43,36 +43,39 @@ const crumbs = [
 <html lang="en">
 	<head>
 		<Head title="Blog" description="News, interviews, and announcements from the Museum of Play." />
-		<Navbar />
 	</head>
-	<h1>Blog</h1>
 	<body>
-		<Breadcrumbs Crumbs={crumbs} />
-		<div class="blog-toolbar">
-			<div class="blog-controls">
-				<div class="blog-filter">
-					<Filter Label="Category" Items={categoryItems} CloseOnOutsideClick />
-				</div>
-				<input class="blog-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
+		<Navbar />
+		<main id="main-content">
+			<h1>Blog</h1>
+			<Breadcrumbs Crumbs={crumbs} />
+			<div class="blog-toolbar">
+				<search class="blog-controls" aria-label="Blog posts">
+					<div class="blog-filter">
+						<Filter Label="Category" Items={categoryItems} CloseOnOutsideClick />
+					</div>
+					<input class="blog-search" type="search" placeholder="Search by keyword or name" aria-label="Search by keyword or name" />
+				</search>
+				<SelectFilters />
 			</div>
-			<SelectFilters />
-		</div>
 
-		<div class="blog-post-cards">
-			{recentPosts.map((post) => (
-				<BlogPostCard
-					Title={post.data.title}
-					Img={post.data.images[0].src}
-					ImgAltText={post.data.images[0].alt}
-					Date={formatDate(post.data.date)}
-					Link={`/blog/${post.id}/`}
-					data-title={post.data.title}
-					data-category={post.data.category ?? ''}
-					data-keywords={post.data.keywords.join(' ')}
-				/>
-			))}
-		</div>
-		<p class="no-results" hidden>No posts match your search query.</p>
+			<div class="blog-post-cards">
+				{recentPosts.map((post) => (
+					<BlogPostCard
+						Title={post.data.title}
+						Img={post.data.images[0].src}
+						ImgAltText={post.data.images[0].alt}
+						Date={formatDate(post.data.date)}
+							DateTime={post.data.date.toISOString().slice(0, 10)}
+						Link={`/blog/${post.id}/`}
+						data-title={post.data.title}
+						data-category={post.data.category ?? ''}
+						data-keywords={post.data.keywords.join(' ')}
+					/>
+				))}
+			</div>
+			<p class="no-results" hidden>No posts match your search query.</p>
+		</main>
 		<Footer />
 	</body>
 </html>

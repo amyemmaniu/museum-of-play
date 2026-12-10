@@ -15,13 +15,11 @@ $detail-label-width: 17rem; // 272px
 .collection-item-image {
 	@include fluid-image;
 	width: auto;
-	margin: 0 auto $spacing_extra-large;
+	margin: 0 auto $spacing_grid;
 }
 
 .collection-item h1 {
-	margin: 0 0 $spacing_large;
-	font-family: $font_family_body;
-	font-size: $font_size_h2;
+	margin: 0 0 $spacing_extra-large;
 }
 
 .collection-item-details {

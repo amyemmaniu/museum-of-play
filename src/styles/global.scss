@@ -33,11 +33,13 @@
 	h2 {
 		font-size: $font_size_h2;
 		font-family: $font_family_body;
+		font-weight: normal;
 	}
 
 	h3 {
 		font-size: $font_size_h3;
 		font-family: $font_family_body;
+		font-weight: bold;
 	}
 
 	p,
@@ -110,17 +112,44 @@ by whatever sits above it, or by the page when it needs a gap between sections *
 
 /* Lists have no margins of their own (not the browser's 1em above and below). Like paragraphs, a list and the
 paragraph or list next to it are $spacing_small apart, so the last list in a section adds no extra space below it. */
-:where(ul, ol) {
+:where(ul, ol, dl) {
 	margin: 0;
 }
 
-:where(p + ul, p + ol, ul + p, ol + p, ul + ul, ol + ol, ul + ol, ol + ul) {
+:where(p + ul, p + ol, ul + p, ol + p, ul + ul, ol + ol, ul + ol, ol + ul, p + dl, dl + p) {
 	margin-top: $spacing_small;
 }
 
-/* Side margins for all page content; the header (navbar) stays full width.
+/* A list of labels and their values (ticket prices, deadlines), as a description list. Each label and value
+pair sits on one line, with the label in bold and followed by a colon. */
+.label-value-list dt,
+.label-value-list dd {
+	display: inline;
+	margin: 0;
+	font-size: $font_size_body;
+	font-family: $font_family_body;
+}
+
+.label-value-list dt {
+	font-weight: bold;
+}
+
+.label-value-list dt::after {
+	content: ": ";
+}
+
+/* The bulleted version: each pair is a bullet point, indented like the items of a list */
+.label-value-list-bulleted > div {
+	display: list-item;
+	margin-left: 2.5rem;
+	list-style: disc;
+}
+
+/* Side margins for all page content; the header (navbar) stays full width. The page's <main> has no margins of
+its own: its children get them instead, exactly as if they were direct children of the body, so wrapping a page's
+content in <main> doesn't change its layout.
 :where() keeps specificity at zero so components can still set their own margins (e.g. margin: auto) */
-:where(body > :not(header)) {
+:where(body > :not(header, main), main > *) {
 	margin-left: $spacing_page-margin;
 	margin-right: $spacing_page-margin;
 }

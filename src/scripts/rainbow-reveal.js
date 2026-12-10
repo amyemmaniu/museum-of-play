@@ -9,7 +9,7 @@ canvas.width = canvasSize.width;
 canvas.height = canvasSize.height;
 
 // Brush settings
-context.lineWidth = 10;
+context.lineWidth = 4;
 context.lineCap = "round";
 context.lineJoin = "round";
 

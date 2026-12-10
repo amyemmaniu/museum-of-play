@@ -116,7 +116,7 @@ const description = segments.map((segment) => {
 ---
 
 <div class="chart-animation">
-<h3 class="donut-caption" style={`--label-delay: 0ms; --label-duration: ${LABEL_DURATION}ms;`}>How we use donations</h3>
+<h2 class="donut-caption" style={`--label-delay: 0ms; --label-duration: ${LABEL_DURATION}ms;`}>How we use donations</h2>
 <svg class="donation-donut" style={`--segment-stroke-width: ${SEGMENT_STROKE_WIDTH}px;`} viewBox="0 0 640 430" role="img" aria-label={`A donut chart showing the breakdown of how donations were used in 2026: ${description}`}>
 	<defs>
 		{drawnSegments.map((segment, index) => (
@@ -246,6 +246,8 @@ const description = segments.map((segment) => {
 	}
 
 	.donut-caption {
+		margin-bottom: $spacing_grid;
+		font-weight: normal;
 		text-align: center;
 	}
 

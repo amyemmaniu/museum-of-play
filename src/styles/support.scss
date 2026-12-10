@@ -18,13 +18,6 @@
 	margin-top: $spacing_grid;
 }
 
-// The space below the heading is the global h2 standard ($spacing_large)
-.areas-that-benefit h2,
-.gifts-in-action h2 {
-	font-size: $font_size_h1-mobile;
-	font-weight: normal;
-}
-
 @media (min-width: $breakpoint_desktop) {
 	.frontmatter > * {
 		@include flex-fill;
@@ -44,12 +37,16 @@
 	background-color: $color_neutral;
 }
 
-.statistics h1,
-.statistics p {
+.statistics h2,
+.statistics h3 {
 	margin: 0;
 }
 
-.statistics h1 + p {
+.statistics h2 {
+	font-weight: normal;
+}
+
+.statistics h2 + h3 {
 	margin-top: $spacing_extra-small;
 }
 

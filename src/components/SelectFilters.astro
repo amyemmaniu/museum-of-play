@@ -8,7 +8,7 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 
 <div class="select-filters" hidden>
 	<span class="select-filters-badges"></span>
-	<a class="clear-filters" href="#">Clear filters</a>
+	<button class="clear-filters" type="button">Clear filters</button>
 
 	<template id="select-filter-badge-template">
 		<span class="select-filter-badge">
@@ -112,9 +112,8 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 
 	document.addEventListener('years-applied', render);
 
-	document.querySelectorAll<HTMLAnchorElement>('.clear-filters').forEach((link) => {
-		link.addEventListener('click', (event) => {
-			event.preventDefault(); // the link only clears the filters; it doesn't jump to the top of the page
+	document.querySelectorAll<HTMLButtonElement>('.clear-filters').forEach((button) => {
+		button.addEventListener('click', () => {
 			const checked = filterBoxes().filter((box) => box.checked);
 			checked.forEach((box) => (box.checked = false));
 			// One "change" is enough: the page's filter script and the badges both re-read every box
@@ -140,9 +139,26 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 		margin-top: $spacing_grid; // the space between the filters (or search bar) and the badges; goes away with the bar when nothing is selected
 	}
 
-	// Contents: the badges sit in the row with the link
+	// Contents: the badges sit in the row with the "Clear filters" button
 	.select-filters-badges {
 		display: contents;
+	}
+
+	// A button that looks like the page's links
+	.clear-filters {
+		padding: 0;
+		border: none;
+		background-color: transparent;
+		color: $color_primary;
+		font-family: $font_family_body;
+		font-size: $font_size_body;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.clear-filters:hover {
+		background-color: transparent;
+		color: $color_secondary;
 	}
 
 	.select-filter-badge {

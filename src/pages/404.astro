@@ -9,52 +9,16 @@ import Footer from '../components/Footer.astro';
 <html lang="en">
 	<head>
 		<Head title="Page Not Found" description="404: Page Not Found" noindex />
-		<Navbar />
 	</head>
 	<body>
-		<div class="not-found">
-			<h1>404</h1>
-			<p>Oops! Looks like that page isn't available right now.</p>
-			<p>Why not check out <a href="/on-view">what's new</a> or read <a href="/blog">our blog</a>?</p>
-		</div>
+		<Navbar />
+		<main id="main-content">
+			<div class="not-found">
+				<h1>404</h1>
+				<p>Oops! Looks like that page isn't available right now.</p>
+				<p>Why not check out <a href="/on-view">what's new</a> or read <a href="/blog">our blog</a>?</p>
+			</div>
+		</main>
 		<Footer />
 	</body>
-
-	<style lang="scss">
-		/* Header plus message fill exactly the screen height; the footer starts below the fold */
-		.not-found {
-			box-sizing: border-box;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			min-height: calc(100vh - $header_height_mobile);
-			padding-block: $spacing_grid;
-		}
-
-		.not-found h1 {
-			text-align: center;
-		}
-
-		.not-found p {
-			font-size: $font_size_h1-mobile;
-			font-family: $font_family_heading;
-			text-align: center;
-		}
-
-		/* Links match the paragraph around them; global.scss sets every a to body size, which is why they looked smaller */
-		.not-found a {
-			font-size: inherit;
-			font-family: inherit;
-		}
-
-		@media (min-width: $breakpoint_desktop) {
-			.not-found {
-				min-height: calc(100vh - $header_height_desktop);
-			}
-
-			.not-found p {
-				font-size: $font_size_h1-desktop;
-			}
-		}
-	</style>
 </html>

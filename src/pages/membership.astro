@@ -32,60 +32,62 @@ const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
 <html lang="en">
 	<head>
 		<Head title="Membership" description="Become a Museum of Play member for free entry to all exhibits and events, parking validations, gift shop discounts, and members-only previews." />
-		<Navbar />
 	</head>
 	<body>
-		<h1>Membership</h1>
-		<Breadcrumbs Crumbs={crumbs} />
+		<Navbar />
+		<main id="main-content">
+			<h1>Membership</h1>
+			<Breadcrumbs Crumbs={crumbs} />
 
-		<p>
-			Make the Museum of Play part of your routine. Visit as often as you like,
-			enjoy exclusive looks at upcoming exhibits and events, and experience more perks.
-		</p>
+			<p>
+				Make the Museum of Play part of your routine. Visit as often as you like,
+				enjoy exclusive looks at upcoming exhibits and events, and experience more perks.
+			</p>
 
-		<div class="membership-card-group">
-			<MembershipCard PlanName="Individual"
-				Price="35.99"
-				BorderColor="var(--color_secondary)"
-				Description="Membership for one person">
-			</MembershipCard>
+			<div class="membership-card-group">
+				<MembershipCard PlanName="Individual"
+					Price="35.99"
+					BorderColor="var(--color_secondary)"
+					Description="Membership for one person">
+				</MembershipCard>
 
-			<MembershipCard PlanName="Duo"
-				Price="59.99"
-				BorderColor="var(--color_tertiary)"
-				Description="Membership for two people">
-			</MembershipCard>
+				<MembershipCard PlanName="Duo"
+					Price="59.99"
+					BorderColor="var(--color_tertiary)"
+					Description="Membership for two people">
+				</MembershipCard>
 
-			<MembershipCard PlanName="Family"
-				Price="109.99"
-				BorderColor="var(--color_accent)"
-				Description="Membership for the whole family—up to 4 people">
-			</MembershipCard>
-		</div>
+				<MembershipCard PlanName="Family"
+					Price="109.99"
+					BorderColor="var(--color_accent)"
+					Description="Membership for the whole family—up to 4 people">
+				</MembershipCard>
+			</div>
 
-		<h2>Membership Plan Comparison</h2>
-		<div class="membership-comparison-table">
-			<table>
-				<thead>
-					<tr>
-						<th scope="col">Perk</th>
-						{planNames.map((planName) => <th scope="col">{planName}</th>)}
-					</tr>
-				</thead>
-				<tbody>
-					{comparisonRows.map((row) => (
+			<h2>Membership Plan Comparison</h2>
+			<div class="membership-comparison-table">
+				<table>
+					<thead>
 						<tr>
-							<th scope="row">{row.Benefit}</th>
-							{row.Values.map((value) => (
-								<td>
-									{value === true ? <Image src={checkmark} alt="Included" width={32} /> : value}
-								</td>
-							))}
+							<th scope="col">Perk</th>
+							{planNames.map((planName) => <th scope="col">{planName}</th>)}
 						</tr>
-					))}
-				</tbody>
-			</table>
-		</div>
+					</thead>
+					<tbody>
+						{comparisonRows.map((row) => (
+							<tr>
+								<th scope="row">{row.Benefit}</th>
+								{row.Values.map((value) => (
+									<td>
+										{value === true ? <Image src={checkmark} alt="Included" width={32} /> : value}
+									</td>
+								))}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</main>
 		<Footer />
 	</body>
 </html>

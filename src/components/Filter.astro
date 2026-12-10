@@ -8,13 +8,13 @@ const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 	{Link
 		? <a class="filter-button" href={Link}>{Label}</a>
 		: <button class="filter-button" type="button" aria-expanded="false">{Label}</button>}
-	<div class="dropdown-items">
+	<ul class="dropdown-items">
 		{Items.map((Item: string | { Text?: string; Link?: string; Checkbox?: boolean; Checked?: boolean; ItemCount?: boolean; YearRange?: boolean; Selectable?: boolean }) =>
 			typeof Item === "string"
 				? <DropdownItem Text={Item} />
 				: <DropdownItem Text={Item.Text} Link={Item.Link} Checkbox={Item.Checkbox} Checked={Item.Checked} ItemCount={Item.ItemCount} YearRange={Item.YearRange} Selectable={Item.Selectable} />
 		)}
-	</div>
+	</ul>
 </div>
 
 <script>
@@ -39,6 +39,8 @@ const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 </script>
 
 <style lang="scss">
+	@use "sass:color";
+
 	.filter {
 		position: relative;
 		width: $width_dropdown;
@@ -92,6 +94,9 @@ const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 		flex-direction: column;
 		width: $width_dropdown;
 		max-width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
 	// On desktop the open list overlays the page (absolute, just below the button)
@@ -112,7 +117,9 @@ const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 
 	/* Filter items look the same on phone and desktop: DropdownItem switches to the neutral, left-aligned style
 	at 768px (the navbar keeps its black mobile style), so these rules apply it at every width. */
-	.dropdown-items :global(.dropdown-item p) {
+	.dropdown-items :global(.dropdown-item p),
+	.dropdown-items :global(.dropdown-item .checkbox-label),
+	.dropdown-items :global(.dropdown-item-button) {
 		box-sizing: border-box;
 		overflow-wrap: break-word; // long labels wrap onto more lines instead of widening the item
 		color: $color_black;
@@ -121,8 +128,22 @@ const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
 		padding-left: $spacing_extra-small;
 	}
 
-	.dropdown-items :global(.dropdown-item p:has(.checkbox)) {
+	.dropdown-items :global(.dropdown-item .checkbox-label) {
 		justify-content: flex-start;
+	}
+
+	/* A selectable item (a button) keeps the same colors when pointed at, overriding the global button:hover;
+	from desktop up it also gets the darker background and underline the other items get */
+	.filter .dropdown-items :global(.dropdown-item .dropdown-item-button:hover) {
+		background-color: $color_neutral;
+		color: $color_black;
+	}
+
+	@media (min-width: $breakpoint_desktop) {
+		.filter .dropdown-items :global(.dropdown-item .dropdown-item-button:hover) {
+			background-color: color.adjust($color_neutral, $lightness: -15%);
+			text-decoration: underline;
+		}
 	}
 
 	.filter.open .dropdown-items {

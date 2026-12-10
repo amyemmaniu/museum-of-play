@@ -5,21 +5,21 @@ import DropdownItem from "./DropdownItem.astro";
 const { Label, Link, Items = [] } = Astro.props;
 ---
 
-<div class="dropdown-menu">
+<li class="dropdown-menu">
 	{Link
 		? <div class="menu-row">
 			<a class="navbar-button" href={Link}>{Label}</a>
 			{Items.length > 0 && <button class="navbar-caret" type="button" aria-label={`Show ${Label} menu`} aria-expanded="false"></button>}
 		</div>
 		: <button class="navbar-button" type="button" aria-expanded="false">{Label}</button>}
-	<div class="dropdown-items">
+	<ul class="dropdown-items">
 		{Items.map((Item: string | { Text: string; Link?: string; Checkbox?: boolean; Checked?: boolean }) =>
 			typeof Item === "string"
 				? <DropdownItem Text={Item} />
 				: <DropdownItem Text={Item.Text} Link={Item.Link} Checkbox={Item.Checkbox} Checked={Item.Checked} />
 		)}
-	</div>
-</div>
+	</ul>
+</li>
 
 <script>
 	// Mobile layout has no hover: tapping a toggle button (or the caret beside a linked label) expands/collapses its menu
@@ -109,6 +109,9 @@ const { Label, Link, Items = [] } = Astro.props;
 		display: none;
 		flex-direction: column;
 		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
 	.dropdown-menu.open .dropdown-items {

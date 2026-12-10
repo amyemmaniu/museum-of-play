@@ -10,34 +10,44 @@ import logo from "../assets/logo_stacked.svg";
 			<p>Seattle, WA 98105</p>
 		</div>
 
-		<div class="footer-section">
-			<h3>Visit</h3>
-			<a href="/plan-your-visit">Plan Your Visit</a>
-			<a href="/membership">Membership</a>
-		</div>
+		<nav class="footer-nav" aria-label="Footer">
+			<div class="footer-section">
+				<h3>Visit</h3>
+				<ul>
+					<li><a href="/plan-your-visit">Plan Your Visit</a></li>
+					<li><a href="/membership">Membership</a></li>
+				</ul>
+			</div>
 
-		<div class="footer-section">
-			<h3>Explore</h3>
-			<a href="/on-view">On View</a>
-			<a href="/collections">Collections</a>
-		</div>
+			<div class="footer-section">
+				<h3>Explore</h3>
+				<ul>
+					<li><a href="/on-view">On View</a></li>
+					<li><a href="/collections">Collections</a></li>
+				</ul>
+			</div>
 
-		<div class="footer-section">
-			<h3>About</h3>
-			<a href="/mission-vision-and-values">Mission, Vision, and Values</a>
-			<a href="/leadership">Leadership</a>
-		</div>
+			<div class="footer-section">
+				<h3>About</h3>
+				<ul>
+					<li><a href="/mission-vision-and-values">Mission, Vision, and Values</a></li>
+					<li><a href="/leadership">Leadership</a></li>
+				</ul>
+			</div>
 
-		<div class="footer-section">
-			<a href="/learn" class="h3-link">Learn</a>
-			<a href="/residencies">Residencies</a>
-			<a href="/fellowships">Fellowships</a>
-			<a href="/blog">Blog</a>
-		</div>
+			<div class="footer-section">
+				<h3><a href="/learn">Learn</a></h3>
+				<ul>
+					<li><a href="/residencies">Residencies</a></li>
+					<li><a href="/fellowships">Fellowships</a></li>
+					<li><a href="/blog">Blog</a></li>
+				</ul>
+			</div>
 
-		<div class="footer-section">
-			<a href="/support" class="h3-link">Support</a>
-		</div>
+			<div class="footer-section">
+				<h3><a href="/support">Support</a></h3>
+			</div>
+		</nav>
 	</div>
 
 	<div class="copyright">
@@ -78,16 +88,35 @@ import logo from "../assets/logo_stacked.svg";
 		margin-bottom: $spacing_small;
 	}
 
-	.footer-section .h3-link {
-		margin-bottom: $spacing_small;
-		font-size: $font_size_h3;
-		font-weight: bold;
+	// A column title that is also a link looks like the titles that aren't
+	.footer-section h3 a {
+		font-size: inherit;
+		font-weight: inherit;
 		text-decoration: none;
+	}
+
+	// A column with only a title (Support) has no space below it
+	.footer-section h3:last-child {
+		margin-bottom: 0;
+	}
+
+	// The nav only labels the sections as navigation: they are laid out as if they were directly in .footer-sections, beside .contact
+	.footer-nav {
+		display: contents;
+	}
+
+	.footer-section ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer-section li + li {
+		margin-top: $spacing_extra-small;
 	}
 
 	.footer-section a {
 		display: block;
-		margin-bottom: $spacing_extra-small;
 		color: $color_white;
 	}
 
@@ -95,12 +124,9 @@ import logo from "../assets/logo_stacked.svg";
 		color: $color_accent;
 	}
 
-	.footer-section a:last-child {
-		margin-bottom: 0;
-	}
-
 	.contact {
 		width: fit-content;
+		text-align: left;
 	}
 
 	.stacked-logo {

@@ -81,7 +81,7 @@ const giftsInAction = [
 			Snippet: "Donor support helped give visitors a delicious new option for food nearby: Sable Sparrow, a café located on the museum's first floor.",
 			Img: diningImage,
 			ImgAltText: "Steaming plates of food placed on a circular wooden table",
-			Link: "blog/sable-sparrow/",
+			Link: "/blog/sable-sparrow/",
 		},
 		{
 			Title: "Refurbishing Permanent Installations",
@@ -105,48 +105,50 @@ const crumbs = [
 <html lang="en">
 	<head>
 		<Head title="Support" description="Your gift helps the Museum of Play fund new exhibits, research initiatives, and educational events. See the impact of past donations and how to give." />
-		<Navbar />
 	</head>
-	<h1>Support</h1>
 	<body>
-		<Breadcrumbs Crumbs={crumbs} />
-		<div class="frontmatter">
-			<p>
-				Your support helps fund new exhibits, research initiatives, and experiments.
-				In previous years, donations from people like you have helped fund exciting
-				exhibits and thought-provoking lectures.
-			</p>
+		<Navbar />
+		<main id="main-content">
+			<h1>Support</h1>
+			<Breadcrumbs Crumbs={crumbs} />
+			<div class="frontmatter">
+				<p>
+					Your support helps fund new exhibits, research initiatives, and experiments.
+					In previous years, donations from people like you have helped fund exciting
+					exhibits and thought-provoking lectures.
+				</p>
 
-			<div class="donation-chart">
-				<ChartAnimation />
+				<div class="donation-chart">
+					<ChartAnimation />
+				</div>
+
+				<div class="statistics">
+					<div id="game-artifacts">
+						<h2>576</h2>
+						<h3>game artifacts collected</h3>
+					</div>
+					<div id="grants-awarded">
+						<h2>127</h2>
+						<h3>grants awarded</h3>
+					</div>
+					<div id="exhibits-and-events-supported">
+						<h2>14</h2>
+						<h3>new exhibits and educational events supported</h3>
+					</div>
+					<p>*Per 2026 Annual Report</p>
+				</div>
 			</div>
 
-			<div class="statistics">
-				<div id="game-artifacts">
-					<h1>576</h1>
-					<p>game artifacts collected</p>
-				</div>
-				<div id="grants-awarded">
-					<h1>127</h1>
-					<p>grants awarded</p>
-				</div>
-				<div id="exhibits-and-events-supported">
-					<h1>14</h1>
-					<p>new exhibits and educational events supported</p>
-				</div>
-				<p>*Per 2026 Annual Report</p>
+			<div class="areas-that-benefit">
+				<h2>Areas that Benefit From Support</h2>
+				<NewsCarousel Cards={areasThatBenefit} />
 			</div>
-		</div>
 
-		<div class="areas-that-benefit">
-			<h2>Areas that Benefit From Support</h2>
-			<NewsCarousel Cards={areasThatBenefit} />
-		</div>
-
-		<div class="gifts-in-action">
-			<h2>Your Gifts in Action</h2>
-			<NewsCarousel Cards={giftsInAction} />
-		</div>
+			<div class="gifts-in-action">
+				<h2>Your Gifts in Action</h2>
+				<NewsCarousel Cards={giftsInAction} />
+			</div>
+		</main>
 		<Footer />
 	</body>
 </html>
