@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { collectionSlug } from '../../scripts/collection-url';
 import Footer from '../../components/Footer.astro';
+import { absoluteUrl } from '../../scripts/structured-data';
 
 // One page per object in the collection, at /collections/<title as a slug>/ (e.g. /collections/pink-bonnet-doll/)
 export async function getStaticPaths() {
@@ -47,7 +48,26 @@ const description = `${data.title} by ${data.creator} (${data.date}), ${data['pl
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title={data.title} description={description} image={data.image} />
+		<Head
+			title={data.title}
+			description={description}
+			image={data.image}
+			imageAlt={data['image-alt']}
+			breadcrumbs={crumbs}
+			jsonLd={{
+				'@context': 'https://schema.org',
+				'@type': 'CreativeWork',
+				name: data.title,
+				description,
+				creator: { '@type': 'Thing', name: data.creator },
+				dateCreated: data.date,
+				locationCreated: { '@type': 'Place', name: data['place-of-origin'] },
+				genre: data.category,
+				identifier: data['accession-number'],
+				image: absoluteUrl(data.image.src, Astro.site),
+				url: absoluteUrl(Astro.url.pathname, Astro.site),
+			}}
+		/>
 	</head>
 	<body>
 		<Navbar />

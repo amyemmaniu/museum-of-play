@@ -19,6 +19,7 @@ import playByTheRulesImage from '../assets/images/explore_collections_card-games
 import chloeBraunImage from '../assets/images/on_view_chloe-braun.jpg';
 import malloryBlackwellImage from '../assets/images/on_view_mallory-blackwell.jpg';
 import Footer from '../components/Footer.astro';
+import { museumData, websiteData } from '../scripts/structured-data';
 
 const promoSlides = [
 	{ Img: freeEntryImage, ImgAltText: "Visitors looking at a large painting in a gallery" },
@@ -31,13 +32,13 @@ const promoSlides = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head description="Explore exhibitions, collections, and events at the Museum of Play. Free admission for students and children under 6." />
+		<Head title="(Re-)Discover the Joy of Play in Seattle" description="Explore exhibitions, collections, and events at the Museum of Play. Free admission for students and children under 6." jsonLd={[websiteData(Astro.site), museumData(Astro.site)]} />
 	</head>
 	<body>
 		<Navbar />
 		<main id="main-content">
 			<div class="hero">
-				<canvas class="rainbow-reveal"></canvas>
+				<canvas class="rainbow-reveal" aria-hidden="true"></canvas>
 				<h1>museum of play</h1>
 			</div>
 
@@ -48,7 +49,7 @@ const promoSlides = [
 
 			<h2 class="whats-new-heading">Check Out What's New</h2>
 
-			<div class="view-cards">
+			<ul class="view-cards">
 				<ViewCard Type="Exhibition"
 					Title="Play by the Rules: Politics, Society, and Board Games"
 					Img={playByTheRulesImage}
@@ -73,14 +74,14 @@ const promoSlides = [
 					Date="Permanent Installation"
 					Link="/on-view/mallory-blackwell-disc-onnect/">
 				</ViewCard>
-			</div>
+			</ul>
 
 			<a class="view-more-link" href="/on-view">See what else is on view &gt;</a>
 
-			<section class="explore-collections">
-				<h2>Explore Our Collections</h2>
+			<section class="explore-collections" aria-labelledby="explore-collections-heading">
+				<h2 id="explore-collections-heading">Explore Our Collections</h2>
 
-				<div class="collection-cards">
+				<ul class="collection-cards">
 					<CollectionCard Title="Board Games"
 						Link="/collections"
 						Img={boardGamesImage}
@@ -98,16 +99,16 @@ const promoSlides = [
 						Img={toysImage}
 						ImgAltText="A collection of colorful toys arranged against a light blue background">
 					</CollectionCard>
-				</div>
+				</ul>
 			</section>
 
-			<div class="membership-promo">
+			<section class="membership-promo" aria-labelledby="membership-promo-heading">
 				<div class="promo-slideshow">
-					<Slideshow Slides={promoSlides} />
+					<Slideshow Slides={promoSlides} Label="Photos of membership benefits" />
 				</div>
 				<div class="promo-content">
 					<div class="promo-intro">
-						<h2>Play more. Learn more. Explore more. Become a member today.</h2>
+						<h2 id="membership-promo-heading">Play more. Learn more. Explore more. Become a member today.</h2>
 						<p>Memberships starting from $35.99 per month. A membership can pay for itself in as few as 3 visits!</p>
 					</div>
 					<ul>
@@ -118,7 +119,7 @@ const promoSlides = [
 					</ul>
 					<a class="purchase-membership-button" href="/membership">Purchase Membership</a>
 				</div>
-			</div>
+			</section>
 		</main>
 		<Footer />
 	</body>

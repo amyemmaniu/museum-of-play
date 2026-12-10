@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Footer from '../../components/Footer.astro';
+import { absoluteUrl, museumPlace } from '../../scripts/structured-data';
 
 // One page per on-view item, at /on-view/<item id>/
 export async function getStaticPaths() {
@@ -30,19 +31,35 @@ const crumbs = [
 			title={item.data.title}
 			description={item.data.description}
 			image={(item.data.banner ?? item.data.images[0]).src}
+			imageAlt={(item.data.banner ?? item.data.images[0]).alt}
+			breadcrumbs={crumbs}
+			jsonLd={{
+				'@context': 'https://schema.org',
+				'@type': item.data.category === 'Event' ? 'Event' : 'ExhibitionEvent',
+				name: item.data.title,
+				description: item.data.description,
+				startDate: item.data.date.toISOString().slice(0, 10),
+				...(item.data.permanent || !item.data.endDate ? {} : { endDate: item.data.endDate.toISOString().slice(0, 10) }),
+				eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+				location: museumPlace(Astro.site),
+				image: absoluteUrl((item.data.banner ?? item.data.images[0]).src.src, Astro.site),
+				url: absoluteUrl(Astro.url.pathname, Astro.site),
+			}}
 		/>
 	</head>
 	<body>
 		<Navbar />
 		<main id="main-content">
-			<h1>{item.data.title}</h1>
-			<Breadcrumbs Crumbs={crumbs} />
-			{(item.data.banner ? [item.data.banner] : item.data.images).map((image) => (
-				<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
-			))}
-			<div class="post-content">
-				<Content />
-			</div>
+			<article class="post-article">
+				<h1>{item.data.title}</h1>
+				<Breadcrumbs Crumbs={crumbs} />
+				{(item.data.banner ? [item.data.banner] : item.data.images).map((image) => (
+					<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
+				))}
+				<div class="post-content">
+					<Content />
+				</div>
+			</article>
 		</main>
 		<Footer />
 	</body>

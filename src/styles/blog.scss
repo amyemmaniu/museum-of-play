@@ -15,6 +15,12 @@
 // Blog post cards: one column on mobile, rows of 3 on desktop
 .blog-post-cards {
 	@include responsive-card-grid(3);
+	@include plain-list;
+}
+
+// The message follows the list of cards; it has no space above it, as when it followed a div
+.no-results {
+	margin-top: 0;
 }
 
 .blog-filter {

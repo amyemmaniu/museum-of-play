@@ -3,19 +3,28 @@ import { Image } from 'astro:assets';
 
 // Img must be an imported image (not a string path) so Astro can optimize it
 // Link (optional): where the whole card goes when clicked
+// The card is a list item (the page holds it in a <ul>): the data-* attributes are on the list item, which is what the page scripts show, hide and measure
 const { Title, Creator, Status, Img, ImgAltText, Link, ...attrs } = Astro.props;
 const Tag = Link ? 'a' : 'div';
 ---
 
-<Tag class="item-card" href={Link} {...attrs}>
-	<Image src={Img} alt={ImgAltText} width={700} />
-	<h2>{Title}</h2>
-	<h3>{Creator}</h3>
-	<p>{Status}</p>
-	<div class="horizontal-line"></div>
-</Tag>
+<li class="item-card-item" {...attrs}>
+	<Tag class="item-card" href={Link}>
+		<Image src={Img} alt={ImgAltText} width={700} />
+		<h2>{Title}</h2>
+		<p class="creator">{Creator}</p>
+		<p>{Status}</p>
+		<div class="horizontal-line"></div>
+	</Tag>
+</li>
 
 <style lang="scss">
+	// The list item has the width limit: the card fills it
+	.item-card-item {
+		width: 100%;
+		max-width: var(--item-card-max-width, 275px);
+	}
+
 	.item-card {
 		display: flex;
 		flex-direction: column;
@@ -41,7 +50,6 @@ const Tag = Link ? 'a' : 'div';
 	}
 
 	.item-card h2,
-	.item-card h3,
 	.item-card p {
 		margin: 0;
 	}
@@ -55,10 +63,15 @@ const Tag = Link ? 'a' : 'div';
 		overflow: hidden;
 	}
 
-	.item-card h3,
 	.item-card p,
 	.item-card .horizontal-line {
 		margin-top: $spacing_extra-small;
+	}
+
+	// The creator is styled like a small heading, but it is not one
+	.item-card .creator {
+		font-size: $font_size_h3;
+		font-weight: bold;
 	}
 
 	.item-card .horizontal-line {

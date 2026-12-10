@@ -39,3 +39,15 @@
 		top: $header_height_desktop;
 	}
 }
+
+/* The page's content is one article inside <main>: its children get the page's side margins, exactly as they did when
+they were directly in <main>, and the article itself adds none. */
+.post-article {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.post-article > * {
+	margin-left: $spacing_page-margin;
+	margin-right: $spacing_page-margin;
+}

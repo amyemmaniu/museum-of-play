@@ -39,6 +39,7 @@
 
 .view-cards {
 	@include column-to-row($spacing_medium, $desktop-gap: 3vw, $justify: center);
+	@include plain-list;
 }
 
 .explore-collections {
@@ -56,6 +57,7 @@
 
 .collection-cards {
 	@include column-to-row($spacing_extra-large, center, 3vw, flex-start, center);
+	@include plain-list;
 	width: 100%;
 }
 

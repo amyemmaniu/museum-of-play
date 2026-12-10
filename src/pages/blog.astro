@@ -42,7 +42,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Blog" description="News, interviews, and announcements from the Museum of Play." />
+		<Head title="Blog" description="News, interviews, and announcements from the Museum of Play." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -59,7 +59,7 @@ const crumbs = [
 				<SelectFilters />
 			</div>
 
-			<div class="blog-post-cards">
+			<ul class="blog-post-cards">
 				{recentPosts.map((post) => (
 					<BlogPostCard
 						Title={post.data.title}
@@ -73,8 +73,9 @@ const crumbs = [
 						data-keywords={post.data.keywords.join(' ')}
 					/>
 				))}
-			</div>
+			</ul>
 			<p class="no-results" hidden>No posts match your search query.</p>
+			<p class="results-status visually-hidden" role="status"></p>
 		</main>
 		<Footer />
 	</body>

@@ -31,4 +31,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://museum-of-play.amyemmaniu.workers.dev/sitemap.xml
+Sitemap: https://museum-of-play.amyemmaniu.workers.dev/sitemap-index.xml

@@ -62,7 +62,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="On View" description="Browse current and upcoming exhibitions and events at the Museum of Play." />
+		<Head title="On View" description="Browse current and upcoming exhibitions and events at the Museum of Play." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -87,7 +87,8 @@ const crumbs = [
 				<SelectFilters />
 			</div>
 
-			<div class="on-view-cards">
+			<h2 class="visually-hidden">Exhibits and events</h2>
+			<ul class="on-view-cards">
 				{recentItems.map((item) => (
 					<ViewCard
 						Type={item.data.category}
@@ -107,8 +108,9 @@ const crumbs = [
 						data-permanent={String(item.data.permanent)}
 					/>
 				))}
-			</div>
+			</ul>
 			<p class="no-results" hidden>Nothing on view matches your search query.</p>
+			<p class="results-status visually-hidden" role="status"></p>
 		</main>
 		<Footer />
 	</body>

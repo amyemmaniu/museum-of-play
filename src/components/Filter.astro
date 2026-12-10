@@ -2,13 +2,16 @@
 import DropdownItem from "../components/DropdownItem.astro";
 // CloseOnOutsideClick: when true, clicking or tapping anywhere outside this filter closes it while it is open
 const { Label, Link, Items = [], CloseOnOutsideClick = false } = Astro.props;
+
+// The id that links the button to its list of options (aria-controls); the labels are different within a page
+const itemsId = `filter-${Label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
 <div class="filter" data-close-on-outside={CloseOnOutsideClick ? "" : undefined}>
 	{Link
 		? <a class="filter-button" href={Link}>{Label}</a>
-		: <button class="filter-button" type="button" aria-expanded="false">{Label}</button>}
-	<ul class="dropdown-items">
+		: <button class="filter-button" type="button" aria-expanded="false" aria-controls={itemsId}>{Label}</button>}
+	<ul class="dropdown-items" id={itemsId}>
 		{Items.map((Item: string | { Text?: string; Link?: string; Checkbox?: boolean; Checked?: boolean; ItemCount?: boolean; YearRange?: boolean; Selectable?: boolean }) =>
 			typeof Item === "string"
 				? <DropdownItem Text={Item} />

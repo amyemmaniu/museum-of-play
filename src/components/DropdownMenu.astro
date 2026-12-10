@@ -1,18 +1,22 @@
 ---
 import DropdownItem from "./DropdownItem.astro";
+import { currentPage } from "../scripts/current-page";
 
 // Link: when given, the label itself is a link rather than a dropdown menu toggle
 const { Label, Link, Items = [] } = Astro.props;
+
+// The id that links each toggle button to its list of items (aria-controls); the labels are different within a page
+const itemsId = `menu-${Label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
 <li class="dropdown-menu">
 	{Link
 		? <div class="menu-row">
-			<a class="navbar-button" href={Link}>{Label}</a>
-			{Items.length > 0 && <button class="navbar-caret" type="button" aria-label={`Show ${Label} menu`} aria-expanded="false"></button>}
+			<a class="navbar-button" href={Link} aria-current={currentPage(Astro.url.pathname, Link)}>{Label}</a>
+			{Items.length > 0 && <button class="navbar-caret" type="button" aria-label={`Show ${Label} menu`} aria-expanded="false" aria-controls={itemsId}></button>}
 		</div>
-		: <button class="navbar-button" type="button" aria-expanded="false">{Label}</button>}
-	<ul class="dropdown-items">
+		: <button class="navbar-button" type="button" aria-expanded="false" aria-controls={itemsId}>{Label}</button>}
+	<ul class="dropdown-items" id={itemsId}>
 		{Items.map((Item: string | { Text: string; Link?: string; Checkbox?: boolean; Checked?: boolean }) =>
 			typeof Item === "string"
 				? <DropdownItem Text={Item} />

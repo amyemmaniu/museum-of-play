@@ -31,7 +31,7 @@ const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Membership" description="Become a Museum of Play member for free entry to all exhibits and events, parking validations, gift shop discounts, and members-only previews." />
+		<Head title="Membership" description="Become a Museum of Play member for free entry to all exhibits and events, parking validations, gift shop discounts, and members-only previews." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -65,8 +65,9 @@ const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
 			</div>
 
 			<h2>Membership Plan Comparison</h2>
-			<div class="membership-comparison-table">
+			<div class="membership-comparison-table" role="region" aria-label="Membership plan comparison" tabindex="0">
 				<table>
+					<caption class="visually-hidden">Membership plan comparison</caption>
 					<thead>
 						<tr>
 							<th scope="col">Perk</th>
@@ -79,7 +80,7 @@ const comparisonRows: { Benefit: string; Values: (boolean | string)[] }[] = [
 								<th scope="row">{row.Benefit}</th>
 								{row.Values.map((value) => (
 									<td>
-										{value === true ? <Image src={checkmark} alt="Included" width={32} /> : value}
+										{value === true ? <Image src={checkmark} alt="Included" width={32} /> : value === "-" ? <Fragment><span aria-hidden="true">-</span><span class="visually-hidden">Not included</span></Fragment> : value}
 									</td>
 								))}
 							</tr>

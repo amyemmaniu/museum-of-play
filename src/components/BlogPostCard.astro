@@ -2,21 +2,24 @@
 import { Image } from 'astro:assets';
 
 // Link: where the card goes when clicked (the blog post's page)
+// The card is a list item (the page holds it in a <ul>): the data-* attributes are on the list item, which is what the page script shows and hides
 // Date: the text shown; DateTime: the same date as YYYY-MM-DD, for the <time> element
 const { Title, Img, ImgAltText, Date, DateTime, Link, ...attrs } = Astro.props; // attrs: extra attributes (e.g. data-*) for the card link
 ---
 
-<a class="blog-post-card-link" href={Link} {...attrs}>
-	<div class="blog-post-card">
-		<h2>{Title}</h2>
-		<p class="date">
-			<strong><time datetime={DateTime}>{Date}</time></strong>
-		</p>
-		<div class="blog-post-card-image">
-			<Image src={Img} alt={ImgAltText} width={700} />
-		</div>
-	</div>
-</a>
+<li class="blog-post-card-item" {...attrs}>
+	<a class="blog-post-card-link" href={Link}>
+		<article class="blog-post-card">
+			<h2>{Title}</h2>
+			<p class="date">
+				<strong><time datetime={DateTime}>{Date}</time></strong>
+			</p>
+			<div class="blog-post-card-image">
+				<Image src={Img} alt={ImgAltText} width={700} />
+			</div>
+		</article>
+	</a>
+</li>
 
 <style lang="scss">
 	.blog-post-card-link {

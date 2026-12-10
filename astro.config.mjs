@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
 
 // Absolute path to shared SCSS variables, with forward slashes so Sass accepts it on Windows
@@ -10,6 +11,8 @@ const mixinsPath = fileURLToPath(new URL('./src/styles/mixins.scss', import.meta
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://museum-of-play.amyemmaniu.workers.dev',
+	// Writes sitemap-index.xml and sitemap-0.xml at build time, listing every page, so new pages are added on their own
+	integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
 	vite: {
 		css: {
 			preprocessorOptions: {

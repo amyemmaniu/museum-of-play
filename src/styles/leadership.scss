@@ -33,8 +33,11 @@
 	font-weight: normal;
 }
 
+// The job title is styled like a small heading, but it is not one
 .leadership-card .title {
 	margin-bottom: $spacing_small;
+	font-size: $font_size_h3;
+	font-weight: bold;
 }
 
 // Desktop: image on the left, text on the right; cards stay in one column

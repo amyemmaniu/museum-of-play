@@ -56,7 +56,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 		<head>
-		<Head title="Collections" description="Explore toys, games, and other collection items at the Museum of Play" />
+		<Head title="Collections" description="Explore toys, games, and other collection items at the Museum of Play" breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -65,8 +65,8 @@ const crumbs = [
 			<Breadcrumbs Crumbs={crumbs} />
 			<p>The Museum of Play is home to tons of toys, games, video game cartridges, and other artifacts of play.</p>
 			<div class="collections-layout">
-				<div class="sidebar">
-					<h2>{items.length} objects</h2>
+				<aside class="sidebar" aria-label="Filters">
+					<p class="object-count" role="status">{items.length} objects</p>
 
 					<button class="hide-filters" type="button" aria-expanded="true" aria-controls="collections-filters">
 						<span class="hide-filters-label">Hide Filters</span>
@@ -75,7 +75,7 @@ const crumbs = [
 					</button>
 
 					<div class="collections-filters" id="collections-filters">
-						<div class="collections-toggles">
+						<div class="collections-toggles" role="group" aria-label="Display options">
 							{toggles.map((toggle) => (
 								<div class="toggle-row">
 									<label for={toggle.Id}>{toggle.Label}</label>
@@ -97,7 +97,7 @@ const crumbs = [
 
 						<button class="surprise-me" type="button">Surprise Me!</button>
 					</div>
-				</div>
+				</aside>
 
 				<div class="collections-results">
 					<search class="collections-search-area" aria-label="Collections">
@@ -110,7 +110,7 @@ const crumbs = [
 						<SelectFilters />
 					</search>
 
-					<div class="collections-cards">
+					<ul class="collections-cards">
 						{items.map((item) => (
 							<ItemCard
 								Title={item.data.title}
@@ -128,7 +128,7 @@ const crumbs = [
 								data-status={item.data.status}
 							/>
 						))}
-					</div>
+					</ul>
 					<p class="no-results" hidden>No collection items match your search query.</p>
 				</div>
 			</div>
@@ -232,17 +232,17 @@ const crumbs = [
 		if (isNavigating) {
 			return;
 		}
-		const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>(".collections-cards [data-accession-number]"));
+		const cards = Array.from(document.querySelectorAll<HTMLElement>(".collections-cards [data-accession-number]"));
 		const accessionNumbers = cards.map((card) => card.dataset.accessionNumber);
 		if (accessionNumbers.length === 0) {
 			return;
 		}
 		const randomAccessionNumber = accessionNumbers[Math.floor(Math.random() * accessionNumbers.length)];
-		const randomCard = cards.find((card) => card.dataset.accessionNumber === randomAccessionNumber);
-		if (randomCard?.href) {
+		const randomLink = cards.find((card) => card.dataset.accessionNumber === randomAccessionNumber)?.querySelector<HTMLAnchorElement>("a");
+		if (randomLink?.href) {
 			isNavigating = true;
 			window.setTimeout(() => {
-				window.location.href = randomCard.href;
+				window.location.href = randomLink.href;
 			}, isMouseHovering && event.detail > 0 ? 0 : LOAD_DELAY);
 		}
 	});

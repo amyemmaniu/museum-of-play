@@ -19,7 +19,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Learn" description="Explore residencies, fellowships, and the blog. The Museum of Play supports students, researchers, and creatives learning about our collections." />
+		<Head title="Learn" description="Explore residencies, fellowships, and the blog. The Museum of Play supports students, researchers, and creatives learning about our collections." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -29,10 +29,10 @@ const crumbs = [
 			<p>The Museum of Play offers a variety of ways for students, researchers, and creatives to learn about our collections.</p>
 
 			<div class="learn-sections">
-				<div class="learn-section">
+				<section class="learn-section" aria-labelledby="learn-residencies-heading">
 					<Image src={residenciesImage} alt="A painter's studio with stained wood accents" width={1200}></Image>
 					<div class="section-content">
-						<h2>Residencies</h2>
+						<h2 id="learn-residencies-heading">Residencies</h2>
 						<p>
 							We're dedicated to supporting the next generation of artists and designers.
 							Our residencies allow creatives unparalleled access to the museum's collections and curatorial expertise.
@@ -42,12 +42,12 @@ const crumbs = [
 						</p>
 						<a href="/residencies">Learn more about residencies &gt;</a>
 					</div>
-				</div>
+				</section>
 
-				<div class="learn-section">
+				<section class="learn-section" aria-labelledby="learn-fellowships-heading">
 					<Image src={fellowshipsImage} alt="People sitting around a display panel in a wide-open atrium" width={1200}></Image>
 					<div class="section-content">
-						<h2>Fellowships</h2>
+						<h2 id="learn-fellowships-heading">Fellowships</h2>
 						<p>
 							Fellowships empower academic researchers in the fields of ludology, art history, design, and digital media.
 							Three different kinds of fellowships are available.
@@ -79,18 +79,18 @@ const crumbs = [
 						</dl>
 						<a href="/fellowships">Learn more about fellowships &gt;</a>
 					</div>
-				</div>
-				<div class="learn-section">
+				</section>
+				<section class="learn-section" aria-labelledby="learn-blog-heading">
 					<Image src={blogImage} alt="People working at their desks in an open-concept office space" width={1200}></Image>
 					<div class="section-content">
-						<h2>Blog</h2>
+						<h2 id="learn-blog-heading">Blog</h2>
 						<p>
 							The Museum of Play's blog offers an inside look into new and upcoming exhibitions, insight into the history
 							behind popular games and toys, behind-the-scenes glances at artists' processes, and more.
 						</p>
 						<a href="/blog">Read the blog &gt;</a>
 					</div>
-				</div>
+				</section>
 			</div>
 		</main>
 		<Footer />

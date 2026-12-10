@@ -7,16 +7,16 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 ---
 
 <div class="select-filters" hidden>
-	<span class="select-filters-badges"></span>
+	<ul class="select-filters-badges" role="list"></ul>
 	<button class="clear-filters" type="button">Clear filters</button>
 
 	<template id="select-filter-badge-template">
-		<span class="select-filter-badge">
+		<li class="select-filter-badge">
 			<span class="select-filter-name"></span>
 			<button class="select-filter-remove" type="button">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg>
 			</button>
-		</span>
+		</li>
 	</template>
 </div>
 

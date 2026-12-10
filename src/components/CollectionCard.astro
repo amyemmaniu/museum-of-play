@@ -8,14 +8,20 @@ const Tag = Link ? 'a' : 'div';
 const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 ---
 
-<Tag class="collection-card" href={href}>
-	<h2>{Title}</h2>
-	<div class="collection-card-image">
-		<Image src={Img} alt={ImgAltText} width={700} />
-	</div>
-</Tag>
+<li class="collection-card-item">
+	<Tag class="collection-card" href={href}>
+		<h3>{Title}</h3>
+		<div class="collection-card-image">
+			<Image src={Img} alt={ImgAltText} width={700} />
+		</div>
+	</Tag>
+</li>
 
 <style lang="scss">
+	.collection-card-item {
+		width: 100%;
+	}
+
 	.collection-card {
 		display: flex;
 		flex-direction: column;
@@ -29,7 +35,7 @@ const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 		text-decoration: none;
 	}
 
-	.collection-card h2 {
+	.collection-card h3 {
 		margin: 0;
 		width: 100%;
 		color: $color_white;
@@ -51,7 +57,7 @@ const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 	}
 
 	.collection-card:hover {
-		h2 {
+		h3 {
 			text-decoration: underline;
 		}
 	}
@@ -62,7 +68,7 @@ const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 			padding: 1.5vh 1.5vw;
 		}
 
-		.collection-card h2 {
+		.collection-card h3 {
 			font-size: 2vw;
 		}
 	}

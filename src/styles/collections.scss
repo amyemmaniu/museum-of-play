@@ -1,8 +1,11 @@
 .sidebar {
 	@include flex-column(null, center);
 
-	h2 {
+	// The number of objects showing; it looks like an h2, but it is not a heading. It is a live region: screen readers announce it when it changes
+	.object-count {
 		margin: $spacing_small 0 0;
+		font-size: $font_size_h2;
+		font-weight: normal;
 		text-align: center;
 	}
 }
@@ -154,6 +157,7 @@ between cards is $spacing_grid however much room the results have (for example w
 	align-items: start;
 	gap: $spacing_grid;
 	margin-inline: auto;
+	@include plain-list;
 }
 
 /* The selected-filter badges are as wide as the card grid below them (and centered over it), and wrap onto new lines

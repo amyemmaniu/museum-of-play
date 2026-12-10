@@ -16,7 +16,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Fellowships" description="Fellowships for academics and researchers at the Museum of Play." />
+		<Head title="Fellowships" description="Fellowships for academics and researchers at the Museum of Play." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -56,9 +56,9 @@ const crumbs = [
 				</div>
 			</dl>
 
-			<div class="application-process">
+			<section class="application-process" aria-labelledby="application-process-heading">
+				<h2 id="application-process-heading">Application Process</h2>
 				<div class="application-step">
-					<h2>Application Process</h2>
 					<h3>Cover Letter</h3>
 					<p>Draft a cover letter (less than 1,500 words total) that includes:</p>
 					<ul>
@@ -95,7 +95,7 @@ const crumbs = [
 						for the Magic Circle and Sandbox Scholars fellowships, and by December 12 for the Homo Ludens Fellowship.
 					</p>
 				</div>
-			</div>
+			</section>
 		</main>
 		<Footer />
 	</body>

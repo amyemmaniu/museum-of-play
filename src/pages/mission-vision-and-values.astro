@@ -18,7 +18,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Mission, Vision, and Values" description="The Museum of Play fosters creativity, academic enrichment, and community by exploring the history and impact of games and other forms of play." />
+		<Head title="Mission, Vision, and Values" description="The Museum of Play fosters creativity, academic enrichment, and community by exploring the history and impact of games and other forms of play." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -28,23 +28,23 @@ const crumbs = [
 			<Image class="banner" width={1920} loading="eager" src={banner} alt="A geometric glass dome adjacent to a reflective glass building at a metropolitan intersection." />
 
 			<div class="statements">
-				<div class="our-mission">
-					<h2>Our Mission</h2>
+				<section class="our-mission" aria-labelledby="our-mission-heading">
+					<h2 id="our-mission-heading">Our Mission</h2>
 					<p>
 						The Museum of Play fosters creativity, academic enrichment,
 						and community by exploring the history and impact of games and other forms of play.
 					</p>
-				</div>
+				</section>
 
-				<div class="our-vision">
-					<h2>Our Vision</h2>
+				<section class="our-vision" aria-labelledby="our-vision-heading">
+					<h2 id="our-vision-heading">Our Vision</h2>
 					<p>
 						Through powerful and imaginative art, the Museum of Play seeks to redefine what it means to play.
 					</p>
-				</div>
+				</section>
 
-				<div class="our-values">
-					<h2>Our Values</h2>
+				<section class="our-values" aria-labelledby="our-values-heading">
+					<h2 id="our-values-heading">Our Values</h2>
 
 					<div class="value">
 						<h3>Creativity</h3>
@@ -85,7 +85,7 @@ const crumbs = [
 							We believe art is for everyone.
 						</p>
 					</div>
-				</div>
+				</section>
 			</div>
 		</main>
 		<Footer />
