@@ -16,7 +16,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Residencies" description="Artists-in-residence receive a $4,000 stipend, a materials budget, and studio space, plus access to the Museum of Play's collections and curators." />
+		<Head title="Residencies" description="Artists-in-residence receive a $4,000 stipend, a materials budget, and studio space, plus access to the Museum of Play's collections and curators." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -32,18 +32,18 @@ const crumbs = [
 				lectures on topics related to their practices, and interact with visitors during exhibit previews and opening nights.
 			</p>
 
-			<div class="amenities">
-				<h2>Amenities</h2>
+			<section class="amenities" aria-labelledby="amenities-heading">
+				<h2 id="amenities-heading">Amenities</h2>
 				<p>Artists-in-residence get access to the following amenities while in residence at the Museum of Play:</p>
 				<ul>
 					<li>Stipends of $4,000, with an additional $1,500 materials budget</li>
 					<li>Fully equipped studio space, including WiFi, printer, and Cricut®</li>
 					<li>Supervised access to collections</li>
 				</ul>
-			</div>
+			</section>
 
-			<div class="application-process">
-				<h2>Application Process</h2>
+			<section class="application-process" aria-labelledby="application-process-heading">
+				<h2 id="application-process-heading">Application Process</h2>
 				<div class="application-step">
 					<h3>Cover Letter</h3>
 					<p>Draft a cover letter (less than 1,500 words total) that includes:</p>
@@ -82,7 +82,7 @@ const crumbs = [
 						start of their respective programs.
 					</p>
 				</div>
-			</div>
+			</section>
 		</main>
 		<Footer />
 	</body>

@@ -6,6 +6,7 @@ YearRange: when true, the item is a "From year" / "To year" search instead of a 
 Selectable: when true, a plain-text item (no link, checkbox or year range) is a <button> (so the keyboard can reach and
 press it), because the page's script acts on clicks on the item */
 import search from "../assets/search.svg";
+import { currentPage } from "../scripts/current-page";
 
 const { Text, Link, Checkbox = false, Checked = false, ItemCount = false, YearRange = false, Selectable = false } = Astro.props;
 
@@ -33,7 +34,7 @@ const lastYear = 2026;
 		)
 		: Checkbox
 			? <label class="checkbox-label"><input class="checkbox" type="checkbox" checked={Checked} /><span>{label}</span>{count && <span class="item-count">{count}</span>}</label>
-			: Link ? <a href={Link}><p>{Text}</p></a> : Selectable ? <button class="dropdown-item-button" type="button">{Text}</button> : <p>{Text}</p>}
+			: Link ? <a href={Link} aria-current={currentPage(Astro.url.pathname, Link)}><p>{Text}</p></a> : Selectable ? <button class="dropdown-item-button" type="button">{Text}</button> : <p>{Text}</p>}
 </li>
 
 <style lang="scss">

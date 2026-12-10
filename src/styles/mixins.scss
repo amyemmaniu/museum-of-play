@@ -105,6 +105,13 @@ cards horizontally and vertically. minmax(0, ...) stops wide content from stretc
 	}
 }
 
+/* A list that looks like a plain stack of boxes: no bullets and no indent. Used for the grids of cards, which are lists for
+screen readers. */
+@mixin plain-list {
+	padding: 0;
+	list-style: none;
+}
+
 /* An image that is never wider than $max-width and shrinks proportionally (never distorted). It is a block, so it
 has no gap below it from the text line. */
 @mixin fluid-image($max-width: 100%) {

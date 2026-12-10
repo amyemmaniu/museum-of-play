@@ -104,7 +104,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Support" description="Your gift helps the Museum of Play fund new exhibits, research initiatives, and educational events. See the impact of past donations and how to give." />
+		<Head title="Support" description="Your gift helps the Museum of Play fund new exhibits, research initiatives, and educational events. See the impact of past donations and how to give." breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -124,30 +124,30 @@ const crumbs = [
 
 				<div class="statistics">
 					<div id="game-artifacts">
-						<h2>576</h2>
-						<h3>game artifacts collected</h3>
+						<p class="statistic-value">576</p>
+						<p class="statistic-label">game artifacts collected</p>
 					</div>
 					<div id="grants-awarded">
-						<h2>127</h2>
-						<h3>grants awarded</h3>
+						<p class="statistic-value">127</p>
+						<p class="statistic-label">grants awarded</p>
 					</div>
 					<div id="exhibits-and-events-supported">
-						<h2>14</h2>
-						<h3>new exhibits and educational events supported</h3>
+						<p class="statistic-value">14</p>
+						<p class="statistic-label">new exhibits and educational events supported</p>
 					</div>
 					<p>*Per 2026 Annual Report</p>
 				</div>
 			</div>
 
-			<div class="areas-that-benefit">
-				<h2>Areas that Benefit From Support</h2>
-				<NewsCarousel Cards={areasThatBenefit} />
-			</div>
+			<section class="areas-that-benefit" aria-labelledby="areas-that-benefit-heading">
+				<h2 id="areas-that-benefit-heading">Areas that Benefit From Support</h2>
+				<NewsCarousel Cards={areasThatBenefit} Label="Areas that benefit from support" />
+			</section>
 
-			<div class="gifts-in-action">
-				<h2>Your Gifts in Action</h2>
-				<NewsCarousel Cards={giftsInAction} />
-			</div>
+			<section class="gifts-in-action" aria-labelledby="gifts-in-action-heading">
+				<h2 id="gifts-in-action-heading">Your Gifts in Action</h2>
+				<NewsCarousel Cards={giftsInAction} Label="Your gifts in action" />
+			</section>
 		</main>
 		<Footer />
 	</body>

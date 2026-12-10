@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Footer from '../../components/Footer.astro';
+import { absoluteUrl, museumData } from '../../scripts/structured-data';
 
 // One page per blog post, at /blog/<post id>/
 export async function getStaticPaths() {
@@ -35,25 +36,41 @@ const crumbs = [
 			title={post.data.title}
 			description={post.data.description}
 			image={post.data.images[0].src}
+			imageAlt={post.data.images[0].alt}
 			type="article"
 			publishedTime={post.data.date}
+			author={post.data.author}
+			breadcrumbs={crumbs}
+			jsonLd={{
+				'@context': 'https://schema.org',
+				'@type': 'BlogPosting',
+				headline: post.data.title,
+				description: post.data.description,
+				datePublished: post.data.date.toISOString(),
+				author: { '@type': 'Person', name: post.data.author },
+				image: absoluteUrl(post.data.images[0].src.src, Astro.site),
+				mainEntityOfPage: absoluteUrl(Astro.url.pathname, Astro.site),
+				publisher: { '@type': 'Organization', name: museumData(Astro.site).name, url: museumData(Astro.site).url },
+			}}
 		/>
 	</head>
 	<body>
 		<Navbar />
 		<main id="main-content">
-			<h1>{post.data.title}</h1>
-			<Breadcrumbs Crumbs={crumbs} />
-			{post.data.images.map((image) => (
-				<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
-			))}
-			<div class="post-meta">
-				<p><strong><time datetime={d.toISOString().slice(0, 10)}>{date}</time></strong></p>
-				<p><strong>By: {post.data.author}</strong></p>
-			</div>
-			<div class="post-content">
-				<Content />
-			</div>
+			<article class="post-article">
+				<h1>{post.data.title}</h1>
+				<Breadcrumbs Crumbs={crumbs} />
+				{post.data.images.map((image) => (
+					<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
+				))}
+				<div class="post-meta">
+					<p><strong><time datetime={d.toISOString().slice(0, 10)}>{date}</time></strong></p>
+					<p><strong>By: {post.data.author}</strong></p>
+				</div>
+				<div class="post-content">
+					<Content />
+				</div>
+			</article>
 		</main>
 		<Footer />
 	</body>

@@ -115,7 +115,7 @@ const description = segments.map((segment) => {
 }).join(", ");
 ---
 
-<div class="chart-animation">
+<figure class="chart-animation">
 <h2 class="donut-caption" style={`--label-delay: 0ms; --label-duration: ${LABEL_DURATION}ms;`}>How we use donations</h2>
 <svg class="donation-donut" style={`--segment-stroke-width: ${SEGMENT_STROKE_WIDTH}px;`} viewBox="0 0 640 430" role="img" aria-label={`A donut chart showing the breakdown of how donations were used in 2026: ${description}`}>
 	<defs>
@@ -145,8 +145,8 @@ const description = segments.map((segment) => {
 		</g>
 	))}
 </svg>
-<p class="donut-footnote" style={`--label-delay: ${footnoteStartMs}ms; --label-duration: ${LABEL_DURATION}ms;`}>*Per 2026 Annual Report</p>
-</div>
+<figcaption class="donut-footnote" style={`--label-delay: ${footnoteStartMs}ms; --label-duration: ${LABEL_DURATION}ms;`}>*Per 2026 Annual Report</figcaption>
+</figure>
 
 <!-- Without JavaScript the animations would stay paused and the chart would stay hidden, so they are switched off instead -->
 <noscript>
@@ -180,6 +180,16 @@ const description = segments.map((segment) => {
 </script>
 
 <style lang="scss">
+	// A figure has margins of its own in the browser; the chart has none
+	.chart-animation {
+		margin: 0;
+	}
+
+	.donut-footnote {
+		font-family: $font_family_body;
+		font-size: $font_size_body;
+	}
+
 	.donation-donut {
 		display: block;
 		width: 100%;

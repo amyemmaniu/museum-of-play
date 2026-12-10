@@ -41,6 +41,10 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 	const cards = Array.from(container.children) as HTMLElement[];
 	// The message shown when no card matches
 	const noResults = document.querySelector<HTMLElement>('.no-results');
+	// The live region (hidden on screen) that tells screen readers how many cards match after each search or filter change
+	const resultsStatus = document.querySelector<HTMLElement>('.results-status');
+	// Whether the first run is over: the page's own first run isn't announced
+	let isReady = false;
 
 	/* Each dropdown on the page, paired with the card data it filters on, and its options: the checkbox, the label
 	(without the "(n)" count) and the element showing the count, if the option has one */
@@ -107,11 +111,15 @@ export function setupCardFilter(cardsSelector: string, searchSelector: string) {
 		}
 
 		if (noResults) noResults.hidden = visible > 0;
+		if (resultsStatus && isReady) {
+			resultsStatus.textContent = visible === 0 ? (noResults?.textContent ?? 'No results') : `Showing ${visible} of ${cards.length} results`;
+		}
 	}
 
 	search.addEventListener('input', apply);
 	filters.forEach(({ filter }) => filter.addEventListener('change', apply));
 	apply();
+	isReady = true;
 }
 
 /* Collections page: the search box, the toggles, the Category / Place of Origin / Creator filters and the Dates range
@@ -147,8 +155,8 @@ export function setupCollectionFilter() {
 
 	// Every card in the container
 	const cards = Array.from(container.children) as HTMLElement[];
-	// The heading that shows how many objects are showing
-	const heading = document.querySelector<HTMLElement>('.sidebar h2');
+	// The live region that shows how many objects are showing
+	const objectCount = document.querySelector<HTMLElement>('.object-count');
 	// The message shown when no card matches
 	const noResults = document.querySelector<HTMLElement>('.no-results');
 	// Finds a toggle's checkbox by its id
@@ -278,7 +286,9 @@ export function setupCollectionFilter() {
 			}
 		}
 
-		if (heading) heading.textContent = `${visible} ${visible === 1 ? 'object' : 'objects'}`;
+		// Only written when it changes, so screen readers announce real changes and not the page's first run
+		const countText = `${visible} ${visible === 1 ? 'object' : 'objects'}`;
+		if (objectCount && objectCount.textContent !== countText) objectCount.textContent = countText;
 		if (noResults) noResults.hidden = visible > 0;
 	}
 

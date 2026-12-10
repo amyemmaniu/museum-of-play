@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 // Img must be an imported image (not a string path) so Astro can optimize it
 // Link (optional): where the whole card goes when clicked
+// The card is a list item (the page holds it in a <ul>): the data-* attributes are on the list item, which is what the page script shows and hides
 /* Date: text shown as it is (e.g. "Permanent Installation"). StartDate and EndDate (optional): YYYY-MM-DD, shown as
 dates in <time> elements, as a single date or a range. They are used instead of Date when given. */
 const { Type, Title, Img, ImgAltText, Date, StartDate, EndDate, Link, ...attrs } = Astro.props; // attrs: extra attributes (e.g. data-*) for the card element
@@ -14,24 +15,33 @@ const formatDate = (isoDate: string) => {
 };
 ---
 
-<Tag class="view-card" href={Link} {...attrs}>
-	<p class="badge">{Type}</p>
-	<h3>{Title}</h3>
-	<Image src={Img} alt={ImgAltText} width={700} />
-	{StartDate ? (
-		<p>
-			<time datetime={StartDate}>{formatDate(StartDate)}</time>
-			{EndDate && (
-				<Fragment> – <time datetime={EndDate}>{formatDate(EndDate)}</time></Fragment>
-			)}
-		</p>
-	) : (
-		<p>{Date}</p>
-	)}
-</Tag>
+<li class="view-card-item" {...attrs}>
+	<Tag class="view-card" href={Link}>
+		<p class="badge">{Type}</p>
+		<h3>{Title}</h3>
+		<Image src={Img} alt={ImgAltText} width={700} />
+		{StartDate ? (
+			<p>
+				<time datetime={StartDate}>{formatDate(StartDate)}</time>
+				{EndDate && (
+					<Fragment> – <time datetime={EndDate}>{formatDate(EndDate)}</time></Fragment>
+				)}
+			</p>
+		) : (
+			<p>{Date}</p>
+		)}
+	</Tag>
+</li>
 
 <style lang="scss">
+	// The list item fills the space the page gives it, and the card fills the list item
+	.view-card-item {
+		display: flex;
+	}
+
 	.view-card {
+		flex: 1 1 auto;
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;

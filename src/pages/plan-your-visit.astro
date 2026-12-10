@@ -5,6 +5,7 @@ import Head from '../components/Head.astro';
 import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
+import { museumData } from '../scripts/structured-data';
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
@@ -16,7 +17,7 @@ const crumbs = [
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<Head title="Plan Your Visit" description="Find the Museum of Play at 108 Sablecrest Avenue. See ticket prices, free admission for students and children under 6, and accessibility information." />
+		<Head title="Plan Your Visit" description="Find the Museum of Play at 108 Sablecrest Avenue. See ticket prices, free admission for students and children under 6, and accessibility information." jsonLd={museumData(Astro.site, true)} breadcrumbs={crumbs} />
 	</head>
 	<body>
 		<Navbar />
@@ -25,24 +26,24 @@ const crumbs = [
 			<Breadcrumbs Crumbs={crumbs} />
 
 			<div class="visit-sections">
-				<div class="location">
-					<h2>Location</h2>
+				<section class="location" aria-labelledby="location-heading">
+					<h2 id="location-heading">Location</h2>
 					<address>
 						<p>108 Sablecrest Avenue</p>
 						<p>Seattle, WA 98105</p>
 					</address>
-				</div>
+				</section>
 
-				<div class="hours">
-					<h2>Hours</h2>
+				<section class="hours" aria-labelledby="hours-heading">
+					<h2 id="hours-heading">Hours</h2>
 					<dl class="label-value-list">
 						<div><dt>Monday to Friday</dt><dd>9am – 6pm</dd></div>
 						<div><dt>Saturday to Sunday</dt><dd>10am – 5pm</dd></div>
 					</dl>
-				</div>
+				</section>
 
-				<div class="ticket-prices">
-					<h2>Ticket Prices</h2>
+				<section class="ticket-prices" aria-labelledby="ticket-prices-heading">
+					<h2 id="ticket-prices-heading">Ticket Prices</h2>
 					<dl class="label-value-list">
 						<div><dt>Children under 6</dt><dd>FREE</dd></div>
 						<div><dt>Students (upon presentation of valid student ID)</dt><dd>FREE</dd></div>
@@ -50,10 +51,10 @@ const crumbs = [
 						<div><dt>Adults (25 – 64, non-student)</dt><dd>$15</dd></div>
 						<div><dt>Seniors (65+)</dt><dd>$12</dd></div>
 					</dl>
-				</div>
+				</section>
 
-				<div class="accessibility">
-					<h2>Accessibility</h2>
+				<section class="accessibility" aria-labelledby="accessibility-heading">
+					<h2 id="accessibility-heading">Accessibility</h2>
 
 					<div class="accessibility-group">
 						<h3>Sensory Needs</h3>
@@ -96,7 +97,7 @@ const crumbs = [
 							whether Peanut will be present.
 						</p>
 					</div>
-				</div>
+				</section>
 			</div>
 		</main>
 		<Footer />

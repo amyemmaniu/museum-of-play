@@ -2,23 +2,35 @@
 import type { ImageMetadata } from 'astro';
 import favicon from '../assets/favicon.svg';
 import defaultImage from '../assets/images/explore_collections_board-games.jpg';
+import { breadcrumbData } from '../scripts/structured-data';
 
 interface Props {
 	title?: string;
 	description: string;
 	image?: ImageMetadata;
+	imageAlt?: string; // describes the image for link previews
 	type?: 'website' | 'article';
 	publishedTime?: Date;
+	author?: string; // an article's author
+	breadcrumbs?: { Title: string; Link: string }[]; // the page's breadcrumb trail, as on the page
+	jsonLd?: object | object[]; // structured data for search engines (see scripts/structured-data.ts)
 	noindex?: boolean;
 }
 
 const SITE_NAME = 'Museum of Play';
+const DEFAULT_IMAGE_ALT = 'A colorful Parcheesi board with a deck of cards and game pieces';
 
-const { title, description, image = defaultImage, type = 'website', publishedTime, noindex = false } = Astro.props;
+const { title, description, image = defaultImage, imageAlt = DEFAULT_IMAGE_ALT, type = 'website', publishedTime, author, breadcrumbs, jsonLd, noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image.src, Astro.site);
+
+// Everything that goes into a JSON-LD script: the breadcrumb trail, then whatever the page gives
+const structuredData = [
+	...(breadcrumbs ? [breadcrumbData(breadcrumbs, canonicalURL, Astro.site)] : []),
+	...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
 ---
 
 <meta charset="utf-8" />
@@ -27,19 +39,27 @@ const imageURL = new URL(image.src, Astro.site);
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 <link rel="icon" type="image/svg+xml" href={favicon.src} />
+<meta name="theme-color" content="#000000" />
 {noindex && <meta name="robots" content="noindex" />}
 
 <!-- Open Graph: link previews on Facebook, LinkedIn, Slack, iMessage -->
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={imageURL} />
+<meta property="og:image:alt" content={imageAlt} />
 {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{type === 'article' && author && <meta property="article:author" content={author} />}
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- Structured data: "<" is escaped so that text can never close the script early -->
+{structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}

@@ -1,51 +1,54 @@
 ---
 import logo from "../assets/logo_stacked.svg";
+import { currentPage } from "../scripts/current-page";
+
+const currentPath = Astro.url.pathname;
 ---
 
 <footer class="footer">
 	<div class="footer-sections">
-		<div class="contact">
+		<address class="contact">
 			<img class="stacked-logo" src={logo.src} alt="Museum of Play logo" />
 			<p>108 Sablecrest Avenue</p>
 			<p>Seattle, WA 98105</p>
-		</div>
+		</address>
 
 		<nav class="footer-nav" aria-label="Footer">
 			<div class="footer-section">
-				<h3>Visit</h3>
+				<h2 class="footer-heading">Visit</h2>
 				<ul>
-					<li><a href="/plan-your-visit">Plan Your Visit</a></li>
-					<li><a href="/membership">Membership</a></li>
+					<li><a href="/plan-your-visit" aria-current={currentPage(currentPath, "/plan-your-visit")}>Plan Your Visit</a></li>
+					<li><a href="/membership" aria-current={currentPage(currentPath, "/membership")}>Membership</a></li>
 				</ul>
 			</div>
 
 			<div class="footer-section">
-				<h3>Explore</h3>
+				<h2 class="footer-heading">Explore</h2>
 				<ul>
-					<li><a href="/on-view">On View</a></li>
-					<li><a href="/collections">Collections</a></li>
+					<li><a href="/on-view" aria-current={currentPage(currentPath, "/on-view")}>On View</a></li>
+					<li><a href="/collections" aria-current={currentPage(currentPath, "/collections")}>Collections</a></li>
 				</ul>
 			</div>
 
 			<div class="footer-section">
-				<h3>About</h3>
+				<h2 class="footer-heading">About</h2>
 				<ul>
-					<li><a href="/mission-vision-and-values">Mission, Vision, and Values</a></li>
-					<li><a href="/leadership">Leadership</a></li>
+					<li><a href="/mission-vision-and-values" aria-current={currentPage(currentPath, "/mission-vision-and-values")}>Mission, Vision, and Values</a></li>
+					<li><a href="/leadership" aria-current={currentPage(currentPath, "/leadership")}>Leadership</a></li>
 				</ul>
 			</div>
 
 			<div class="footer-section">
-				<h3><a href="/learn">Learn</a></h3>
+				<h2 class="footer-heading"><a href="/learn" aria-current={currentPage(currentPath, "/learn")}>Learn</a></h2>
 				<ul>
-					<li><a href="/residencies">Residencies</a></li>
-					<li><a href="/fellowships">Fellowships</a></li>
-					<li><a href="/blog">Blog</a></li>
+					<li><a href="/residencies" aria-current={currentPage(currentPath, "/residencies")}>Residencies</a></li>
+					<li><a href="/fellowships" aria-current={currentPage(currentPath, "/fellowships")}>Fellowships</a></li>
+					<li><a href="/blog" aria-current={currentPage(currentPath, "/blog")}>Blog</a></li>
 				</ul>
 			</div>
 
 			<div class="footer-section">
-				<h3><a href="/support">Support</a></h3>
+				<h2 class="footer-heading"><a href="/support" aria-current={currentPage(currentPath, "/support")}>Support</a></h2>
 			</div>
 		</nav>
 	</div>
@@ -84,19 +87,21 @@ import logo from "../assets/logo_stacked.svg";
 		margin-top: $spacing_small;
 	}
 
-	.footer-section h3 {
+	.footer-section .footer-heading {
 		margin-bottom: $spacing_small;
+		font-size: $font_size_h3;
+		font-weight: bold;
 	}
 
 	// A column title that is also a link looks like the titles that aren't
-	.footer-section h3 a {
+	.footer-section .footer-heading a {
 		font-size: inherit;
 		font-weight: inherit;
 		text-decoration: none;
 	}
 
 	// A column with only a title (Support) has no space below it
-	.footer-section h3:last-child {
+	.footer-section .footer-heading:last-child {
 		margin-bottom: 0;
 	}
 
@@ -126,6 +131,7 @@ import logo from "../assets/logo_stacked.svg";
 
 	.contact {
 		width: fit-content;
+		font-style: normal; // an address is italic in the browser
 		text-align: left;
 	}
 

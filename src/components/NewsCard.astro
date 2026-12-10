@@ -3,24 +3,25 @@ import { Image } from 'astro:assets';
 
 /* Img must be an imported image (not a string path) so Astro can optimize it
 Snippet: a string, or a list of strings (one paragraph each)
-Link: the page the "Read more" button goes to */
+Link (optional): the page the "Read more" button goes to; without it there is no button */
 const { Title, Snippet, Img, ImgAltText, Link } = Astro.props;
+
+// The title without its *asterisks*, for the "Read more" link's name
+const plainTitle = Title.replaceAll("*", "");
 
 // Text wrapped in *asterisks* is italicized. Returns alternating plain/italic pieces.
 const withItalics = (text: string) =>
 	text.split(/\*(.+?)\*/).map((part, i) => ({ part, italic: i % 2 === 1 }));
 ---
 
-<div class="news-card">
+<article class="news-card">
 	<div class="news-card-inner">
 		<div class="news-card-content">
-			<h2><span class="news-card-title">{withItalics(Title).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</span></h2>
+			<h3><span class="news-card-title">{withItalics(Title).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</span></h3>
 			<div class="snippet">
 				{(Array.isArray(Snippet) ? Snippet : [Snippet]).filter(Boolean).map((paragraph: string) => <p>{withItalics(paragraph).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</p>)}
 			</div>
-			{Link
-				? <a class="read-more" href={Link}>Read more</a>
-				: <button class="read-more" type="button">Read more</button>}
+			{Link && <a class="read-more" href={Link} aria-label={`Read more about ${plainTitle}`}>Read more</a>}
 		</div>
 		{Img && (
 			<div class="news-card-image">
@@ -28,7 +29,7 @@ const withItalics = (text: string) =>
 			</div>
 		)}
 	</div>
-</div>
+</article>
 
 <style lang="scss">
 	/* NewsCard on mobile is a scaled-down copy of the desktop NewsCard. Each size is its desktop value as a share
@@ -67,7 +68,7 @@ const withItalics = (text: string) =>
 		min-width: 0;
 	}
 
-	.news-card h2 {
+	.news-card h3 {
 		display: flex;
 		align-items: flex-start; // a one-line title sits at the top of its two-line box, level with the top of the image
 		justify-content: center;
@@ -79,7 +80,7 @@ const withItalics = (text: string) =>
 		text-align: center;
 	}
 
-	/* The h2 centers its title with flex, and a line clamp needs its own box, so the clamp is on this span.
+	/* The h3 centers its title with flex, and a line clamp needs its own box, so the clamp is on this span.
 	A title longer than two lines ends in an ellipsis */
 	.news-card-title {
 		display: -webkit-box;
@@ -147,7 +148,7 @@ const withItalics = (text: string) =>
 			padding: $spacing_extra-large;
 		}
 
-		.news-card h2,
+		.news-card h3,
 		.read-more {
 			font-size: $font_size_h3;
 		}

@@ -1,6 +1,9 @@
 ---
 import DropdownMenu from "./DropdownMenu.astro";
 import logo from "../assets/logo.svg";
+import { currentPage } from "../scripts/current-page";
+
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="header">
@@ -8,11 +11,11 @@ import logo from "../assets/logo.svg";
 
 	<div class="header-bar">
 		<a class="logo-link" href="/">
-			<img class="logo" src={logo.src} alt="Museum of Play logo" />
+			<img class="logo" src={logo.src} alt="Museum of Play home" />
 		</a>
 
 		<!-- Phone only: opens and closes the navigation menu -->
-		<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation">
+		<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">
 			<span class="bar"></span>
 			<span class="bar"></span>
 			<span class="bar"></span>
@@ -25,10 +28,10 @@ import logo from "../assets/logo.svg";
 			<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view" }, { Text: "Collections", Link: "/collections" }]} />
 			<DropdownMenu Label="Learn" Link="/learn" Items={[{ Text: "Residencies", Link : "/residencies" }, { Text: "Fellowships", Link: "/fellowships" }, { Text: "Blog", Link: "/blog" }]} />
 			<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values" }, { Text: "Leadership", Link: "/leadership" }]} />
-			<li><a class="navbar-link" href="/support">Support</a></li>
+			<li><a class="navbar-link" href="/support" aria-current={currentPage(currentPath, "/support")}>Support</a></li>
 
 			<li class="navbar-cta-group">
-				<a class="navbar-cta" href="/membership">Become a Member</a>
+				<a class="navbar-cta" href="/membership" aria-current={currentPage(currentPath, "/membership")}>Become a Member</a>
 			</li>
 		</ul>
 	</nav>
@@ -41,7 +44,6 @@ import logo from "../assets/logo.svg";
 		toggle?.addEventListener("click", () => {
 			const isOpen = header.classList.toggle("open");
 			toggle.setAttribute("aria-expanded", String(isOpen));
-			toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 		});
 	});
 </script>

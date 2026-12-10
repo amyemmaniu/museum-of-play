@@ -4,14 +4,14 @@
 	margin-bottom: $spacing_grid;
 }
 
-// The mission, vision, and values divs: stacked vertically, spanning the page width
+// The mission, vision, and values sections: stacked vertically, spanning the page width
 .statements {
 	@include flex-column($spacing_extra-large, center);
 	// full width inside the same left/right margins as the banner image
 	width: calc(100% - 2 * #{$spacing_page-margin});
 }
 
-.statements > div {
+.statements > section {
 	width: 100%;
 }
 

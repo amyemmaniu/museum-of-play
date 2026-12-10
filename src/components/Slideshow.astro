@@ -1,16 +1,18 @@
 ---
 import { Image } from 'astro:assets';
-const { Slides = [] } = Astro.props;
+// Label: the name of the slideshow, read out by screen readers
+const { Slides = [], Label = "Photo slideshow" } = Astro.props;
 ---
 
-<div class="slideshow">
+<div class="slideshow" role="group" aria-roledescription="carousel" aria-label={Label}>
 	<div class="slides">
 		{Slides.map((Slide: { Img: ImageMetadata; ImgAltText: string }, index: number) => (
-			<div class="slide" class:list={{ current: index === 0 }}>
+			<div class="slide" class:list={{ current: index === 0 }} aria-hidden={index === 0 ? undefined : "true"}>
 				<Image src={Slide.Img} alt={Slide.ImgAltText} width={1200} loading={index === 0 ? "eager" : "lazy"} />
 			</div>
 		))}
 	</div>
+	<button class="slideshow-toggle" type="button">Pause slideshow</button>
 </div>
 
 <script>
@@ -18,18 +20,23 @@ const { Slides = [] } = Astro.props;
 
 	document.querySelectorAll<HTMLElement>(".slideshow").forEach((slideshow) => {
 		const slides = Array.from(slideshow.querySelectorAll<HTMLElement>(".slide"));
+		const toggle = slideshow.querySelector<HTMLButtonElement>(".slideshow-toggle");
 		let current = 0;
 		let timer: number | undefined;
+		// Whether the user stopped the slideshow with the pause button
+		let isPaused = false;
 
 		function show(index: number) {
 			slides[current].classList.remove("current");
+			slides[current].setAttribute("aria-hidden", "true");
 			current = (index + slides.length) % slides.length;
 			slides[current].classList.add("current");
+			slides[current].removeAttribute("aria-hidden");
 		}
 
 		function start() {
 			stop();
-			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+			if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 			timer = window.setInterval(() => show(current + 1), AUTO_ADVANCE_MS);
 		}
 
@@ -39,6 +46,18 @@ const { Slides = [] } = Astro.props;
 
 		slideshow.addEventListener("mouseenter", stop);
 		slideshow.addEventListener("mouseleave", start);
+		// Keyboard users: the slideshow also holds still while focus is inside it
+		slideshow.addEventListener("focusin", stop);
+		slideshow.addEventListener("focusout", start);
+		toggle?.addEventListener("click", () => {
+			isPaused = !isPaused;
+			toggle.textContent = isPaused ? "Play slideshow" : "Pause slideshow";
+			if (isPaused) {
+				stop();
+			} else {
+				start();
+			}
+		});
 		start();
 	});
 </script>
@@ -66,6 +85,23 @@ const { Slides = [] } = Astro.props;
 
 	.slide.current {
 		opacity: 1;
+	}
+
+	/* The pause button is on the slideshow but not drawn until a keyboard user tabs to it, so the slideshow looks the same
+	to everyone else. A slideshow that moves by itself needs a way to stop it. */
+	.slideshow-toggle {
+		position: absolute;
+		right: $spacing_extra-small;
+		bottom: $spacing_extra-small;
+		z-index: 1;
+		opacity: 0;
+		pointer-events: none;
+		@include filled-button($color_tertiary);
+	}
+
+	.slideshow-toggle:focus-visible {
+		opacity: 1;
+		pointer-events: auto;
 	}
 
 	.slide :global(img) {

@@ -3,12 +3,13 @@ import NewsCard from './NewsCard.astro';
 import SlideIndicator from './SlideIndicator.astro';
 
 // Cards: list of { Title, Snippet, Img, ImgAltText, Link } (the same props as NewsCard)
-const { Cards = [] } = Astro.props;
+// Label: the name of the carousel, read out by screen readers
+const { Cards = [], Label } = Astro.props;
 ---
 
-<div class="news-carousel">
+<div class="news-carousel" role="region" aria-roledescription="carousel" aria-label={Label}>
 	<div class="carousel-row">
-		<button class="arrow arrow-prev" type="button" aria-label="Previous">
+		<button class="arrow arrow-prev" type="button" aria-label="Previous slide">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" /></svg>
 		</button>
 
@@ -18,7 +19,7 @@ const { Cards = [] } = Astro.props;
 			))}
 		</div>
 
-		<button class="arrow arrow-next" type="button" aria-label="Next">
+		<button class="arrow arrow-next" type="button" aria-label="Next slide">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
 		</button>
 	</div>
