@@ -22,4 +22,4 @@ Our collection has outgrown our walls. Only a small share of it is on view at an
 
 ## How you can help
 
-Construction is underway, and the campaign is still open to new supporters. Gifts of every size help fund the build, the gallery's opening exhibition, and free admission days for local families. To learn more, visit our [support page](/support).
+Construction is underway, and the campaign is still open to new supporters. Gifts of every size help fund the build, the gallery's opening exhibition, and free admission days for local families. To learn more, visit our [support page](/support/).

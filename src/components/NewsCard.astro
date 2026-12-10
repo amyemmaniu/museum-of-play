@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 
 /* Img must be an imported image (not a string path) so Astro can optimize it
 Snippet: a string, or a list of strings (one paragraph each)
-Link (optional): the page the "Read more" button goes to; without it there is no button */
-const { Title, Snippet, Img, ImgAltText, Link } = Astro.props;
+Link (optional): the page the "Read more" button goes to; without it there is no button
+Position and Total (optional): when the card is a slide in a carousel, its place ("2" of "4"), which screen readers read out */
+const { Title, Snippet, Img, ImgAltText, Link, Position, Total } = Astro.props;
+const isSlide = Position !== undefined && Total !== undefined;
 
 // The title without its *asterisks*, for the "Read more" link's name
 const plainTitle = Title.replaceAll("*", "");
@@ -14,7 +16,7 @@ const withItalics = (text: string) =>
 	text.split(/\*(.+?)\*/).map((part, i) => ({ part, italic: i % 2 === 1 }));
 ---
 
-<article class="news-card">
+<article class="news-card" role={isSlide ? "group" : undefined} aria-roledescription={isSlide ? "slide" : undefined} aria-label={isSlide ? `${Position} of ${Total}` : undefined}>
 	<div class="news-card-inner">
 		<div class="news-card-content">
 			<h3><span class="news-card-title">{withItalics(Title).map(({ part, italic }) => italic ? <em>{part}</em> : part)}</span></h3>

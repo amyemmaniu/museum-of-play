@@ -29,7 +29,7 @@ const lastYear = 2026;
 					<label class="year-field">To year<input type="text" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,3}" name="to-year" placeholder={String(lastYear)} data-min={firstYear} data-max={lastYear} /></label>
 					<button class="year-search" type="submit" aria-label="Search by year range"><img src={search.src} alt="" /></button>
 				</form>
-				<div class="year-error" role="alert">Please enter a valid year.</div>
+				<div class="year-error" id="year-range-error" role="alert">Please enter a valid year.</div>
 			</>
 		)
 		: Checkbox

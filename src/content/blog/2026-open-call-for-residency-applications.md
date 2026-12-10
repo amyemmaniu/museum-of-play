@@ -28,4 +28,4 @@ We are looking for practitioners in any medium whose work engages play, games, t
 
 Applications are open from September through November. Applicants will be asked to submit a short statement describing their proposed project, a portfolio of recent work, and two references. Finalists will be invited to a short virtual interview in the new year.
 
-Ready to start? Read the full details on our [residencies page](/residencies), and learn about past residents' work on the [blog](/blog/2025-sandbox-scholars-showcase).
+Ready to start? Read the full details on our [residencies page](/residencies/), and learn about past residents' work on the [blog](/blog/sandbox-scholars/).

@@ -2,7 +2,7 @@
 /* Shows the checkboxes that are checked in the page's Filter components and the Toggles that are on, one badge each with
 an x that unchecks it (switches the toggle off), followed by a "Clear filters" link that does so for all of them.
 A Dates filter (a year range, as in DropdownItem's YearRange) that has been applied gets a badge too, "From {from} to {to}",
-and its x empties the year boxes. It is hidden while nothing is selected.
+and its x empties the year boxes. It is hidden while nothing is selected. A visually hidden status message (read out by screen readers) says which filters are selected each time they change.
 Put it right after the controls (the Filters and the search bar). It needs no props. */
 ---
 
@@ -20,16 +20,19 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 	</template>
 </div>
 
+<!-- Outside the bar above, which is hidden while nothing is selected, so that clearing the last filter is still announced -->
+<p class="select-filters-status visually-hidden" role="status"></p>
+
 <script>
 	// The checkboxes in the page's Filters and the Toggles (switches), in page order
 	const selectors = '.filter input[type="checkbox"], .toggle-input';
 	const filterBoxes = () => Array.from(document.querySelectorAll<HTMLInputElement>(selectors));
 
 	/* A Filter checkbox's label, without the "(n)" count some filters show beside it.
-	A Toggle has no visible text of its own: its name is the aria-label it was given. */
+	A Toggle has no text of its own: its name is its aria-label, or else the page's <label for> that points at it. */
 	const nameOf = (box: HTMLInputElement) =>
 		box.classList.contains('toggle-input')
-			? (box.getAttribute('aria-label') ?? '')
+			? (box.getAttribute('aria-label') ?? Array.from(box.labels ?? []).map((label) => label.textContent?.trim()).find(Boolean) ?? '')
 			: (box.closest('label')?.querySelector('span')?.textContent?.trim() ?? '');
 
 	/* Unchecks a box the way the user would, so the page's own filter script, which listens for changes, re-runs
@@ -81,6 +84,9 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 	order. */
 	let order: object[] = [];
 
+	// What the last announcement said; null until the first run, so the page's own starting state isn't announced
+	let announced: string | null = null;
+
 	function render() {
 		const current = selections();
 		order = [...order.filter((key) => current.some((item) => item.key === key)), ...current.map((item) => item.key).filter((key) => !order.includes(key))];
@@ -102,6 +108,14 @@ Put it right after the controls (the Filters and the search bar). It needs no pr
 			);
 			bar.hidden = checked.length === 0;
 		});
+
+		/* Tells screen reader users what is now selected, since badges appearing and disappearing are silent on their own.
+		The page's own results message says how many cards match; this says which filters caused it. */
+		const summary = checked.length === 0 ? 'No filters selected' : `${checked.length === 1 ? '1 filter' : `${checked.length} filters`} selected: ${checked.map(({ name }) => name).join(', ')}`;
+		if (announced !== null && summary !== announced) {
+			document.querySelectorAll<HTMLElement>('.select-filters-status').forEach((region) => (region.textContent = summary));
+		}
+		announced = summary;
 	}
 
 	document.addEventListener('change', (event) => {

@@ -310,6 +310,20 @@ export function setupCollectionFilter() {
 		// Whether the From year is after the To year
 		const reversed = bothYears && Number(fromYear?.value) > Number(toYear?.value);
 		[fromYear, toYear].forEach((box) => box?.setCustomValidity(reversed ? 'The From year must not be after the To year.' : ''));
+		/* Tells screen readers which boxes are wrong and where the message is. It mirrors when the error text is shown:
+		an empty box is fine (no limit), so only a box with text in it can be invalid. */
+		[fromYear, toYear].forEach((box) => {
+			if (!box) {
+				return;
+			}
+			const isInvalid = box.value !== '' && !box.validity.valid;
+			box.setAttribute('aria-invalid', String(isInvalid));
+			if (isInvalid) {
+				box.setAttribute('aria-describedby', 'year-range-error');
+			} else {
+				box.removeAttribute('aria-describedby');
+			}
+		});
 		if (yearError) {
 			yearError.textContent = reversed ? 'The From year must not be after the To year.' : 'Please enter a valid year.';
 		}

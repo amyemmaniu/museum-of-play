@@ -20,4 +20,4 @@ Braun takes inspiration from the textures of 35mm film and the classic shapes of
 ## Visitor notes
 
 - Benches are available around the perimeter of the skyspace
-- The installation has been designated as a Sensory-Friendly Space, meaning its light and sound levels are suitable for those with [sensory needs](/plan-your-visit)
+- The installation has been designated as a Sensory-Friendly Space, meaning its light and sound levels are suitable for those with [sensory needs](/plan-your-visit/)
