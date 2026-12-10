@@ -1,5 +1,8 @@
 /* Structured data (JSON-LD) that search engines read to understand a page: what the museum is, where it is, and when it is
 open. Each function returns a plain object; Head.astro writes it into the page as <script type="application/ld+json">. */
+import logo from '../assets/logo_stacked.svg';
+import entranceImage from '../assets/images/explore_collections_board-games.jpg';
+
 const MUSEUM_NAME = 'Museum of Play';
 const MUSEUM_ADDRESS = {
 	'@type': 'PostalAddress',
@@ -31,6 +34,22 @@ export function absoluteUrl(path: string, site: URL | undefined) {
 	return new URL(path, site).href;
 }
 
+// The address that names the museum wherever it appears, so search engines can tell it is the same one on every page
+function museumId(site: URL | undefined) {
+	return `${absoluteUrl('/', site)}#museum`;
+}
+
+// The organization that publishes the site (a blog post's publisher has to be an Organization, and a Museum is a Place)
+export function organizationData(site: URL | undefined) {
+	return {
+		'@type': 'Organization',
+		'@id': `${absoluteUrl('/', site)}#organization`,
+		name: MUSEUM_NAME,
+		url: absoluteUrl('/', site),
+		logo: absoluteUrl(logo.src, site),
+	};
+}
+
 export function websiteData(site: URL | undefined) {
 	return {
 		'@context': 'https://schema.org',
@@ -45,18 +64,23 @@ export function museumData(site: URL | undefined, withHours = false) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'Museum',
-		'@id': `${absoluteUrl('/', site)}#museum`,
+		'@id': museumId(site),
 		name: MUSEUM_NAME,
 		url: absoluteUrl('/', site),
+		logo: absoluteUrl(logo.src, site),
+		image: absoluteUrl(entranceImage.src, site),
 		address: MUSEUM_ADDRESS,
+		parentOrganization: { '@id': organizationData(site)['@id'] },
 		...(withHours ? { openingHoursSpecification: OPENING_HOURS } : {}),
 	};
 }
 
-// The museum as the place of an event (no "@context": it sits inside another object)
+/* The museum as the place of an event (no "@context": it sits inside another object). It carries the same @id as museumData,
+so every page that mentions the museum points at one entity. */
 export function museumPlace(site: URL | undefined) {
 	return {
 		'@type': 'Museum',
+		'@id': museumId(site),
 		name: MUSEUM_NAME,
 		url: absoluteUrl('/', site),
 		address: MUSEUM_ADDRESS,

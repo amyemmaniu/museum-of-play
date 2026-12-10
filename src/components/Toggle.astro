@@ -2,7 +2,7 @@
 import checkmark from "../assets/checkmark.svg";
 
 interface Props {
-	Label: string;
+	Label?: string; // the switch's name, only when the page has no visible <label for> of its own
 	Name?: string;
 	Id?: string;
 	Checked?: boolean;

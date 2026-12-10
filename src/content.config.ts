@@ -13,6 +13,7 @@ const blog = defineCollection({
 			title: zod.string(),
 			description: zod.string(), // meta description for search results and link previews; 120-160 characters
 			date: zod.coerce.date(),
+			updated: zod.coerce.date().optional(), // when the post was last changed; leave it out if it never was (search engines read it as dateModified)
 			author: zod.string(), // shown as "By: <author>" under the date
 			category: zod.string().optional(), // drives the Category filter
 			keywords: zod.array(zod.string()).default([]), // extra words the search box matches, besides the title

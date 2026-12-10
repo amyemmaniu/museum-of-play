@@ -34,7 +34,7 @@ const formatDate = (date: Date) => {
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Learn", Link: "/learn" },
+	{ Title: "Learn", Link: "/learn/" },
 	{ Title: "Blog", Link: "" },
 ];
 ---
@@ -50,7 +50,7 @@ const crumbs = [
 			<h1>Blog</h1>
 			<Breadcrumbs Crumbs={crumbs} />
 			<div class="blog-toolbar">
-				<search class="blog-controls" aria-label="Blog posts">
+				<search class="blog-controls" role="search" aria-label="Search and filter blog posts">
 					<div class="blog-filter">
 						<Filter Label="Category" Items={categoryItems} CloseOnOutsideClick />
 					</div>

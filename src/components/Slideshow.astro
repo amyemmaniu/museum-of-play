@@ -7,7 +7,7 @@ const { Slides = [], Label = "Photo slideshow" } = Astro.props;
 <div class="slideshow" role="group" aria-roledescription="carousel" aria-label={Label}>
 	<div class="slides">
 		{Slides.map((Slide: { Img: ImageMetadata; ImgAltText: string }, index: number) => (
-			<div class="slide" class:list={{ current: index === 0 }} aria-hidden={index === 0 ? undefined : "true"}>
+			<div class="slide" class:list={{ current: index === 0 }} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${Slides.length}`} aria-hidden={index === 0 ? undefined : "true"}>
 				<Image src={Slide.Img} alt={Slide.ImgAltText} width={1200} loading={index === 0 ? "eager" : "lazy"} />
 			</div>
 		))}

@@ -6,7 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Footer from '../../components/Footer.astro';
-import { absoluteUrl, museumData } from '../../scripts/structured-data';
+import { absoluteUrl, organizationData } from '../../scripts/structured-data';
 
 // One page per blog post, at /blog/<post id>/
 export async function getStaticPaths() {
@@ -21,10 +21,13 @@ const { Content } = await render(post);
 const d = post.data.date;
 const date = `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}/${d.getUTCFullYear()}`;
 
+/* Search engines want only the person's name as the author, so a byline like "Oliver Peretti, Contributor" is cut at the comma */
+const authorName = post.data.author.split(',')[0].trim();
+
 const crumbs = [
 	{ Title: "Home", Link: "/" },
-	{ Title: "Learn", Link: "/learn" },
-	{ Title: "Blog", Link: "/blog" },
+	{ Title: "Learn", Link: "/learn/" },
+	{ Title: "Blog", Link: "/blog/" },
 	{ Title: post.data.title, Link: "" },
 ];
 ---
@@ -39,7 +42,7 @@ const crumbs = [
 			imageAlt={post.data.images[0].alt}
 			type="article"
 			publishedTime={post.data.date}
-			author={post.data.author}
+			author={authorName}
 			breadcrumbs={crumbs}
 			jsonLd={{
 				'@context': 'https://schema.org',
@@ -47,10 +50,11 @@ const crumbs = [
 				headline: post.data.title,
 				description: post.data.description,
 				datePublished: post.data.date.toISOString(),
-				author: { '@type': 'Person', name: post.data.author },
-				image: absoluteUrl(post.data.images[0].src.src, Astro.site),
+				dateModified: (post.data.updated ?? post.data.date).toISOString(),
+				author: { '@type': 'Person', name: authorName },
+				image: post.data.images.map((postImage) => absoluteUrl(postImage.src.src, Astro.site)),
 				mainEntityOfPage: absoluteUrl(Astro.url.pathname, Astro.site),
-				publisher: { '@type': 'Organization', name: museumData(Astro.site).name, url: museumData(Astro.site).url },
+				publisher: organizationData(Astro.site),
 			}}
 		/>
 	</head>

@@ -7,15 +7,15 @@ import SlideIndicator from './SlideIndicator.astro';
 const { Cards = [], Label } = Astro.props;
 ---
 
-<div class="news-carousel" role="region" aria-roledescription="carousel" aria-label={Label}>
+<div class="news-carousel" role="group" aria-roledescription="carousel" aria-label={Label}>
 	<div class="carousel-row">
 		<button class="arrow arrow-prev" type="button" aria-label="Previous slide">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" /></svg>
 		</button>
 
 		<div class="track">
-			{Cards.map((card: { Title: string; Snippet: string | string[]; Img?: ImageMetadata; ImgAltText?: string; Link?: string }) => (
-				<NewsCard Title={card.Title} Snippet={card.Snippet} Img={card.Img} ImgAltText={card.ImgAltText} Link={card.Link} />
+			{Cards.map((card: { Title: string; Snippet: string | string[]; Img?: ImageMetadata; ImgAltText?: string; Link?: string }, index: number) => (
+				<NewsCard Title={card.Title} Snippet={card.Snippet} Img={card.Img} ImgAltText={card.ImgAltText} Link={card.Link} Position={index + 1} Total={Cards.length} />
 			))}
 		</div>
 
@@ -25,6 +25,9 @@ const { Cards = [], Label } = Astro.props;
 	</div>
 
 	<SlideIndicator Count={Cards.length} />
+	
+	<!-- The dots are for sighted users only; this tells screen reader users which slide they have moved to -->
+	<p class="carousel-status visually-hidden" role="status"></p>
 </div>
 
 <script>
@@ -33,6 +36,9 @@ const { Cards = [], Label } = Astro.props;
 		const prev = carousel.querySelector<HTMLButtonElement>('.arrow-prev')!;
 		const next = carousel.querySelector<HTMLButtonElement>('.arrow-next')!;
 		const dots = Array.from(carousel.querySelectorAll<HTMLElement>('.dot'));
+		const status = carousel.querySelector<HTMLElement>('.carousel-status');
+		// The slide last announced; -1 until the first run, so the page's own starting position isn't announced
+		let announcedIndex = -1;
 		const cards = Array.from(track.children) as HTMLElement[];
 		const count = cards.length;
 
@@ -62,6 +68,10 @@ const { Cards = [], Label } = Astro.props;
 			const position = Math.round(track.scrollLeft / step());
 			const index = (position - pad + count) % count;
 			dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+			if (status && announcedIndex !== -1 && index !== announcedIndex) {
+				status.textContent = `Slide ${index + 1} of ${count}`;
+			}
+			announcedIndex = index;
 		}
 
 		// After scrolling comes to rest on a copy, jump to the matching real card

@@ -22,16 +22,16 @@ const currentPath = Astro.url.pathname;
 		</button>
 	</div>
 
-	<nav class="navbar" id="main-navigation" aria-label="Main">
+	<nav class="navbar" id="main-navigation" aria-label="Main navigation">
 		<ul class="navbar-list">
-			<DropdownMenu Label="Visit" Items={[{ Text: "Plan Your Visit" , Link: "/plan-your-visit"}, { Text: "Membership", Link: "/membership" }]} />
-			<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view" }, { Text: "Collections", Link: "/collections" }]} />
-			<DropdownMenu Label="Learn" Link="/learn" Items={[{ Text: "Residencies", Link : "/residencies" }, { Text: "Fellowships", Link: "/fellowships" }, { Text: "Blog", Link: "/blog" }]} />
-			<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values" }, { Text: "Leadership", Link: "/leadership" }]} />
-			<li><a class="navbar-link" href="/support" aria-current={currentPage(currentPath, "/support")}>Support</a></li>
+			<DropdownMenu Label="Visit" Items={[{ Text: "Plan Your Visit" , Link: "/plan-your-visit/"}, { Text: "Membership", Link: "/membership/" }]} />
+			<DropdownMenu Label="Explore" Items={[{ Text: "On View", Link: "/on-view/" }, { Text: "Collections", Link: "/collections/" }]} />
+			<DropdownMenu Label="Learn" Link="/learn/" Items={[{ Text: "Residencies", Link : "/residencies/" }, { Text: "Fellowships", Link: "/fellowships/" }, { Text: "Blog", Link: "/blog/" }]} />
+			<DropdownMenu Label="About" Items={[{ Text: "Mission, Vision, and Values", Link: "/mission-vision-and-values/" }, { Text: "Leadership", Link: "/leadership/" }]} />
+			<li><a class="navbar-link" href="/support/" aria-current={currentPage(currentPath, "/support/")}>Support</a></li>
 
 			<li class="navbar-cta-group">
-				<a class="navbar-cta" href="/membership" aria-current={currentPage(currentPath, "/membership")}>Become a Member</a>
+				<a class="navbar-cta" href="/membership/" aria-current={currentPage(currentPath, "/membership/")}>Become a Member</a>
 			</li>
 		</ul>
 	</nav>
