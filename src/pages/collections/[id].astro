@@ -10,7 +10,7 @@ import { collectionSlug } from '../../scripts/collection-url';
 import Footer from '../../components/Footer.astro';
 import { absoluteUrl } from '../../scripts/structured-data';
 
-// One page per object in the collection, at /collections/<title as a slug>/ (e.g. /collections/pink-bonnet-doll/)
+// One page per object in the collection, at /collections/<title as a slug>/
 export async function getStaticPaths() {
 	const items = await getCollection('collections');
 	return items.map((item) => ({ params: { id: collectionSlug(item.data.title) }, props: { item } }));

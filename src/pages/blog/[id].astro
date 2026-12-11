@@ -21,7 +21,7 @@ const { Content } = await render(post);
 const d = post.data.date;
 const date = `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}/${d.getUTCFullYear()}`;
 
-/* Search engines want only the person's name as the author, so a byline like "Oliver Peretti, Contributor" is cut at the comma */
+// Search engines want only the person's name as the author, so a byline is cut at the comma
 const authorName = post.data.author.split(',')[0].trim();
 
 const crumbs = [

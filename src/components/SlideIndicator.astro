@@ -19,17 +19,18 @@ const { Count = 0, Current = 0 } = Astro.props;
 		width: fit-content;
 		padding: $spacing_extra-small $spacing_small;
 		border-radius: 999px;
-		background-color: rgba($color_gray, 0.35);
+		background-color: transparent;
 	}
 
 	.dot {
-		width: 1.25rem;
-		height: 1.25rem;
+		width: calc(1.25rem * 2 / 3);
+		height: calc(1.25rem * 2 / 3);
 		border-radius: 50%;
-		background-color: $color_gray;
+		background-color: #484646;
 	}
 
 	.dot.active {
-		background-color: #484646;
+		width: 1.25rem;
+		height: 1.25rem;
 	}
 </style>
