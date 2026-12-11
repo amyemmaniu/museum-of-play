@@ -6,94 +6,27 @@ import Navbar from '../components/Navbar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ChartAnimation from '../components/ChartAnimation.astro';
 import NewsCarousel from '../components/NewsCarousel.astro';
-import collectionsImage from '../assets/images/gift-shop.jpg';
-import educationImage from '../assets/images/sandbox-scholars.jpg';
-import expansionImage from '../assets/images/news_cover_expansion.jpg';
-import lectureImage from '../assets/images/lecture.jpg';
-import exhibitionsImage from '../assets/images/on_view_mallory-blackwell.jpg';
-import communityImage from '../assets/images/learn_page_fellowships.jpg';
-import diningImage from '../assets/images/blog_cover_sable-sparrow.jpg';
+import { getCollection } from 'astro:content';
 import Footer from '../components/Footer.astro';
 
-const areasThatBenefit = [
-	{
-		Title: "Collections and Digital Archives",
-		Snippet: [
-			"The Museum of Play is home to over 5,000 historical and contemporary toys, games, and other artifacts of play, as well as a growing number of design documentation and written works about play.",
-			"By dedicating your donation to our collections and archives, you can help preserve these important artifacts for decades to come.",
-		],
-		Img: collectionsImage,
-		ImgAltText: "Brown backlit shelves stacked with small toys",
-			Link: "/collections/",
-	},
-	{
-		Title: "Education and Public Outreach",
-		Snippet: [
-			"The Museum of Play offers residencies and fellowships each quarter that help budding researchers and career academics alike blaze new trails in multimedia art, ludology, and other fields.",
-			"By dedicating your donation to our educational programming, you can help ensure impactful research reaches new audiences.",
-		],
-		Img: educationImage,
-		ImgAltText: "A presentation in a dimly lit room",
-			Link: "/learn/",
-		},
-		{
-			Title: "Exhibitions and New Commissions",
-			Snippet: [
-				"Each year, the Museum of Play presents new exhibitions and commissions works from emerging and established artists exploring play in all its forms.",
-				"By dedicating your donation to our exhibitions, you can help bring bold, original work to the galleries.",
-			],
-			Img: exhibitionsImage,
-			ImgAltText: "A photograph of a vintage console in a blue-painted room",
-			Link: "/on-view/",
-		},
-		{
-			Title: "Community and Accessibility",
-			Snippet: [
-				"From free admission days to low-stimulation visits and large-print guides, the Museum works tirelessly to make play welcoming to everyone.",
-				"By dedicating your donation to community programs, you can help remove barriers for visitors of all ages and abilities.",
-			],
-			Img: communityImage,
-			ImgAltText: "People sitting around a display panel in a wide-open atrium",
-			Link: "/plan-your-visit/",
-	},
-];
+const supportCards = await getCollection('support-cards');
 
-const giftsInAction = [
-	{
-		Title: "Oriel Gallery East Expansion",
-		Snippet: [
-			"Thanks to the generosity of local businesses and visitors, the Museum of Play has been able to open the new Oriel Gallery East on the second floor.",
-			"The new gallery will enable the museum to showcase even more poignant works of art from creators both local and worldwide.",
-		],
-		Img: expansionImage,
-		ImgAltText: "A gallery space with overhead lights and brightly colored paintings on the wall",
-		Link: "/blog/oriel-gallery-east-expansion/",
-	},
-	{
-		Title: "This House is Not a Home",
-		Snippet: "A lecture on themes of home, loneliness, and belonging, moderated by German American multimedia artist Gisella Breihan.",
-		Img: lectureImage,
-		ImgAltText: "A crowd seated in a tiered lecture hall facing a projection screen",
-		Link: "/on-view/this-house-is-not-a-home/",
-		},
-		{
-			Title: "Sable Sparrow Takes the Stage!",
-			Snippet: "Donor support helped give visitors a delicious new option for food nearby: Sable Sparrow, a café located on the museum's first floor.",
-			Img: diningImage,
-			ImgAltText: "Steaming plates of food placed on a circular wooden table",
-			Link: "/blog/sable-sparrow/",
-		},
-		{
-			Title: "Refurbishing Permanent Installations",
-			Snippet: [
-				"Thanks to our donors, one of the Museum's permanent installations, *Mallory Blackwell: DISC/ONNECT*, has been refurbished with new hardware, projectors, and audio equipment.",
-				"The installation invites visitors to press buttons and turn dials to reshape the projections and soundscape around them.",
-			],
-			Img: exhibitionsImage,
-			ImgAltText: "A photograph of a vintage console in a blue-painted room",
-			Link: "/on-view/mallory-blackwell-disc-onnect/",
-	},
-];
+/* The cards in one carousel, lowest order first, in the props NewsCarousel expects */
+function cardsInGroup(group: string) {
+	return supportCards
+		.filter((card) => card.data.group === group)
+		.sort((first, second) => first.data.order - second.data.order)
+		.map((card) => ({
+			Title: card.data.title,
+			Snippet: card.data.snippet,
+			Img: card.data.image,
+			ImgAltText: card.data.imageAlt,
+			Link: card.data.link,
+		}));
+}
+
+const areasThatBenefit = cardsInGroup('areas-that-benefit');
+const giftsInAction = cardsInGroup('gifts-in-action');
 
 const crumbs = [
 	{ Title: "Home", Link: "/" },

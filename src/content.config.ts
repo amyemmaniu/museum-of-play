@@ -66,4 +66,19 @@ const collectionItems = defineCollection({
 		})),
 });
 
-export const collections = { blog, 'on-view': onView, collections: collectionItems };
+// Each card in the carousels on the Support page, in src/content/support-cards/
+const supportCards = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/support-cards' }),
+	schema: ({ image }) =>
+		zod.object({
+			group: zod.enum(['areas-that-benefit', 'gifts-in-action']), // which carousel the card appears in
+			order: zod.number(), // position within its carousel; lowest first
+			title: zod.string(), // wrap a word in *asterisks* to italicize it
+			snippet: zod.union([zod.string(), zod.array(zod.string())]).transform((snippet) => (Array.isArray(snippet) ? snippet : [snippet])), // one paragraph, or a list of paragraphs
+			image: image(),
+			imageAlt: zod.string(),
+			link: zod.string().optional(), // the card's "Read more" address
+		}),
+});
+
+export const collections = { blog, 'on-view': onView, collections: collectionItems, 'support-cards': supportCards };

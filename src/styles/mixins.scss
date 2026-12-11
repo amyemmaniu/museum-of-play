@@ -4,7 +4,7 @@
 black placeholder text). Each input adds its own size, padding and border radius on top. */
 @mixin text-input {
 	box-sizing: border-box;
-	border: $border_width_button solid $color_gray;
+	border: $border_width_button solid #959595;
 	background-color: $color_white;
 	color: $color_black;
 	font-family: $font_family_body;
