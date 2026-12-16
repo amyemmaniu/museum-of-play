@@ -17,8 +17,11 @@ const blog = defineCollection({
 			author: zod.string(), // shown as "By: <author>" under the date
 			category: zod.string().optional(), // drives the Category filter
 			keywords: zod.array(zod.string()).default([]), // extra words the search box matches, besides the title
-			// At least one image is required; the first one is the BlogPostCard image
-			images: zod.array(zod.object({ src: image(), alt: zod.string() })).min(1),
+			// Optional: the first one is the BlogPostCard image (the banner is used if there are none)
+			images: zod.array(zod.object({ src: image(), alt: zod.string() })).default([]),
+			// Optional: the image shown at the top of this post's own page.
+			// Leave it out and the page shows the images above instead.
+			banner: zod.object({ src: image(), alt: zod.string() }).optional(),
 		}),
 });
 
@@ -35,8 +38,8 @@ const onView = defineCollection({
 			category: zod.enum(['Exhibit', 'Event']).default('Exhibit'),
 			ageGroups: zod.array(zod.string()).default([]), // drives the Age Group filter: "25+", "18 – 24", "12 – 17", "3 – 11"
 			keywords: zod.array(zod.string()).default([]), // extra words the search box matches, besides the title
-			// At least one image is required; the first one is the ViewCard image
-			images: zod.array(zod.object({ src: image(), alt: zod.string() })).min(1),
+			// Optional: the first one is the ViewCard image (the banner is used if there are none)
+			images: zod.array(zod.object({ src: image(), alt: zod.string() })).default([]),
 			// Optional: the image shown at the top of this item's own page.
 			// Leave it out and the page shows the images above instead.
 			banner: zod.object({ src: image(), alt: zod.string() }).optional(),

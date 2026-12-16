@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
-// Img must be an imported image (not a string path) so Astro can optimize it
+// Img (optional) must be an imported image (not a string path) so Astro can optimize it
 // Link (optional): where the whole card goes when clicked
 // The card is a list item (the page holds it in a <ul>): the data-* attributes are on the list item, which is what the page script shows and hides
 /* Date: text shown as it is (e.g. "Permanent Installation"). StartDate and EndDate (optional): YYYY-MM-DD, shown as
@@ -19,7 +19,7 @@ const formatDate = (isoDate: string) => {
 	<Tag class="view-card" href={Link}>
 		<p class="badge">{Type}</p>
 		<h3>{Title}</h3>
-		<Image src={Img} alt={ImgAltText} width={700} />
+		{Img && <Image src={Img} alt={ImgAltText} width={700} widths={[350, 700]} sizes="(min-width: 768px) 30vw, 100vw" />}
 		{StartDate ? (
 			<p>
 				<time datetime={StartDate}>{formatDate(StartDate)}</time>

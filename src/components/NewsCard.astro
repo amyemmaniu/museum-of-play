@@ -27,7 +27,7 @@ const withItalics = (text: string) =>
 		</div>
 		{Img && (
 			<div class="news-card-image">
-				<Image src={Img} alt={ImgAltText ?? ""} width={700} />
+				<Image src={Img} alt={ImgAltText ?? ""} width={700} widths={[350, 700]} sizes="(min-width: 768px) 520px, 100vw" />
 			</div>
 		)}
 	</div>

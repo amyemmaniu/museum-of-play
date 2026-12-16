@@ -10,7 +10,7 @@ const Tag = Link ? 'a' : 'div';
 
 <li class="item-card-item" {...attrs}>
 	<Tag class="item-card" href={Link}>
-		<Image src={Img} alt={ImgAltText} width={700} />
+		<Image src={Img} alt={ImgAltText} width={700} widths={[275, 550]} sizes="275px" />
 		<h2>{Title}</h2>
 		<p class="creator">{Creator}</p>
 		<p>{Status}</p>

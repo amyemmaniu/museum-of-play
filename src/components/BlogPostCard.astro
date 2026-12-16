@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
+// Img and ImgAltText (optional): the card's image; leave them out and the card has none
 // Link: where the card goes when clicked (the blog post's page)
 // The card is a list item (the page holds it in a <ul>): the data-* attributes are on the list item, which is what the page script shows and hides
 // Date: the text shown; DateTime: the same date as YYYY-MM-DD, for the <time> element
@@ -14,9 +15,11 @@ const { Title, Img, ImgAltText, Date, DateTime, Link, ...attrs } = Astro.props; 
 			<p class="date">
 				<strong><time datetime={DateTime}>{Date}</time></strong>
 			</p>
-			<div class="blog-post-card-image">
-				<Image src={Img} alt={ImgAltText} width={700} />
-			</div>
+			{Img && (
+				<div class="blog-post-card-image">
+					<Image src={Img} alt={ImgAltText} width={700} widths={[350, 700]} sizes="(min-width: 768px) 671px, 100vw" />
+				</div>
+			)}
 		</article>
 	</a>
 </li>

@@ -32,6 +32,10 @@
 	margin: 0;
 }
 
+.whats-new-heading {
+	margin-top: $spacing_large;
+}
+
 .view-more-link {
 	display: block;
 	width: fit-content;
@@ -147,6 +151,10 @@ a.purchase-membership-button:hover {
 
 	.call-to-action h3 {
 		width: 12.5vw; // 1/8 of the viewport width
+	}
+
+	.whats-new-heading {
+		margin-top: 0;
 	}
 
 	.view-cards > * {

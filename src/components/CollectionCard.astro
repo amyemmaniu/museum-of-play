@@ -12,7 +12,7 @@ const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 	<Tag class="collection-card" href={href}>
 		<h3>{Title}</h3>
 		<div class="collection-card-image">
-			<Image src={Img} alt={ImgAltText} width={700} />
+			<Image src={Img} alt={ImgAltText} width={700} widths={[350, 700]} sizes="(min-width: 768px) 30vw, 100vw" />
 		</div>
 	</Tag>
 </li>
@@ -30,7 +30,7 @@ const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 		width: 100%;
 		box-sizing: border-box;
 		background-color: $color_black;
-		padding: 0.68rem 0.91rem;
+		padding: 0.9rem;
 		color: inherit;
 		text-decoration: none;
 	}
@@ -65,7 +65,7 @@ const href = Link ? `${Link}?category=${encodeURIComponent(Title)}` : undefined;
 	@media (min-width: $breakpoint_desktop) {
 		.collection-card {
 			gap: 1.5vh;
-			padding: 1.5vh 1.5vw;
+			padding: 1vw;
 		}
 
 		.collection-card h3 {
