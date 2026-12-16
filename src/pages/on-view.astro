@@ -93,8 +93,8 @@ const crumbs = [
 					<ViewCard
 						Type={item.data.category}
 						Title={item.data.title}
-						Img={item.data.images[0].src}
-						ImgAltText={item.data.images[0].alt}
+						Img={(item.data.images[0] ?? item.data.banner)?.src}
+						ImgAltText={(item.data.images[0] ?? item.data.banner)?.alt}
 						Date={item.data.permanent ? 'Permanent Installation' : undefined}
 							StartDate={item.data.permanent ? undefined : isoDate(item.data.date)}
 							EndDate={item.data.permanent || !item.data.endDate ? undefined : isoDate(item.data.endDate)}

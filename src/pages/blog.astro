@@ -63,8 +63,8 @@ const crumbs = [
 				{recentPosts.map((post) => (
 					<BlogPostCard
 						Title={post.data.title}
-						Img={post.data.images[0].src}
-						ImgAltText={post.data.images[0].alt}
+						Img={(post.data.images[0] ?? post.data.banner)?.src}
+						ImgAltText={(post.data.images[0] ?? post.data.banner)?.alt}
 						Date={formatDate(post.data.date)}
 							DateTime={post.data.date.toISOString().slice(0, 10)}
 						Link={`/blog/${post.id}/`}

@@ -1,7 +1,14 @@
-// Post images fit on screen (mobile and desktop) and are downscaled proportionally, never distorted
-.post-image {
+// Banners fit on screen (mobile and desktop) and are downscaled proportionally, never distorted
+.post-banner {
 	// the page's side margins are on the image itself, so subtract them to keep it on screen
 	@include fluid-image(calc(100% - 2 * #{$spacing_page-margin}));
+	margin-bottom: $spacing_grid;
+}
+
+// Post images take up 40% of the viewport width, with the height following the image's proportions
+.post-image {
+	@include fluid-image(calc(100% - 2 * #{$spacing_page-margin}));
+	width: 40vw;
 	margin-bottom: $spacing_grid;
 }
 
@@ -50,4 +57,10 @@ they were directly in <main>, and the article itself adds none. */
 .post-article > * {
 	margin-left: $spacing_page-margin;
 	margin-right: $spacing_page-margin;
+}
+
+/* Banners and post images sit in the middle of the page; the page margins above are replaced by automatic ones */
+.post-article > :where(.post-banner, .post-image) {
+	margin-left: auto;
+	margin-right: auto;
 }

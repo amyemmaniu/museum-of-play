@@ -17,6 +17,9 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { Content } = await render(item);
 
+/* The image for link previews and search engines: the banner, else the first image, else none (the site's default image is used) */
+const leadImage = item.data.banner ?? item.data.images[0];
+
 const crumbs = [
 	{ Title: "Home", Link: "/" },
 	{ Title: "On View", Link: "/on-view/" },
@@ -30,8 +33,8 @@ const crumbs = [
 		<Head
 			title={item.data.title}
 			description={item.data.description}
-			image={(item.data.banner ?? item.data.images[0]).src}
-			imageAlt={(item.data.banner ?? item.data.images[0]).alt}
+			image={leadImage?.src}
+			imageAlt={leadImage?.alt}
 			breadcrumbs={crumbs}
 			jsonLd={{
 				'@context': 'https://schema.org',
@@ -42,7 +45,7 @@ const crumbs = [
 				...(item.data.permanent || !item.data.endDate ? {} : { endDate: item.data.endDate.toISOString().slice(0, 10) }),
 				eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 				location: museumPlace(Astro.site),
-				image: absoluteUrl((item.data.banner ?? item.data.images[0]).src.src, Astro.site),
+				...(leadImage ? { image: absoluteUrl(leadImage.src.src, Astro.site) } : {}),
 				url: absoluteUrl(Astro.url.pathname, Astro.site),
 			}}
 		/>
@@ -53,9 +56,11 @@ const crumbs = [
 			<article class="post-article">
 				<h1>{item.data.title}</h1>
 				<Breadcrumbs Crumbs={crumbs} />
-				{(item.data.banner ? [item.data.banner] : item.data.images).map((image) => (
-					<Image class="post-image" width={1920} loading="eager" src={image.src} alt={image.alt} />
-				))}
+				{item.data.banner
+					? <Image class="post-banner" width={1920} loading="eager" src={item.data.banner.src} alt={item.data.banner.alt} />
+					: item.data.images.map((image) => (
+						<Image class="post-image" width={1600} widths={[400, 800, 1600]} sizes="40vw" loading="eager" src={image.src} alt={image.alt} />
+					))}
 				<div class="post-content">
 					<Content />
 				</div>

@@ -75,7 +75,7 @@ const description = `${data.title} by ${data.creator} (${data.date}), ${data['pl
 			<Breadcrumbs Crumbs={crumbs} />
 		</div>
 		<main id="main-content" class="collection-item">
-			<Image class="collection-item-image" src={data.image} alt={data['image-alt']} loading="eager" />
+			<Image class="collection-item-image" src={data.image} alt={data['image-alt']} width={720} widths={[360, 720, 1440]} sizes="(min-width: 768px) 720px, 100vw" loading="eager" fetchpriority="high" />
 			<h1>{data.title}</h1>
 			<dl class="collection-item-details">
 				{details.map((detail) => (

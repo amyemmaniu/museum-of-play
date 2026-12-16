@@ -3,13 +3,15 @@ const canvas = document.querySelector(".rainbow-reveal");
 // The canvas's 2D drawing tools
 const context = canvas.getContext("2d");
 
-// Match the canvas's drawing size to its size on screen, so the brush isn't stretched or blurry
+/* Match the canvas's drawing size to its size on screen in real device pixels, so the brush isn't stretched or blurry.
+Mobile screens pack 2-3 device pixels into each CSS pixel, so the size is multiplied by the pixel ratio. */
+const pixelRatio = window.devicePixelRatio || 1;
 const canvasSize = canvas.getBoundingClientRect();
-canvas.width = canvasSize.width;
-canvas.height = canvasSize.height;
+canvas.width = Math.round(canvasSize.width * pixelRatio);
+canvas.height = Math.round(canvasSize.height * pixelRatio);
 
-// Brush settings
-context.lineWidth = 4;
+// Brush settings: 4 CSS pixels wide on every screen, whatever its pixel ratio
+context.lineWidth = 4 * pixelRatio;
 context.lineCap = "round";
 context.lineJoin = "round";
 

@@ -5,9 +5,9 @@ author: "Oliver Peretti, Contributor"
 category: "Exhibit"
 keywords: ["interview", "opening night", "exhibition"]
 description: "Artist Anneliese Blackwell discusses her debut as a filmmaker and choreographer with the unveiling of her new solo exhibition, The Heart Swims in Sorrow."
-images:
-  - src: ../../assets/images/blog_cover_anneliese-blackwell.png
-    alt: "Four contemporary dancers posing over a green background with a dithered texture"
+banner:
+  src: ../../assets/images/blog_cover_anneliese-blackwell.png
+  alt: "Four contemporary dancers posing over a green background with a dithered texture"
 ---
 
 In celebration of her new solo exhibition, British multidisciplinary artist Anneliese Helen Blackwell sat down with the museum’s Chief Communications Officer, Phoenix Ehara, to discuss the process of creating her works.
