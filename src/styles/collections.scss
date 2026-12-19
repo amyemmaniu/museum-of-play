@@ -65,7 +65,7 @@
 	color: $color_white;
 }
 
-/* A piece of confetti, added to the page by confetti-burst.js. Its margin is 0 because global.scss gives direct children
+/* A piece of confetti, added to the page by confetti-burst.ts. Its margin is 0 because global.scss gives direct children
 of the body side margins, which would shift it away from the button. */
 .confetti-particle {
 	position: fixed;
