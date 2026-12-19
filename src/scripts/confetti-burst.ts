@@ -23,11 +23,11 @@ const SPREAD = 100; // how far either side of straight up a particle can fly
 
 /* The colors are CSS custom properties on the button (--confetti-color-1, --confetti-color-2, and so on), set in
 collections.scss from the Sass color variables, because a script can't read Sass variables. */
-function getConfettiColors(button) {
+function getConfettiColors(button: HTMLElement): string[] {
 	// The button's computed styles, where the confetti color custom properties are read
 	const styles = getComputedStyle(button);
 	// The confetti colors found so far
-	const colors = [];
+	const colors: string[] = [];
 	for (let index = 1; ; index++) {
 		// The next confetti color, or an empty string when there are no more
 		const color = styles.getPropertyValue(`--confetti-color-${index}`).trim();
@@ -39,11 +39,19 @@ function getConfettiColors(button) {
 	return colors;
 }
 
-function randomBetween(min, max) {
+function randomBetween(min: number, max: number): number {
 	return min + Math.random() * (max - min);
 }
 
-function createParticle(originX, originY, colors) {
+/* A piece of confetti and where it flies to, relative to the center of the button */
+interface ConfettiParticle {
+	particle: HTMLSpanElement;
+	offsetX: number;
+	offsetY: number;
+	rotation: number;
+}
+
+function createParticle(originX: number, originY: number, colors: string[]): ConfettiParticle {
 	// How long this piece of confetti is, in pixels
 	const length = randomBetween(MIN_LENGTH, MAX_LENGTH);
 	// How thick this piece of confetti is, in pixels
@@ -66,8 +74,8 @@ function createParticle(originX, originY, colors) {
 	const rotation = randomBetween(MIN_ROTATION, MAX_ROTATION);
 	return {
 		particle,
-		x: Math.cos(angle) * distance,
-		y: Math.sin(angle) * distance,
+		offsetX: Math.cos(angle) * distance,
+		offsetY: Math.sin(angle) * distance,
 		rotation,
 	};
 }
@@ -75,24 +83,28 @@ function createParticle(originX, originY, colors) {
 /* Rectangular confetti shower from the center of the button each time the pointer moves onto it. Every particle flies
 upward in a fan above the button in a random direction while rotating 75 to 180 degrees, and fades out from 500ms to 600ms; the whole animation
 lasts 600ms. The movement eases out, but the fade is linear and separate, so it happens at exactly those times. */
-export function setupConfettiBurst(button) {
+export function setupConfettiBurst(button: HTMLElement | null): void {
 	if (!button) {
 		return;
 	}
 
-	function launchConfetti() {
+	/* The button, now known not to be null. TypeScript forgets the null check above inside launchConfetti, so the function
+	reads the button from this constant instead. */
+	const confettiButton: HTMLElement = button;
+
+	function launchConfetti(): void {
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			return;
 		}
 
 		// The confetti colors set on the button
-		const colors = getConfettiColors(button);
+		const colors = getConfettiColors(confettiButton);
 		if (colors.length === 0) {
 			return;
 		}
 
 		// The button's position and size on screen
-		const bounds = button.getBoundingClientRect();
+		const bounds = confettiButton.getBoundingClientRect();
 		// The x position of the center of the button, where the confetti starts
 		const originX = bounds.left + bounds.width / 2;
 		// The y position of the center of the button, where the confetti starts
@@ -100,13 +112,13 @@ export function setupConfettiBurst(button) {
 
 		for (let index = 0; index < PARTICLE_COUNT; index++) {
 			// The piece of confetti, and where and how far it flies
-			const { particle, x, y, rotation } = createParticle(originX, originY, colors);
+			const { particle, offsetX, offsetY, rotation } = createParticle(originX, originY, colors);
 			document.body.appendChild(particle);
 
 			particle.animate(
 				[
 					{ transform: "translate(0, 0) rotate(0deg)" },
-					{ transform: `translate(${x}px, ${y}px) rotate(${rotation}deg)` },
+					{ transform: `translate(${offsetX}px, ${offsetY}px) rotate(${rotation}deg)` },
 				],
 				{ duration: ANIMATION_DURATION, easing: "ease-out", fill: "forwards" },
 			);
