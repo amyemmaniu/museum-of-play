@@ -8,6 +8,8 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+When running a prod server with `npm run dev` as part of a task, always ensure the server is closed before completing said task.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
@@ -21,11 +23,11 @@ Consult these guides before working on related tasks:
 
 ## Formatting
 
-When running a prod server with `npm run dev` as part of a task, always ensure the server is closed before completing said task. When writing comments as part of the code, use `/*...*/` for multi-line comments. Don't add inline comments to CSS/SCSS unless they clarify what a CSS selector is targeting. When doing so, use "mobile" instead of "phone". When writing JavaScript/TypeScript(default to JavaScript where possible) make sure all variables are at least three letters long and than variable names have meaning.
+For Astro pages and components, import the global.scss stylesheet first, then the specific stylesheet for the .astro file in question, then other components and/or images in order of appearance.
 
 Use curly braces when writing `if-else` statements, `for` loops and arrow functions, even those that are one line long. Always name HTML classes and IDs descriptively.
 
-For Astro pages and components, import the global.scss stylesheet first, then the specific stylesheet for the .astro file in question, then other components and/or images in order of appearance.
+When writing comments, use `/*...*/` (or the equivalent in the language used) for multi-line comments. Use "mobile" instead of "phone". When writing JavaScript/TypeScript, make sure all variables are at least three letters long and than variable names have meaning.
 
 ## Standardizing Margins and Padding
 
@@ -42,6 +44,6 @@ Follow the rules below when setting margin and padding in CSS/SCSS unless otherw
 
 ### Exceptions
 
-H1, H2, H3, and body paragraph styles may apply inside of an Astro component. In this case, the above-mentioned rules do not apply and are set on a case-by-case basis persuant to the design specifications.
+H1, H2, H3, and body paragraph styles may apply inside of an Astro component. In this case, the rules in `Standardizing Margins and Padding` do not apply and are set on a case-by-case basis persuant to the design specifications.
 
 Spacing between body paragraphs when one acts as a subtitle or caption is set on a case-by-case basis.
