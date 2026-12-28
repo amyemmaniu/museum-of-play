@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource/kode-mono": "^5.3.0",
-    "@fontsource/rubik": "^5.3.0",
+    "@fontsource/kode-mono": "^6.0.0",
+    "@fontsource/rubik": "^6.0.0",
     "astro": "^7.4.13"
   },
   "devDependencies": {
